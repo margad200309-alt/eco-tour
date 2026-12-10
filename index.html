@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECU Tour Монгол</title>
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1722);--ink:light-dark(#0f2a44,#eaf1f8);--mut:light-dark(#4b5d70,#a7b6c6);--or:light-dark(#1b6fb5,#4a9ee6);--orD:light-dark(#155a94,#7cbcf0);--warn:light-dark(#b85a0b,#ffab5e);--gr:light-dark(#23853f,#4cc06c);--card:light-dark(#ffffff,#152233);--line:light-dark(#e2e8ef,#2a3a4d);--sand:light-dark(#fbe9d2,#1c2a3a);--sky:light-dark(#eaf4fc,#14202b);--blue:light-dark(#1b6fb5,#6db4ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:60ch;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid transparent;font:700 16px "Nunito Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.p{background:var(--or);color:#fff}.btn.p:hover{background:var(--orD)}
+.btn.o{border-color:currentColor;color:inherit;background:transparent}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gr);outline-offset:2px}
+::selection{background:var(--or);color:#fff}
+input,textarea{caret-color:var(--or)}
+html{scrollbar-color:var(--or) var(--sand)}
+a{text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--or);transform-origin:0 50%;transform:scaleX(0);z-index:40}
+nav{transition:box-shadow .3s,background .3s}
+nav.sc{box-shadow:0 6px 24px rgba(40,20,0,.12)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.prog{animation:grow linear both;animation-timeline:scroll(root)}
+@keyframes grow{to{transform:scaleX(1)}}
+.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+@keyframes rv{from{opacity:.15;transform:translateY(32px)}to{opacity:1;transform:none}}
+.hero>img{animation:par linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+@keyframes par{from{transform:scaleX(-1)}to{transform:scaleX(-1) translateY(16%) scale(1.06)}}
+.hero .txt{animation:fade linear both;animation-timeline:scroll(root);animation-range:0 75vh}
+@keyframes fade{to{opacity:0;transform:translateY(-70px)}}
+.cta>img{animation:par2 linear both;animation-timeline:view()}
+@keyframes par2{from{transform:translateY(-12%) scale(1.15)}to{transform:translateY(12%) scale(1.15)}}
+}}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font:800 20px Montserrat,sans-serif}
+.brand img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.menu{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
+.menu a{color:inherit;text-decoration:none;font-weight:600;padding:8px 2px}
+.menu a:hover{color:var(--orD)}
+nav .btn{min-height:42px}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:2px;margin-left:8px}
+.lang button{min-width:44px;min-height:36px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+.mnav{display:none}
+.burger{display:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--sky);color:var(--ink);cursor:pointer;place-items:center;margin-left:6px}
+.burger svg{width:22px;height:22px}
+@media(max-width:480px){nav .wrap>.btn{display:none}}
+@media(max-width:760px){nav .wrap{flex-wrap:nowrap;gap:8px}.brand{font-size:18px;gap:8px;white-space:nowrap}.brand img{width:38px;height:38px}.menu{display:none}.lang{margin-left:auto}nav .btn{margin-left:0}.burger{display:grid}nav.open .mnav{display:grid}.mnav{padding:4px 16px 16px;gap:2px}.mnav a{color:inherit;text-decoration:none;font-weight:700;font-size:17px;padding:12px 4px;border-bottom:1px solid var(--line)}.mnav a:last-child{border-bottom:0}}
+</style>
+<div class="prog" aria-hidden="true"></div>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.jpg" alt="ECU Tour logo">ECU Tour</a>
+  <div class="menu"><a href="#tours">Аяллууд</a><a href="#dates">Хуваарь</a><a href="#plan">Аялал төлөвлөх</a><a href="#faq">Мэдээлэл</a><a href="#contact">Холбоо барих</a></div>
+  <div class="lang" role="group" aria-label="Хэл / Language"><button type="button" data-lang="mn" aria-pressed="true">МН</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  <a class="btn p" href="#plan">Захиалах</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Цэс"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div><div class="mnav" id="mnav"><a href="#tours">Аяллууд</a><a href="#dates">Хуваарь</a><a href="#plan">Аялал төлөвлөх</a><a href="#faq">Мэдээлэл</a><a href="#contact">Холбоо барих</a></div></nav>
+
+<style>
+.hero{position:relative;color:#fff;overflow:hidden;background:#c9a77a;min-height:min(88svh,820px);display:grid;align-items:end}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 55%;transform:scaleX(-1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,15,5,.55) 0%,rgba(25,15,5,.22) 45%,rgba(25,15,5,0) 70%),linear-gradient(0deg,rgba(25,15,5,.45) 0%,rgba(25,15,5,0) 40%)}
+.hero h1,.hero p{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero .txt{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:clamp(64px,10vw,140px) max(5vw,16px) clamp(36px,5vw,64px);}
+.hero h1{font-size:clamp(42px,6.6vw,80px);max-width:11ch;color:#fff}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin:18px 0 28px;color:#f3e9dc}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.o{color:#fff;border-color:rgba(255,255,255,.75)}
+.hero .btn.o:hover{background:rgba(255,255,255,.12)}
+.next{background:rgba(255,250,241,.96);color:#1b1712;border-radius:18px;padding:20px 22px;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.next b{display:block;font:800 20px Montserrat,sans-serif;margin:2px 0 4px}
+.next p{margin:0 0 14px;font-size:15px;color:#5f4a36}
+.next small{font-size:13px;font-weight:700;color:#23853f}
+.next .btn{min-height:44px;width:100%;justify-content:center;background:var(--or);color:#1b1712}
+@media(max-width:760px){.hero{min-height:640px}.hero>img{object-position:20% 50%}.hero .txt{grid-template-columns:1fr}.next{display:none}.hero::after{background:linear-gradient(0deg,rgba(25,15,5,.7) 0%,rgba(25,15,5,.25) 60%,rgba(25,15,5,.05) 100%)}}
+.stats{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;padding:22px max(5vw,16px)}
+.stats b{display:block;font:800 18px Montserrat,sans-serif;color:var(--blue)}
+.stats span{font-size:14px;color:var(--mut)}
+</style>
+<header class="hero" id="top">
+  <img src="img/hero.jpg" alt="Тал нутагт морьтой аялагчид гэр рүү явж байна" fetchpriority="high">
+  <div class="txt">
+    <div>
+    <h1>Жинхэнэ Монголыг мэдэр</h1>
+    <p>Говь, Орхоны хөндий, Хөвсгөл нуур хүрэх жижиг групп болон хувийн аяллууд. Тал нутагт өссөн туршлагатай хөтөч нар тань хамт.</p>
+    <div class="row"><a class="btn p" href="#tours">Аяллууд үзэх</a><a class="btn o" href="#plan">Аяллаа төлөвлөх</a></div>
+    </div>
+  </div>
+</header>
+<section class="stats"><div class="wrap rv">
+  <div><b>Жижиг групп</b><span>8 хүртэл аялагчтай тогтмол хуваарьт аялал</span></div>
+  <div><b>Хувийн аялал</b><span>Таны сонгосон өдөр, хурд, хувийн хөтөч жолооч</span></div>
+  <div><b>Гэр бааз, малчин айл</b><span>Зөвхөн зочид буудал биш, малчин айлд хоноглоно</span></div>
+  <div><b>Англи хэлтэй хөтөч</b><span>Бусад хэлээр хүсэлтээр</span></div>
+</div></section>
+
+<style>
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px}
+.tour{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.tour .ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sand);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tour .fr{overflow:hidden}
+.tour:hover .ph{transform:scale(1.04)}
+.tour .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tour h3{font-size:22px}
+.meta2{font-size:14px;font-weight:700;color:var(--gr);margin-top:-2px}
+.tour p{margin:0;color:var(--mut);font-size:15px}
+.tour .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+.price{font:800 20px Montserrat,sans-serif;white-space:nowrap;display:grid;line-height:1.2}.price small{font:600 13px "Nunito Sans",sans-serif;color:var(--mut)}
+.tour .btn{min-height:44px;padding:0 16px;background:var(--sky);color:var(--blue)}
+.tour .btn:hover{background:var(--or);color:#fff}
+</style>
+<section class="band" id="tours"><div class="wrap">
+  <h2 class="rv">Манай аяллууд</h2>
+  <p class="lead">Бүс нутаг бүрийн хамгийн гоё газруудыг хамарсан сонгодог маршрутууд. Аялал бүрийг таны хүссэн өдөр хувийн аялал болгон зохион байгуулна.</p>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.dates{background:var(--sky)}
+.tbl{overflow-x:auto;background:var(--card);border-radius:16px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:700}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st{font-weight:700;white-space:nowrap}.st.ok{color:var(--gr)}.st.few{color:var(--warn)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:600;text-align:left}}
+</style>
+<section class="band dates" id="dates"><div class="wrap">
+  <h2 class="rv">2027 оны тогтмол хуваарь</h2>
+  <p class="lead">Тогтсон өдөр жижиг группт нэгдээрэй. Үнэ нэг хүнд, гэр эсвэл хоёр ортой өрөөнд хамт байрлах нөхцөлөөр.</p>
+  <div class="tbl rv"><table class="stack"><thead><tr><th>Аялал</th><th>Эхлэх өдөр</th><th style="text-align:right">Өдөр</th><th style="text-align:right">Үнэ</th><th>Суудал</th></tr></thead><tbody id="dep"></tbody></table></div>
+</div></section>
+
+<style>
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+.plan>div:first-child{position:sticky;top:96px}
+@media(max-width:820px){.plan{grid-template-columns:1fr}.plan>div:first-child{position:static}}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.steps i{font:800 18px Montserrat;font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center}
+.steps b{display:block}.steps span{color:var(--mut);font-size:15px}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{font:16px "Nunito Sans",sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:100px;resize:vertical}
+.ints{display:flex;flex-wrap:wrap;gap:8px}
+.ints label{display:inline-flex;align-items:center;gap:8px;font-weight:600;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.ints input{width:18px;height:18px;padding:0;accent-color:var(--or)}
+.err{color:#c0392b;font-size:14px;font-weight:600;min-height:0}
+input[aria-invalid=true]{border-color:#c0392b}
+.ok-msg{display:none;background:color-mix(in srgb,var(--gr) 14%,var(--card));border:1.5px solid var(--gr);border-radius:14px;padding:16px}
+</style>
+<section class="band" id="plan"><div class="wrap plan">
+  <div>
+    <h2 class="rv">Аяллаа өөрөө төлөвлө</h2>
+    <p class="lead" style="margin-bottom:0">Хэзээ, хэрхэн аялахыг хүсч байгаагаа бидэнд хэлээрэй. Аяллын зөвлөх өдөр өдрөөр төлөвлөгөө, үнийн саналтай хариу илгээнэ.</p>
+    <ol class="steps">
+      <li><i>1</i><div><b>Хүсэлтээ илгээх</b><span>Огноо, хүний тоо, үзэхийг хүссэн газрууд.</span></div></li>
+      <li><i>2</i><div><b>Хөтөлбөрөө авах</b><span>Маршрут, бааз, үйл ажиллагааг тантай хамт тохируулна.</span></div></li>
+      <li><i>3</i><div><b>Урьдчилгаагаар баталгаажуулах</b><span>Хөтөч, жолооч, баазыг тань захиална.</span></div></li>
+    </ol>
+  </div>
+  <form id="f" novalidate class="rv">
+    <div class="two">
+      <label for="nm">Овог нэр<input id="nm" required autocomplete="name" aria-describedby="nm-e"><span class="err" id="nm-e"></span></label>
+      <label for="em">Имэйл<input id="em" type="email" required autocomplete="email" aria-describedby="em-e"><span class="err" id="em-e"></span></label>
+    </div>
+    <div class="two">
+      <label for="mo">Аялах сар<select id="mo"><option>2027 оны 6-р сар</option><option>2027 оны 7-р сар (Наадам)</option><option>2027 оны 8-р сар</option><option>2027 оны 9-р сар</option><option>2027 оны 10-р сар (Бүргэдийн баяр)</option><option>Өвөл</option><option>Хараахан шийдээгүй</option></select></label>
+      <label for="pp">Аялагчийн тоо<select id="pp"><option>1</option><option selected>2</option><option>3–4</option><option>5–8</option><option>9 ба түүнээс дээш</option></select></label>
+    </div>
+    <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;font-size:15px;margin-bottom:8px">Сонирхол</legend>
+      <div class="ints"><label><input type="checkbox" checked>Говь</label><label><input type="checkbox">Морин аялал</label><label><input type="checkbox">Малчин айлд хоноглох</label><label><input type="checkbox">Нуур, явган аялал</label><label><input type="checkbox">Баяр наадам</label><label><input type="checkbox">Гэрэл зураг</label></div>
+    </fieldset>
+    <label for="ms">Нэмэлт хүсэлт<textarea id="ms" placeholder="Аяллын хэлбэр, төсөв, хоолны онцгой хэрэгцээ..."></textarea></label>
+    <button class="btn p" type="submit" style="justify-self:start">Хүсэлт илгээх</button>
+    <div class="ok-msg" id="ok" role="status" tabindex="-1"></div>
+  </form>
+</div></section>
+
+<style>
+.faq{background:var(--sky);color:var(--ink)}
+.faq .lead{color:var(--mut)}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
+details{background:var(--card);border:1px solid color-mix(in srgb,var(--blue) 18%,transparent);border-radius:14px;padding:4px 20px}
+summary{cursor:pointer;font:600 18px Montserrat,sans-serif;padding:14px 28px 14px 0;min-height:44px;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:4px;top:22px;width:9px;height:9px;border-right:2.5px solid var(--or);border-bottom:2.5px solid var(--or);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);top:26px}
+details p{margin:0 0 16px;color:var(--mut)}
+</style>
+<section class="band faq" id="faq"><div class="wrap">
+  <h2 class="rv">Аяллын өмнө мэдэх зүйлс</h2>
+  <p class="lead">Аялагчдын хамгийн их асуудаг асуултын товч хариулт.</p>
+  <div class="qa rv">
+    <details open><summary>Хэзээ аялахад хамгийн тохиромжтой вэ?</summary><p>6–9-р сар бол дулаан, ногоон тал нутагтай гол улирал. Үндэсний их баяр наадам 7-р сарын 11–13-нд болдог. Баян-Өлгийн Бүргэдийн баяр 10-р сарын эхээр болно. Өвлийн аялал 12–3-р сард явагдана.</p></details>
+    <details><summary>Виз хэрэгтэй юу?</summary><p>Таны паспортоос хамаарна. Олон орны иргэд тодорхой хоногоор визгүй зорчих боломжтой. Өөрийн улс дахь Монгол Улсын ЭСЯ-наас лавлаарай. Шаардлагатай бол бид урилгын бичиг гаргаж өгнө.</p></details>
+    <details><summary>Зам, унаа ямар вэ?</summary><p>Хотоос гадна ихэнх зам шороон байдаг. Бид туршлагатай жолоочтой, сайн арчлагдсан 4x4 машин эсвэл УАЗ-аар явна.</p></details>
+    <details><summary>Хаана хоноглох вэ?</summary><p>Нийтийн шүршүүртэй жуулчны гэр баазад, зарим шөнө малчин айлд, Улаанбаатарт зочид буудалд хоноглоно. Тансаг зэрэглэлийн бааз сонгох боломжтой.</p></details>
+    <details><summary>Юу авч явах вэ?</summary><p>Давхарлаж өмсөх хувцас. Зун ч гэсэн тал нутгийн шөнө хүйтэн байдаг. Дулаан цамц, салхины хүрэм, малгай, нарны тос, тав тухтай гутал, толгойн гэрэл авч яваарай.</p></details>
+    <details><summary>Төлбөрөө яаж төлөх вэ?</summary><p>Урьдчилгаа төлснөөр суудал баталгаажиж, үлдэгдлийг аялал эхлэхээс өмнө төлнө. Банкны шилжүүлэг, картаар төлөх талаар бидэнтэй холбогдоно уу.</p></details>
+  </div>
+</div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+.ct .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.ct h3{font-size:20px;margin-bottom:8px}
+.ct p{margin:0;color:var(--mut)}
+.ct a{color:var(--or);font-weight:700}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) 96px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer img{width:36px;height:36px;border-radius:8px;vertical-align:middle;margin-right:8px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.wa svg{width:30px;height:30px}
+@media(max-width:600px){.wa{width:50px;height:50px;right:12px;bottom:12px}.wa svg{width:26px;height:26px}}
+</style>
+<style>
+.cta{position:relative;overflow:hidden;color:#fff;min-height:min(80svh,640px);display:grid;align-items:center;background:#d98a45}
+.cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,12,4,.55),rgba(25,12,4,.08) 65%)}
+.cta h2,.cta p{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.cta .in{position:relative;z-index:1;max-width:1240px;margin:0 auto;width:100%;padding:64px max(5vw,16px)}
+.cta h2{color:#fff;font-size:clamp(36px,5.4vw,64px);max-width:13ch}
+.cta p{font-size:18px;color:#f3e6d6;max-width:42ch;margin:14px 0 26px}
+.cta .row{display:flex;gap:12px;flex-wrap:wrap}
+.cta .btn.o{color:#fff;border-color:rgba(255,255,255,.75)}
+</style>
+<section class="cta" aria-labelledby="cta-h">
+  <img src="img/gobi.jpg" alt="Говийн элсэн манхан дээгүүр явж буй тэмээн жин" loading="lazy">
+  <div class="in rv">
+    <h2 id="cta-h">Таны Монгол аялал эндээс эхэлнэ</h2>
+    <p>Хэдхэн мөр бичээд л хангалттай. Бид таны хүсэлд тохирсон хөтөлбөрийг 24 цагийн дотор илгээнэ.</p>
+    <div class="row"><a class="btn p" href="#plan">Аяллаа төлөвлөх</a><a class="btn o" href="https://wa.me/97699000000">WhatsApp-аар бичих</a></div>
+  </div>
+</section>
+
+<section class="band" id="contact"><div class="wrap">
+  <h2 class="rv">Аяллын зөвлөхтэй холбогдох</h2>
+  <p class="lead">Бид ихэвчлэн нэг ажлын өдөрт багтаан хариулдаг.</p>
+  <div class="ct rv">
+    <div class="box"><h3>WhatsApp, утас</h3><p><a href="https://wa.me/97699000000">+976 9900 0000</a><br>Даваа–Бямба, 9:00–18:00</p></div>
+    <div class="box"><h3>Имэйл</h3><p><a href="mailto:info@ecutour.mn">info@ecutour.mn</a></p></div>
+    <div class="box"><h3>Facebook</h3><p><a href="https://www.facebook.com/sodonlineshop88"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M14 8V6.2c0-.8.2-1.2 1.3-1.2H17V2h-2.6C11.7 2 10.8 3.4 10.8 5.8V8H8.5v3h2.3v11H14V11h2.6l.4-3z"/></svg>ECU Tour хуудас</a><br>Мессежээр бичиж болно</p></div>
+    <div class="box"><h3>Оффис</h3><p>Элит Чанар Урлал ХХК<br>Улаанбаатар хот</p></div>
+  </div>
+</div></section>
+<footer><div class="wrap"><span><img src="logo.jpg" alt="">© 2027 ECU Tour · Элит Чанар Урлал ХХК</span><a href="https://www.facebook.com/sodonlineshop88" style="color:inherit;font-weight:700"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M14 8V6.2c0-.8.2-1.2 1.3-1.2H17V2h-2.6C11.7 2 10.8 3.4 10.8 5.8V8H8.5v3h2.3v11H14V11h2.6l.4-3z"/></svg>Facebook</a><span>Демо хувилбар — аяллын нэр, үнэ, холбоо барих мэдээлэл жишээ болно</span></div></footer>
+<a class="wa" href="https://wa.me/97699000000" aria-label="WhatsApp-аар бичих"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg></a>
+
+<style>
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(20,15,10,.6);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 16px}
+.dlg.on{display:flex}
+.sheet{background:var(--bg);border-radius:22px;max-width:760px;width:100%;overflow:hidden}
+.sheet img.top{display:block;width:100%;height:clamp(200px,34vw,300px);object-fit:cover}
+.sheet .in{padding:22px clamp(18px,4vw,32px) 28px}
+.sheet h3{font-size:clamp(26px,4vw,36px);margin:4px 0 8px}
+.meta{display:flex;gap:8px 20px;flex-wrap:wrap;color:var(--mut);font-weight:600;margin-bottom:14px}
+.route{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--orD);margin:6px 0 18px;font-weight:700;font-size:14px}
+.route span{background:var(--sky);color:var(--ink);padding:6px 12px;border-radius:999px}
+.route svg{width:14px;height:14px}
+.days{list-style:none;padding:0;margin:0;border-left:3px solid var(--gr);display:grid;gap:14px}
+.days li{padding-left:18px;position:relative}
+.days li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--gr)}
+.days b{display:block}.days span{color:var(--mut);font-size:15px}
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0}
+.inc h4{margin:0 0 6px;font:700 16px Montserrat}.inc ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
+.x{float:right;width:44px;height:44px;border-radius:50%;border:0;background:var(--sky);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.x svg{width:18px;height:18px}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="sheet" id="sheet"></div></div>
+
+<script>
+{
+const T=[
+{id:"gobi",img:"gobi",cat:"Gobi",name:"Говийн аялал",days:8,price:1490,scene:"dune",sum:"Дуут манхан, мөсөн хавцал, үлэг гүрвэлийн өндөг олдсон Баянзаг.",route:["Улаанбаатар","Цагаан суварга","Ёлын ам","Хонгорын элс","Баянзаг","Улаанбаатар"],it:[["Улаанбаатарт ирэх","Онгоцны буудлаас тосч, оройн зоог, аяллын танилцуулга."],["Цагаан суварга","Дундговийн өнгө өнгийн элэгдсэн хадан цохио. Гэр баазад хоноглоно."],["Ёлын ам","Говь Гурван Сайхан байгалийн цогцолбор газрын нарийн хавцлаар алхана."],["Хонгорын элс","Тэмээ унаж, 300 м өндөр дуут манханд нар жаргахыг үзнэ."],["Тэмээчин айл","Чөлөөт өглөө, дараа нь тэмээчин малчин айлд зочилно."],["Баянзаг","Улаан хадан цохиог үдшийн гэрэлд үзнэ."],["Нийслэл рүү буцах","Хойд зүг рүү аялж, орой үндэсний урлагийн тоглолт үзнэ."],["Үдэлт","Онгоцны буудал хүргэж өгнө."]]},
+{id:"central",img:"orkhon",cat:"Central",name:"Орхоны хөндий, Хархорум",days:6,price:1090,scene:"valley",sum:"Эзэнт гүрний эртний нийслэл, Эрдэнэ Зуу хийд, тахь, Орхоны хүрхрээ.",route:["Улаанбаатар","Хустай","Элсэн тасархай","Хархорин","Орхоны хүрхрээ"],it:[["Хустайн нуруу","Үдшийн бүрийд Пржевальскийн адуу буюу тахь үзнэ."],["Элсэн тасархай","Ногоон тал дундах бяцхан говь. Морь унана."],["Хархорин","Эрдэнэ Зуу хийд, Хархорум музей."],["Орхоны хөндий","ЮНЕСКО-д бүртгэгдсэн голын хөндий, малчдын нутаг."],["Орхоны хүрхрээ","20 м өндөр хүрхрээ хүртэл алхаж, малчин айлд хоноглоно."],["Буцах","Улаанбаатар руу буцна."]]},
+{id:"khuvsgul",img:"khuvsgul",cat:"North",name:"Хөвсгөл нуур, Цаатан",days:10,price:1890,scene:"lake",sum:"Монголын хөх сувд Хөвсгөл, тайга ой, цаатан иргэдийн аж байдал.",route:["Улаанбаатар","Амарбаясгалант","Мөрөн","Хатгал","Хөвсгөл нуур"],it:[["Амарбаясгалант хийд","Монголын хамгийн үзэсгэлэнтэй хийдүүдийн нэг."],["Мөрөн","Замдаа буган хөшөө үзнэ."],["Хатгал","Хөвсгөл нуурын өмнөд эрэгт хүрнэ."],["Нуурын өдрүүд","Каяк, явган аялал, эрэг дагуу морин аялал."],["Цаатан айл","Тайгад морьтой гарч цаа бугын малчин айлд зочилно."],["Буцах","Булганаар дамжин Улаанбаатар руу буцна."]]},
+{id:"naadam",img:"naadam",cat:"Festivals",name:"Наадмын аялал",days:7,price:1350,scene:"festival",sum:"Бөх, сур харваа, морин уралдаан — зуны хамгийн том баяр.",route:["Улаанбаатар","Төв цэнгэлдэх","Хүй долоон худаг","Тэрэлж"],it:[["Ирэх","Улаанбаатарт оройн зоог."],["Нээлтийн ёслол","Төв цэнгэлдэх хүрээлэнд захиалгат суудал."],["Морин уралдаан","Хүүхэд уяачид тал дээр уралдахыг үзнэ."],["Сур харваа, шагай","Үндэсний спортыг ойроос үзнэ."],["Тэрэлж","Мэлхий хад, Арьяабал хийд, гэр баазад хоноглоно."],["Чингис хааны хөшөө","Цонжин Болдог дахь 40 м өндөр хөшөө."],["Үдэлт","Онгоцны буудал хүргэнэ."]]},
+{id:"eagle",img:"eagle",cat:"Festivals",name:"Бүргэдийн баяр",days:9,price:2290,scene:"eagle",sum:"Алтайн казах бүргэдчид 10-р сарын эхээр уралдана.",route:["Улаанбаатар","Өлгий","Баярын талбай","Алтайн хөндий"],it:[["Өлгий рүү нисэх","Баян-Өлгий аймаг руу дотоодын нислэг."],["Бүргэдчин айл","Казах айлд бүргэдтэй нь хамт хоноглоно."],["Баярын 1-р өдөр","Жагсаал, бүргэд дуудах, морин уралдаан."],["Баярын 2-р өдөр","Көкпар, сур харваа, хаалтын шагнал гардуулах."],["Алтайн хөндий","Уул нуруу, хадны зураг үзнэ."],["Буцах","Улаанбаатар руу нисэнэ."]]},
+{id:"winter",img:"winter",cat:"Winter",name:"Өвлийн нүүдэлчин",days:5,price:890,scene:"winter",sum:"Мөсөн гол, нохой чарга, хасах хориод хэмд дулаахан гэр.",route:["Улаанбаатар","Тэрэлж","Малчин айл","Улаанбаатар"],it:[["Тэрэлж","Цастай байгалийн цогцолбор газар руу аялна."],["Нохой чарга","Хөлдүү гол дээр хагас өдөр."],["Малчин айл","Мал маллаж, хамтдаа бууз хийнэ."],["Мөс ба од","Мөсөн гол дээр алхаж, тунгалаг шөнийн тэнгэр үзнэ."],["Буцах","Улаанбаатар руу буцна."]]}
+];
+const CNS={mn:{All:"Бүгд",Gobi:"Говь",Central:"Төв Монгол",North:"Хойд нутаг, нуур",Festivals:"Баяр наадам",Winter:"Өвөл"},en:{All:"All",Gobi:"Gobi Desert",Central:"Central Mongolia",North:"North and lakes",Festivals:"Festivals",Winter:"Winter"}};
+const EN={
+gobi:{name:"Gobi Desert Discovery",sum:"Singing dunes, ice-filled canyons and the Flaming Cliffs where dinosaur eggs were found.",route:["Ulaanbaatar","Tsagaan Suvarga","Yolyn Am","Khongoryn Els","Bayanzag","Ulaanbaatar"],it:[["Arrive in Ulaanbaatar","Airport pick-up, welcome dinner and trip briefing."],["Tsagaan Suvarga","Colourful eroded cliffs of the Middle Gobi. Ger camp."],["Yolyn Am","Hike the narrow Vulture Canyon in Gobi Gurvan Saikhan National Park."],["Khongoryn Els","Camel ride and sunset climb up the 300 m singing dunes."],["A camel-herding family","Free morning, then visit a herder family and their camels."],["Bayanzag","The red Flaming Cliffs at golden hour."],["Back to the capital","Drive north, traditional performance in the evening."],["Departure","Transfer to the airport."]]},
+central:{name:"Orkhon Valley and Karakorum",sum:"The old imperial capital, Erdene Zuu monastery, wild horses and the Orkhon waterfall.",route:["Ulaanbaatar","Khustai","Elsen Tasarkhai","Kharkhorin","Orkhon Waterfall"],it:[["Khustai National Park","See the wild Przewalski's horses at dusk."],["Elsen Tasarkhai","Mini Gobi sand dunes beside green steppe. Horse ride."],["Kharkhorin","Erdene Zuu monastery and the Karakorum museum."],["Orkhon Valley","A UNESCO landscape of river meadows and herders."],["Orkhon Waterfall","Hike to the 20 m falls, night with a nomad family."],["Return","Drive back to Ulaanbaatar."]]},
+khuvsgul:{name:"Lake Khuvsgul and Reindeer Herders",sum:"Mongolia's blue pearl, taiga forests and a visit to the Tsaatan reindeer people.",route:["Ulaanbaatar","Amarbayasgalant","Mörön","Khatgal","Lake Khuvsgul"],it:[["Amarbayasgalant monastery","One of Mongolia's finest Buddhist monasteries."],["Drive to Mörön","Deer stones along the way."],["Khatgal","Arrive at the south shore of Lake Khuvsgul."],["Lake days","Kayaking, hiking and horse riding along the shore."],["Reindeer herders","Ride into the taiga to meet a Tsaatan family."],["Return south","Back via Bulgan to Ulaanbaatar."]]},
+naadam:{name:"Naadam Festival Tour",sum:"Wrestling, archery and horse racing at Mongolia's biggest summer festival.",route:["Ulaanbaatar","National stadium","Khui Doloon Khudag","Terelj"],it:[["Arrive","Welcome dinner in Ulaanbaatar."],["Opening ceremony","Reserved seats at the national stadium."],["Horse racing","Child jockeys race across the open steppe."],["Archery and ankle-bone shooting","See the traditional sports up close."],["Terelj National Park","Turtle Rock, Aryabal temple and a ger camp night."],["Chinggis Khaan statue","The 40 m steel statue at Tsonjin Boldog."],["Departure","Airport transfer."]]},
+eagle:{name:"Golden Eagle Festival",sum:"Kazakh eagle hunters of the Altai mountains compete in early October.",route:["Ulaanbaatar","Ölgii","Festival grounds","Altai valleys"],it:[["Fly to Ölgii","Domestic flight to Bayan-Ölgii province."],["Eagle hunter family","Stay with a Kazakh family and their eagle."],["Festival day one","Parade, eagle calling and riding contests."],["Festival day two","Kokpar, archery and the closing awards."],["Altai valleys","Explore the mountains and petroglyphs."],["Return","Fly back to Ulaanbaatar."]]},
+winter:{name:"Winter Nomad Experience",sum:"Frozen rivers, dog sledding and life in a warm ger at minus twenty.",route:["Ulaanbaatar","Terelj","Nomad family","Ulaanbaatar"],it:[["Terelj","Drive into the snowy national park."],["Dog sledding","Half day on the frozen river."],["Nomad family","Help with the herd and cook buuz together."],["Ice and stars","Walk on the frozen river under clear night skies."],["Return","Back to Ulaanbaatar."]]}
+};
+const UI={mn:{days:"өдөр",from:"Нэг хүнд, эхлэх үнэ",view:"Хөтөлбөр үзэх",close:"Хаах",start:"Эхлэх үнэ",pp:"хүн",style:"Хувийн эсвэл жижиг групп",day:i=>`${i}-р өдөр`,incH:"Үнэд багтсан",inc:["Англи хэлтэй хөтөч, жолооч","4x4 унаа","Гэр бааз, зочид буудлын хоног","Хотоос гадуурх бүх хоол","Байгалийн цогцолборын хураамж"],excH:"Үнэд багтаагүй",exc:["Олон улсын нислэг","Аяллын даатгал","Ундаа, цайны мөнгө"],req:"Энэ аяллыг захиалах",wd:["Ням","Даваа","Мягмар","Лхагва","Пүрэв","Баасан","Бямба"],date:(y,m,d,w)=>`${m}-р сарын ${d}, ${w}`,few:n=>`Ердөө ${n} үлдсэн`,open:n=>`${n} суудал сул`,eN:"Нэрээ оруулна уу.",eM:"Имэйл хаягаа зөв оруулна уу, жишээ нь name@gmail.com",ok:n=>`Баярлалаа, ${n}! Энэ демо тул хүсэлт илгээгдээгүй. Жинхэнэ сайт дээр таны хүсэлт шууд аяллын зөвлөхөд очно.`,cols:["Аялал","Эхлэх өдөр","Өдөр","Үнэ","Суудал"]},
+en:{days:"days",from:"From, per person",view:"View itinerary",close:"Close",start:"From",pp:"person",style:"Private or small group",day:i=>`Day ${i}`,incH:"Included",inc:["English-speaking guide and driver","4x4 transport","Ger camps and hotel nights","All meals outside the capital","Park entrance fees"],excH:"Not included",exc:["International flights","Travel insurance","Drinks and tips"],req:"Request this tour",wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],date:(y,m,d,w)=>`${w} ${d} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]} ${y}`,few:n=>`Only ${n} left`,open:n=>`${n} seats open`,eN:"Please enter your name.",eM:"Please enter a valid email, for example name@gmail.com",ok:n=>`Thank you, ${n}! This is a demo, so nothing was sent. On the live site your request goes straight to our travel advisors.`,cols:["Tour","Start date","Days","Price","Seats"]}};
+let lang="mn";try{if(localStorage.getItem("ecu-lang")==="en")lang="en"}catch(e){}
+const U=()=>UI[lang],CN=new Proxy({},{get:(o,k)=>CNS[lang][k]});
+const tx=t=>lang==="en"?Object.assign({},t,EN[t.id]):t;
+const D=[["gobi","2027-06-06"],["central","2027-06-20"],["naadam","2027-07-08"],["khuvsgul","2027-07-18"],["gobi","2027-08-01"],["central","2027-08-15"],["gobi","2027-09-05"],["eagle","2027-10-01"]];
+const seats=[6,4,2,5,8,3,7,2];
+const fmt=n=>"US$"+n.toLocaleString("en-US");
+const cats=["All",...new Set(T.map(t=>t.cat))];let cur="All";
+const chips=document.getElementById("chips"),grid=document.getElementById("grid");
+const drawChips=()=>{chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${c}">${CN[c]}</button>`).join("")};
+const drawTours=()=>{grid.innerHTML=T.filter(t=>cur==="All"||t.cat===cur).map(tx).map(t=>`<article class="tour rv"><div class="fr"><img class="ph" src="img/${t.img}.jpg" alt="${t.name}" loading="lazy"></div><div class="b"><h3>${t.name}</h3><span class="meta2">${t.days} ${U().days} · ${CN[t.cat]}</span><p>${t.sum}</p><div class="ft"><span class="price"><small>${U().from}</small>${fmt(t.price)}</span><button class="btn" data-t="${t.id}">${U().view}</button></div></div></article>`).join("")};
+chips.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=b.dataset.c;drawChips();drawTours()});
+const dlg=document.getElementById("dlg"),sheet=document.getElementById("sheet");
+let last=null;
+const open=id=>{last=document.activeElement;const t=tx(T.find(x=>x.id===id)),u=U();sheet.innerHTML=`<img class="top" src="img/${t.img}.jpg" alt=""><div class="in"><button class="x" aria-label="${u.close}" id="xx"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="pointer-events:none"><path d="M3 3l12 12M15 3 3 15"/></svg></button><h3 id="dt">${t.name}</h3><div class="meta"><span>${CN[t.cat]}</span><span>${t.days} ${u.days}</span><span>${u.start} ${fmt(t.price)} / ${u.pp}</span><span>${u.style}</span></div><div class="route">${t.route.map(r=>`<span>${r}</span>`).join(`<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l4 4-4 4"/></svg>`)}</div><ol class="days">${t.it.map((d,i)=>`<li><b>${u.day(i+1)}: ${d[0]}</b><span>${d[1]}</span></li>`).join("")}</ol><div class="inc"><div><h4>${u.incH}</h4><ul>${u.inc.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h4>${u.excH}</h4><ul>${u.exc.map(x=>`<li>${x}</li>`).join("")}</ul></div></div><a class="btn p" href="#plan" id="bk">${u.req}</a></div>`;dlg.classList.add("on");document.body.style.overflow="hidden";document.getElementById("xx").focus()};
+const close=()=>{if(!dlg.classList.contains("on"))return;dlg.classList.remove("on");document.body.style.overflow="";if(last&&last.focus)last.focus({preventScroll:true})};
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)open(b.dataset.t)});
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest("#xx"))close();if(e.target.id==="bk"){last=null;close()}});
+document.addEventListener("keydown",e=>{if(!dlg.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="Tab"){const q=[...sheet.querySelectorAll("button,a[href]")],fi=q[0],la=q[q.length-1];if(e.shiftKey&&document.activeElement===fi){e.preventDefault();la.focus()}else if(!e.shiftKey&&document.activeElement===la){e.preventDefault();fi.focus()}}});
+const drawDep=()=>{const u=U();document.querySelectorAll("#dates thead th").forEach((th,k)=>th.textContent=u.cols[k]);document.getElementById("dep").innerHTML=D.map(([id,d],i)=>{const t=tx(T.find(x=>x.id===id)),[y,m,dd]=d.split("-").map(Number),dt=new Date(y,m-1,dd),s=seats[i];return `<tr><td data-l="${u.cols[0]}"><b>${t.name}</b></td><td data-l="${u.cols[1]}" style="white-space:nowrap">${u.date(y,m,dd,u.wd[dt.getDay()])}</td><td data-l="${u.cols[2]}" class="n">${t.days}</td><td data-l="${u.cols[3]}" class="n">${fmt(t.price)}</td><td data-l="${u.cols[4]}"><span class="st ${s<=3?"few":"ok"}">${s<=3?u.few(s):u.open(s)}</span></td></tr>`}).join("")};
+const f=document.getElementById("f"),ok=document.getElementById("ok");
+const fld=(id,msg)=>{const el=document.getElementById(id),e=document.getElementById(id+"-e");el.setAttribute("aria-invalid",msg?"true":"false");e.textContent=msg||"";return !msg};
+f.addEventListener("submit",e=>{e.preventDefault();const n=document.getElementById("nm").value.trim(),m=document.getElementById("em").value.trim();
+const a=fld("nm",n?"":U().eN),b=fld("em",/^\S+@\S+\.\S+$/.test(m)?"":U().eM);
+if(!a||!b){ok.style.display="none";document.getElementById(a?"em":"nm").focus();return}
+ok.style.display="block";ok.textContent=U().ok(n);ok.focus()});
+const ST={"Демо хувилбар — аяллын нэр, үнэ, холбоо барих мэдээлэл жишээ болно":"Demo version — tour names, prices and contacts are sample content","Аяллууд":"Tours","Хуваарь":"Departures","Аялал төлөвлөх":"Plan my trip","Мэдээлэл":"Travel info","Холбоо барих":"Contact","Захиалах":"Book a tour","Жинхэнэ Монголыг мэдэр":"Ride into the real Mongolia","Говь, Орхоны хөндий, Хөвсгөл нуур хүрэх жижиг групп болон хувийн аяллууд. Тал нутагт өссөн туршлагатай хөтөч нар тань хамт.":"Small-group and private journeys across the Gobi, the Orkhon Valley and Lake Khuvsgul, led by local guides who grew up on the steppe.","Аяллууд үзэх":"Explore tours","Аяллаа төлөвлөх":"Plan a custom trip","Жижиг групп":"Small groups","8 хүртэл аялагчтай тогтмол хуваарьт аялал":"Fixed departures with up to 8 travellers","Хувийн аялал":"Private and custom","Таны сонгосон өдөр, хурд, хувийн хөтөч жолооч":"Your dates, your pace, your own driver-guide","Гэр бааз, малчин айл":"Ger camps and families","Зөвхөн зочид буудал биш, малчин айлд хоноглоно":"Stay with herders, not only in hotels","Англи хэлтэй хөтөч":"English-speaking guides","Бусад хэлээр хүсэлтээр":"Other languages on request","Манай аяллууд":"Our tours","Бүс нутаг бүрийн хамгийн гоё газруудыг хамарсан сонгодог маршрутууд. Аялал бүрийг таны хүссэн өдөр хувийн аялал болгон зохион байгуулна.":"Classic routes that show the best of each region. Every tour can run as a private trip on your own dates.","2027 оны тогтмол хуваарь":"2027 fixed departures","Тогтсон өдөр жижиг группт нэгдээрэй. Үнэ нэг хүнд, гэр эсвэл хоёр ортой өрөөнд хамт байрлах нөхцөлөөр.":"Join a small group on a set date. Prices are per person, sharing a ger or twin room.","Аяллаа өөрөө төлөвлө":"Plan your own trip","Хэзээ, хэрхэн аялахыг хүсч байгаагаа бидэнд хэлээрэй. Аяллын зөвлөх өдөр өдрөөр төлөвлөгөө, үнийн саналтай хариу илгээнэ.":"Tell us when and how you like to travel. A travel advisor replies with a day-by-day plan and a price.","Хүсэлтээ илгээх":"Send your request","Огноо, хүний тоо, үзэхийг хүссэн газрууд.":"Dates, group size and what you want to see.","Хөтөлбөрөө авах":"Get your itinerary","Маршрут, бааз, үйл ажиллагааг тантай хамт тохируулна.":"We shape the route, camps and activities with you.","Урьдчилгаагаар баталгаажуулах":"Confirm with a deposit","Хөтөч, жолооч, баазыг тань захиална.":"Your guide, driver and camps are booked.","Овог нэр":"Full name","Имэйл":"Email","Аялах сар":"Travel month","2027 оны 6-р сар":"June 2027","2027 оны 7-р сар (Наадам)":"July 2027 (Naadam)","2027 оны 8-р сар":"August 2027","2027 оны 9-р сар":"September 2027","2027 оны 10-р сар (Бүргэдийн баяр)":"October 2027 (Eagle Festival)","Өвөл":"Winter","Хараахан шийдээгүй":"Not sure yet","Аялагчийн тоо":"Travellers","9 ба түүнээс дээш":"9 or more","Сонирхол":"Interests","Говь":"Gobi desert","Морин аялал":"Horse riding","Малчин айлд хоноглох":"Nomad family stay","Нуур, явган аялал":"Lakes and hiking","Баяр наадам":"Festivals","Гэрэл зураг":"Photography","Нэмэлт хүсэлт":"Anything else?","Аяллын хэлбэр, төсөв, хоолны онцгой хэрэгцээ...":"Travel style, budget, dietary needs...","Хүсэлт илгээх":"Send request","Аяллын өмнө мэдэх зүйлс":"Before you travel","Аялагчдын хамгийн их асуудаг асуултын товч хариулт.":"Short answers to what travellers ask us most.","Хэзээ аялахад хамгийн тохиромжтой вэ?":"When is the best time to visit?","6–9-р сар бол дулаан, ногоон тал нутагтай гол улирал. Үндэсний их баяр наадам 7-р сарын 11–13-нд болдог. Баян-Өлгийн Бүргэдийн баяр 10-р сарын эхээр болно. Өвлийн аялал 12–3-р сард явагдана.":"June to September is the main season, with warm days and green steppe. Naadam is held on 11–13 July. The Golden Eagle Festival in Bayan-Ölgii is in early October. Winter trips run from December to March.","Виз хэрэгтэй юу?":"Do I need a visa?","Таны паспортоос хамаарна. Олон орны иргэд тодорхой хоногоор визгүй зорчих боломжтой. Өөрийн улс дахь Монгол Улсын ЭСЯ-наас лавлаарай. Шаардлагатай бол бид урилгын бичиг гаргаж өгнө.":"It depends on your passport. Many nationalities can visit visa-free for a set number of days. Check with the Mongolian embassy in your country; we provide an invitation letter if you need one.","Зам, унаа ямар вэ?":"What are the roads and vehicles like?","Хотоос гадна ихэнх зам шороон байдаг. Бид туршлагатай жолоочтой, сайн арчлагдсан 4x4 машин эсвэл УАЗ-аар явна.":"Outside the cities many roads are dirt tracks. We travel in well-kept 4x4 vehicles or UAZ vans with experienced drivers.","Хаана хоноглох вэ?":"Where do we sleep?","Нийтийн шүршүүртэй жуулчны гэр баазад, зарим шөнө малчин айлд, Улаанбаатарт зочид буудалд хоноглоно. Тансаг зэрэглэлийн бааз сонгох боломжтой.":"In tourist ger camps with shared shower blocks, with nomad families on some nights, and in hotels in Ulaanbaatar. Upgrades to deluxe camps are available.","Юу авч явах вэ?":"What should I pack?","Давхарлаж өмсөх хувцас. Зун ч гэсэн тал нутгийн шөнө хүйтэн байдаг. Дулаан цамц, салхины хүрэм, малгай, нарны тос, тав тухтай гутал, толгойн гэрэл авч яваарай.":"Layers. Even in summer, nights on the steppe are cold. Bring a warm fleece, a windproof jacket, a sun hat, sunscreen, good walking shoes and a headlamp.","Төлбөрөө яаж төлөх вэ?":"How do I pay?","Урьдчилгаа төлснөөр суудал баталгаажиж, үлдэгдлийг аялал эхлэхээс өмнө төлнө. Банкны шилжүүлэг, картаар төлөх талаар бидэнтэй холбогдоно уу.":"A deposit confirms your place, and the balance is due before the tour starts. Ask us about bank transfer and card payment.","Аяллын зөвлөхтэй холбогдох":"Talk to a travel advisor","Бид ихэвчлэн нэг ажлын өдөрт багтаан хариулдаг.":"We usually reply within one working day.","WhatsApp, утас":"WhatsApp and phone","Даваа–Бямба, 9:00–18:00":"Mon–Sat, 9:00–18:00 Ulaanbaatar time","ECU Tour хуудас":"ECU Tour page","Мессежээр бичиж болно":"Send us a message","Оффис":"Office","Элит Чанар Урлал ХХК":"Elite Chanar Urlal LLC","Улаанбаатар хот":"Ulaanbaatar, Mongolia","© 2027 ECU Tour · Элит Чанар Урлал ХХК":"© 2027 ECU Tour · Elite Chanar Urlal LLC","Демо сайт · холбоо барих мэдээлэл жишээ":"Demo website · contact details are placeholders","Тал нутагт морьтой аялагчид гэр рүү явж байна":"Two riders crossing the steppe toward a ger","WhatsApp-аар бичих":"Chat on WhatsApp","Таны Монгол аялал эндээс эхэлнэ":"Your Mongolia journey starts here","Хэдхэн мөр бичээд л хангалттай. Бид таны хүсэлд тохирсон хөтөлбөрийг 24 цагийн дотор илгээнэ.":"A few lines is all it takes. We send you an itinerary shaped around your wishes within 24 hours.","Говийн элсэн манхан дээгүүр явж буй тэмээн жин":"A camel caravan crossing the Gobi dunes","Хэл / Language":"Language / Хэл","Цэс":"Menu"};
+const skip=new Set(["SCRIPT","STYLE"]),dyn=["chips","grid","dep","sheet","ok","nm-e","em-e"];
+const nodes=[],attrs=[];
+const walk=el=>{if(skip.has(el.nodeName)||dyn.includes(el.id)||el.nodeName==="THEAD")return;for(const c of el.childNodes){if(c.nodeType===3){const k=c.nodeValue.trim();if(ST[k])nodes.push([c,c.nodeValue,c.nodeValue.replace(k,ST[k])])}else if(c.nodeType===1){for(const a of ["placeholder","alt","aria-label"]){const v=c.getAttribute(a);if(v&&ST[v])attrs.push([c,a,v,ST[v]])}walk(c)}}};
+walk(document.body);
+const nv=document.querySelector("nav"),bg=nv.querySelector(".burger");bg.addEventListener("click",()=>{const o=nv.classList.toggle("open");bg.setAttribute("aria-expanded",o)});nv.querySelectorAll(".mnav a").forEach(a=>a.addEventListener("click",()=>{nv.classList.remove("open");bg.setAttribute("aria-expanded","false")}));const onS=()=>nv.classList.toggle("sc",scrollY>40);addEventListener("scroll",onS,{passive:true});onS();
+const setLang=l=>{lang=l;try{localStorage.setItem("ecu-lang",l)}catch(e){}document.documentElement.lang=l;document.title=l==="en"?"ECU Tour Mongolia":"ECU Tour Монгол";for(const [n,mn,en] of nodes)n.nodeValue=l==="en"?en:mn;for(const [el,a,mn,en] of attrs)el.setAttribute(a,l==="en"?en:mn);document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));close();drawChips();drawTours();drawDep();for(const id of ["nm","em"]){if(document.getElementById(id).getAttribute("aria-invalid")==="true")fld(id,id==="nm"?U().eN:U().eM)}if(ok.style.display==="block")ok.style.display="none"};
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+setLang(lang);
+}
+</script>
+</body>
+</html>
