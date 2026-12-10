@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1722);--ink:light-dark(#0f2a44,#eaf1f8);--mut:light-dark(#4b5d70,#a7b6c6);--or:light-dark(#1b6fb5,#4a9ee6);--orD:light-dark(#155a94,#7cbcf0);--warn:light-dark(#b85a0b,#ffab5e);--gr:light-dark(#23853f,#4cc06c);--card:light-dark(#ffffff,#152233);--line:light-dark(#e2e8ef,#2a3a4d);--sand:light-dark(#fbe9d2,#1c2a3a);--sky:light-dark(#eaf4fc,#14202b);--blue:light-dark(#1b6fb5,#6db4ee)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0d1722);--ink:light-dark(#0f2a44,#eaf1f8);--mut:light-dark(#4b5d70,#a7b6c6);--or:light-dark(#1b6fb5,#4a9ee6);--orD:light-dark(#155a94,#7cbcf0);--warn:light-dark(#b85a0b,#ffab5e);--gr:light-dark(#23853f,#4cc06c);--card:light-dark(#ffffff,#152233);--line:light-dark(#e2e8ef,#2a3a4d);--sand:light-dark(#fbe9d2,#1c2a3a);--sky:light-dark(#eaf4fc,#14202b);--blue:light-dark(#1b6fb5,#6db4ee)}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
@@ -89,7 +89,7 @@ nav .btn{min-height:42px}
 .next p{margin:0 0 14px;font-size:15px;color:#5f4a36}
 .next small{font-size:13px;font-weight:700;color:#23853f}
 .next .btn{min-height:44px;width:100%;justify-content:center;background:var(--or);color:#1b1712}
-@media(max-width:760px){.hero{min-height:640px}.hero>img{object-position:20% 50%}.hero .txt{grid-template-columns:1fr}.next{display:none}.hero::after{background:linear-gradient(0deg,rgba(25,15,5,.7) 0%,rgba(25,15,5,.25) 60%,rgba(25,15,5,.05) 100%)}}
+@media(max-width:760px){.hero{min-height:0;display:block;background:var(--bg);color:var(--ink)}.hero h1{color:var(--ink)}.hero p{color:var(--mut)}.hero .btn.o{color:var(--ink);border-color:var(--line)}.hero>img{position:relative;display:block;height:auto;aspect-ratio:16/10;object-position:50% 55%;animation:none!important}.hero .txt{animation:none!important;padding:26px 20px 34px}.hero h1{font-size:clamp(34px,10vw,44px)}.hero p{margin:12px 0 22px;font-size:17px}.hero h1,.hero p{text-shadow:none}.hero .txt{grid-template-columns:1fr}.next{display:none}.hero::after{display:none}}
 .stats{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
 .stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;padding:22px max(5vw,16px)}
 .stats b{display:block;font:800 18px Montserrat,sans-serif;color:var(--blue)}
