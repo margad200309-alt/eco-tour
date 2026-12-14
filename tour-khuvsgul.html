@@ -21,7 +21,7 @@
 .thero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.4) 0%,rgba(20,16,12,0) 30%,rgba(20,16,12,0) 50%,rgba(20,16,12,.7) 100%)}
 .thero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,7vh,80px)}
 .thero .crumb{color:#e9e0d2}.thero .crumb a{color:#fff}
-.thero .meta{display:flex;gap:18px;font:500 14px var(--sans);color:#efe5d6;margin-bottom:16px}
+.thero .meta{display:flex;gap:18px;font:500 15px var(--sans);color:#efe5d6;margin:18px 0 14px;letter-spacing:.02em}
 .thero h1{max-width:13ch}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .facts div{padding:28px 24px 28px 0;border-right:1px solid var(--line);margin-right:24px}
@@ -43,7 +43,9 @@
 .days p{color:var(--mut);margin-top:8px;max-width:58ch}
 @media(max-width:640px){.days li{grid-template-columns:1fr}}
 .inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,5vw,64px)}
-.inc h3{font-size:24px;margin-bottom:16px}
+.ih{font-size:clamp(32px,3.6vw,50px);margin-bottom:clamp(28px,4vw,48px)}
+.inc h3{font-size:24px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--char)}
+.inc ul li:first-child{border-top:0}
 .inc ul{margin:0;padding:0;list-style:none}
 .inc li{padding:10px 0;border-top:1px solid var(--line);color:var(--mut)}
 .inc dl{margin:0}.inc dt{font:500 13px var(--sans);color:var(--bronzeT);margin-top:14px}.inc dd{margin:4px 0 0}
@@ -66,8 +68,8 @@
 .book .price{font-size:34px}
 .book .price small{display:block;margin-bottom:4px}
 .book dl{margin:0;display:grid;gap:10px;font-size:15px}
-.book dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:10px}
-.book dt{color:var(--mut)}.book dd{margin:0;text-align:right}
+.book dl div{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:10px}
+.book dt{color:var(--mut);font-size:13px}.book dd{margin:0;color:var(--ink)}
 .book .btn{width:100%}
 .book .wa-l{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:1px solid var(--line);text-decoration:none;font:500 15px var(--sans)}
 .book .wa-l svg{width:20px;height:20px}
@@ -93,7 +95,7 @@
 <a class="brand" href="index.html"><img src="logo.jpg" alt="" width="40" height="40">ECU Tour</a>
 <nav class="nav" aria-label="Үндсэн цэс" data-t-aria-label="aria.nav"><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="about.html" data-p="about"><span data-t="nav.about">Бидний тухай</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a></nav>
 <div class="lang" role="group" aria-label="Хэл / Language"><button type="button" data-lang="mn" aria-pressed="true">МН</button><i aria-hidden="true">/</i><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-<a class="btn hcta" href="plan.html" data-p="plan"><span data-t="cta.plan">Аялал төлөвлөх</span></a>
+<a class="btn hcta" href="plan.html" data-p="plan"><span data-t="cta.plan">Аяллаа төлөвлөх</span></a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Цэс" data-t-aria-label="aria.menu"><span></span></button>
 </div></header>
 <div class="sheet" id="sheet" aria-hidden="true"><a href="index.html" data-p="home"><span data-t="nav.home">Нүүр</span></a><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="about.html" data-p="about"><span data-t="nav.about">Бидний тухай</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a><a href="plan.html" data-p="plan"><span data-t="nav.plan">Аялал төлөвлөх</span></a><p class="small">+976 9900 0000 · info@ecutour.mn</p></div>
@@ -123,7 +125,7 @@
     <p data-t="td.free" class="small">Үнэгүй зөвлөгөө, захиалах үүрэггүй</p>
   </aside>
 </div></section>
-<section class="sec"><div class="wrap inc">
+<section class="sec"><div class="wrap"><h2 data-t="td.whatin" class="ih">Аялалд юу багтах вэ</h2></div><div class="wrap inc">
   <div><h3 data-t="td.inc">Үнэд багтсан</h3><ul>
     <li><span data-t="in.1">Англи хэлтэй хөтөч, жолооч</span></li><li><span data-t="in.2">4x4 унаа</span></li><li><span data-t="in.3">Гэр бааз, зочид буудлын хоног</span></li><li><span data-t="in.4">Хотоос гадуурх бүх хоол</span></li><li><span data-t="in.5">Байгалийн цогцолборын хураамж</span></li></ul></div>
   <div><h3 data-t="td.exc">Үнэд багтаагүй</h3><ul>
@@ -157,7 +159,7 @@
 <div class="bot"><span>© 2027 ECU Tour · <span data-t="ft.llc">Элит Чанар Урлал ХХК</span></span><span><span data-t="ft.demo">Демо хувилбар: үнэ, хуваарь, холбоо барих мэдээлэл, зураг нь жишээ</span></span></div>
 </div></footer>
 <a class="wa" href="https://wa.me/97699000000" aria-label="WhatsApp-аар бичих" data-t-aria-label="aria.wa"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg></a>
-<div class="mbar"><a class="btn" href="plan.html"><span data-t="cta.plan">Аялал төлөвлөх</span></a><a class="mwa" href="https://wa.me/97699000000" aria-label="WhatsApp"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg></a></div>
+<div class="mbar"><a class="btn" href="plan.html"><span data-t="cta.plan">Аяллаа төлөвлөх</span></a><a class="mwa" href="https://wa.me/97699000000" aria-label="WhatsApp"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg></a></div>
 <script src="js/data.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/site.js"></script>

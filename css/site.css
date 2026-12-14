@@ -80,7 +80,7 @@ p{margin:0;text-wrap:pretty}
 .lang{display:flex;align-items:center;gap:0;font:500 14px var(--sans)}
 .lang button{min-width:40px;min-height:44px;border:0;background:none;color:var(--mut);font:inherit;cursor:pointer;letter-spacing:.04em}
 .over .hdr:not(.sc) .lang button,.menu-open .lang button{color:rgba(255,255,255,.94)}
-.lang button[aria-pressed=true]{color:inherit!important;text-decoration:underline;text-decoration-color:var(--door);text-decoration-thickness:2px;text-underline-offset:7px}
+.lang button[aria-pressed=true]{color:inherit!important;font-weight:600}
 .lang i{opacity:.4;font-style:normal}
 .hdr .btn{min-height:44px;padding:0 20px}
 .over .hdr:not(.sc){text-shadow:0 1px 14px rgba(0,0,0,.45)}
@@ -118,12 +118,12 @@ p{margin:0;text-wrap:pretty}
 a:hover .frame img,.frame:hover img{transform:scale(1.03)}
 
 /* tour card (catalogue + featured) */
-.tcard{display:grid;gap:18px;text-decoration:none;color:inherit}
+.tcard{display:flex;flex-direction:column;gap:16px;text-decoration:none;color:inherit;height:100%}
 .tcard .frame{aspect-ratio:4/5}
 .tcard .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 13px var(--sans);color:var(--bronzeT);letter-spacing:.02em}
-.tcard h3{margin-top:2px}
+.tcard h3{margin-top:-8px}
 .tcard p{color:var(--mut);max-width:44ch}
-.tcard .foot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:14px;border-top:1px solid var(--line)}
+.tcard .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:14px;border-top:1px solid var(--line)}
 .price{font:400 22px var(--serif);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
 .price small{font:400 13px var(--sans);color:var(--mut);margin-right:6px}
 
@@ -179,7 +179,7 @@ a:hover .frame img,.frame:hover img{transform:scale(1.03)}
 /* missing-information markers: visible to the client, honest to visitors */
 .todo{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--sans);color:var(--bronzeT);border:1px dashed var(--bronze);padding:5px 9px;border-radius:2px;letter-spacing:.01em;white-space:nowrap}
 .todo::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--bronze)}
-.todo-card{margin:0;border:1px dashed var(--line);padding:clamp(22px,3vw,32px);display:grid;gap:16px;align-content:start;background:rgba(255,255,255,.35)}
+.todo-card{margin:0;border:1px solid var(--line);padding:clamp(22px,3vw,32px);display:grid;gap:16px;align-content:start;background:rgba(255,255,255,.35)}
 .todo-card p{color:var(--mut)}
 
 /* header CTA stays visible on scroll; mobile bottom CTA bar */
