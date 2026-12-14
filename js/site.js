@@ -39,15 +39,20 @@ const mbar=document.querySelector(".mbar");
 const onScroll2=()=>{if(mbar)mbar.classList.toggle("on",scrollY>window.innerHeight*.6&&!document.body.classList.contains("menu-open"))};
 addEventListener("scroll",()=>{onScroll();onScroll2()},{passive:true});onScroll();onScroll2();
 const burger=document.querySelector(".burger"),sheet=document.querySelector(".sheet");
-const setMenu=o=>{document.body.classList.toggle("menu-open",o);burger.setAttribute("aria-expanded",o);sheet.setAttribute("aria-hidden",!o);sheet.inert=!o;if(o)sheet.querySelector("a").focus()};
+const setMenu=o=>{document.body.classList.toggle("menu-open",o);burger.setAttribute("aria-expanded",o);sheet.setAttribute("aria-hidden",!o);sheet.inert=!o;if(o)sheet.querySelector(".snav a").focus();else burger.focus()};
 sheet.inert=true;
 burger.addEventListener("click",()=>setMenu(!document.body.classList.contains("menu-open")));
-addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-open")){setMenu(false);burger.focus()}});
-document.querySelectorAll(`.nav a,.sheet a,.hdr .hcta`).forEach(a=>{if(a.dataset.p===page)a.setAttribute("aria-current","page")});
+const scrim=document.querySelector(".scrim"),sx=document.querySelector(".sx");
+if(scrim)scrim.addEventListener("click",()=>setMenu(false));
+if(sx)sx.addEventListener("click",()=>setMenu(false));
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-open"))setMenu(false)});
+document.querySelectorAll(`.snav a,.hdr .hcta`).forEach(a=>{if(a.dataset.p===page)a.setAttribute("aria-current","page")});
 
 /* ---------- renderers ---------- */
 const R={};
-const card=(t,cls="")=>`<a class="tcard ${cls}" href="${tourUrl(t.id)}"><div class="frame"><picture><source type="image/webp" srcset="img/${t.img}-800.webp 800w, img/${t.img}.webp 1200w" sizes="(max-width:700px) 100vw, 45vw"><img src="img/${t.img}-800.jpg" srcset="img/${t.img}-800.jpg 800w, img/${t.img}.jpg 1200w" sizes="(max-width:700px) 100vw, 45vw" alt="${esc(t.name)}" loading="lazy" decoding="async" width="1200" height="900"></picture></div><div class="meta"><span>${esc(CAT(t.cat))}</span><span>${t.days} ${L("u.days")}</span></div><h3>${esc(t.name)}</h3><p>${esc(t.sum)}</p><div class="foot"><span class="price"><small>${L("u.from")}</small>${usd(t.price)}</span><span class="more">${L("u.itin")}${ARR}</span></div></a>`;
+const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const ROUTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg>';
+const card=(t,cls="")=>`<a class="tcard ${cls}" href="${tourUrl(t.id)}"><div class="frame"><picture><source type="image/webp" srcset="img/${t.img}-800.webp 800w, img/${t.img}.webp 1200w" sizes="(max-width:700px) 90vw, 40vw"><img src="img/${t.img}-800.jpg" srcset="img/${t.img}-800.jpg 800w, img/${t.img}.jpg 1200w" sizes="(max-width:700px) 90vw, 40vw" alt="${esc(t.name)}" loading="lazy" decoding="async" width="1200" height="900"></picture></div><div class="tbd"><h3>${esc(t.name)}</h3><ul class="meta"><li><i>${PIN}</i>${esc(CAT(t.cat))}</li><li><i>${ROUTE}</i>${t.days} ${L("u.days")}</li></ul><p>${esc(t.sum)}</p><div class="foot"><span class="price"><small>${L("u.from")}</small>${usd(t.price)}</span><span class="more">${L("u.itin")}${ARR}</span></div></div></a>`;
 
 R.home=()=>{const el=document.getElementById("featured");if(!el)return;el.innerHTML=["gobi","khuvsgul","eagle"].map((id,i)=>card(T(D.tours.find(t=>t.id===id)),"f"+i)).join("")};
 
@@ -148,12 +153,49 @@ R.guide=()=>{
   document.querySelectorAll(".gsec").forEach(s=>io.observe(s));
 };
 
-R.home_strip=()=>{const s=document.getElementById("strip");if(!s)return;const step=()=>s.querySelector("a").getBoundingClientRect().width+24;
-  document.getElementById("s-prev").addEventListener("click",()=>s.scrollBy({left:-step(),behavior:"smooth"}));
-  document.getElementById("s-next").addEventListener("click",()=>s.scrollBy({left:step(),behavior:"smooth"}));};
+/* destinations: 3D coverflow (without JS it stays a swipeable row) */
+R.home_strip=()=>{const s=document.getElementById("strip");if(!s)return;const cs=[...s.querySelectorAll(".cv")];if(!cs.length)return;
+  let cur=Math.floor(cs.length/2);s.classList.add("on");
+  const draw=()=>cs.forEach((c,i)=>{const d=i-cur,ad=Math.abs(d);
+    c.style.transform=`translateX(${d*58}%) translateZ(${-ad*120}px) rotateY(${d*-14}deg) scale(${1-ad*.08})`;
+    c.style.zIndex=20-ad;c.style.filter=ad?`blur(${Math.min(ad,2)*1.6}px) brightness(.85)`:"none";c.style.opacity=ad>2?0:1;
+    c.tabIndex=ad?-1:0;c.setAttribute("aria-hidden",ad?"true":"false");c.style.pointerEvents=ad>2?"none":"auto"});
+  const go=n=>{cur=Math.max(0,Math.min(cs.length-1,n));draw()};
+  cs.forEach((c,i)=>c.addEventListener("click",e=>{if(i!==cur){e.preventDefault();go(i)}}));
+  document.getElementById("s-prev").addEventListener("click",()=>go(cur-1));
+  document.getElementById("s-next").addEventListener("click",()=>go(cur+1));
+  s.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")go(cur-1);if(e.key==="ArrowRight")go(cur+1)});
+  let x0=null;s.addEventListener("pointerdown",e=>{x0=e.clientX});
+  s.addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1))});
+  s.addEventListener("dragstart",e=>e.preventDefault());
+  draw();};
+
+/* hero: fading slider with autoplay, dots and arrows */
+R.hero=()=>{const h=document.getElementById("hero");if(!h)return;const ss=[...h.querySelectorAll(".slide")];if(ss.length<2)return;
+  const dots=document.getElementById("h-dots");let cur=0,tm=null;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  dots.innerHTML=ss.map((_,i)=>`<button type="button" aria-label="${i+1} / ${ss.length}"></button>`).join("");
+  const db=[...dots.children];
+  const show=n=>{cur=(n+ss.length)%ss.length;ss.forEach((s,i)=>{const on=i===cur;s.classList.toggle("on",on);s.inert=!on;s.setAttribute("aria-hidden",!on);
+      if(on)s.querySelectorAll("img[loading=lazy]").forEach(im=>im.loading="eager")});
+    db.forEach((b,i)=>b.setAttribute("aria-current",i===cur))};
+  const play=()=>{if(reduce)return;clearInterval(tm);tm=setInterval(()=>show(cur+1),6500)};
+  const stop=()=>clearInterval(tm);
+  db.forEach((b,i)=>b.addEventListener("click",()=>{show(i);play()}));
+  document.getElementById("h-prev").addEventListener("click",()=>{show(cur-1);play()});
+  document.getElementById("h-next").addEventListener("click",()=>{show(cur+1);play()});
+  h.addEventListener("mouseenter",stop);h.addEventListener("mouseleave",play);
+  h.addEventListener("focusin",stop);h.addEventListener("focusout",play);
+  let x0=null;h.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+  h.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){show(cur+(dx<0?1:-1));play()}});
+  document.addEventListener("visibilitychange",()=>document.hidden?stop():play());
+  show(0);
+  // preload the other slides once the page has loaded
+  addEventListener("load",()=>setTimeout(()=>ss.forEach(s=>s.querySelectorAll("img[loading=lazy]").forEach(im=>im.loading="eager")),1200));
+  play();};
 
 /* ---------- language switch ---------- */
-const render=()=>{applyStatic();if(R[page])R[page]();if(page==="home"&&!R._strip){R.home_strip();R._strip=1}};
+const render=()=>{applyStatic();if(R[page])R[page]();if(page==="home"&&!R._strip){R.home_strip();R.hero();R._strip=1}};
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;store.set("ecu-lang",lang);
   if(page==="plan"){applyStatic();R._refill&&R._refill()}else if(page==="tours"){applyStatic();R._redraw()}else if(page==="guide"){applyStatic()}else render()}));
 render();

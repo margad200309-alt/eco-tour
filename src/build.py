@@ -96,36 +96,75 @@ NAV = [("home", "index.html", "Нүүр", "Home"), ("tours", "tours.html", "Ая
        ("guide", "guide.html", "Гарын авлага", "Travel guide"), ("about", "about.html", "Бидний тухай", "About us"), ("contact", "contact.html", "Холбоо барих", "Contact"),
        ("plan", "plan.html", "Аялал төлөвлөх", "Plan your trip")]
 
+ICO = {  # small line icons (stroke = currentColor)
+    "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    "phone": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+    "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+    "fb": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5h2.8l.7-3.5h-3.5V7.2c0-.7.4-1 1-1H15z"/></svg>',
+    "group": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg>',
+    "compass": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
+    "ger": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19v-6l9-5 9 5v6z"/><path d="M3 13c3-1.6 6-2.3 9-2.3s6 .7 9 2.3"/><path d="M10 19v-4h4v4"/><path d="M12 8V5"/></svg>',
+    "chat": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+}
+FLAG_MN = '<svg viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#c4272f"/><rect x="20" width="20" height="30" fill="#015197"/><g fill="#f9cf02"><circle cx="10" cy="7" r="1.6"/><circle cx="10" cy="11" r="2.3"/><path d="M7.4 13.3h5.2l-2.6 2.2z"/><rect x="7.4" y="16.6" width="5.2" height="1"/><rect x="7.4" y="24" width="5.2" height="1"/><rect x="5.2" y="16.6" width="1.3" height="8.4"/><rect x="13.5" y="16.6" width="1.3" height="8.4"/><circle cx="10" cy="20.8" r="2.1"/></g></svg>'
+FLAG_EN = '<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" clip-path="url(#ukc)" stroke="#c8102e" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg>'
+
 def header():
-    nav = "".join(f'<a href="{h}" data-p="{p}">{t("nav."+p, mn, en)}</a>' for p, h, mn, en in NAV[1:-1])
     sheet = "".join(f'<a href="{h}" data-p="{p}">{t("nav."+p, mn, en)}</a>' for p, h, mn, en in NAV[:-1])
     return f'''<a class="skip" href="#main">{t("skip","Үндсэн агуулга руу","Skip to content")}</a>
-<header class="hdr"><div class="wrap">
-<a class="brand" href="index.html"><img src="logo.jpg" alt="" width="40" height="40">ECU Tour</a>
-<nav class="nav" aria-label="{a('aria.nav','Үндсэн цэс','Main menu')}" data-t-aria-label="aria.nav">{nav}</nav>
-<div class="lang" role="group" aria-label="Хэл / Language"><button type="button" data-lang="mn" aria-pressed="true">МН</button><i aria-hidden="true">/</i><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-<a class="btn hcta" href="plan.html" data-p="plan">{t("cta.plan","Аяллаа төлөвлөх","Plan your trip")}</a>
-<button class="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="{a('aria.menu','Цэс','Menu')}" data-t-aria-label="aria.menu"><span></span></button>
+<header class="hdr"><div class="hwrap">
+<div class="hl"></div>
+<div class="hc"><a class="brand" href="index.html"><img src="logo.jpg" alt="" width="40" height="40">ECU Tour</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="{a('aria.menu','Цэс','Menu')}" data-t-aria-label="aria.menu"><span></span></button></div>
+<div class="hr"><a class="btn hcta" href="plan.html" data-p="plan">{t("cta.plan","Аяллаа төлөвлөх","Plan your trip")}</a></div>
 </div></header>
-<div class="sheet" id="sheet" aria-hidden="true">{sheet}<a class="btn light big scta" href="plan.html" data-p="plan">{t("cta.plan","Аяллаа төлөвлөх","Plan your trip")}{ARR}</a><p class="scon"><a href="https://wa.me/97699000000">WhatsApp</a><a href="tel:+97699000000">+976 9900 0000</a><a href="mailto:info@ecutour.mn">info@ecutour.mn</a></p></div>'''
+<div class="scrim" aria-hidden="true"></div>
+<div class="sheet" id="sheet" aria-hidden="true">
+<div class="shd"><a class="brand" href="index.html"><img src="logo.jpg" alt="" width="40" height="40">ECU Tour</a><button class="sx" type="button" aria-label="{a('aria.close','Хаах','Close')}" data-t-aria-label="aria.close">&times;</button></div>
+<nav class="snav" aria-label="{a('aria.nav','Үндсэн цэс','Main menu')}" data-t-aria-label="aria.nav">{sheet}</nav>
+<a class="btn big scta" href="plan.html" data-p="plan">{t("cta.plan","Аяллаа төлөвлөх","Plan your trip")}{ARR}</a><p class="scon"><a href="https://wa.me/97699000000">WhatsApp</a><a href="tel:+97699000000">+976 9900 0000</a><a href="mailto:info@ecutour.mn">info@ecutour.mn</a></p></div>
+<div class="lang" role="group" aria-label="Хэл / Language"><button type="button" data-lang="mn" aria-pressed="true" aria-label="Монгол" title="Монгол">{FLAG_MN}</button><button type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English">{FLAG_EN}</button></div>'''
 
 def footer():
     links = "".join(f'<li><a href="{h}">{t("nav."+p, mn, en)}</a></li>' for p, h, mn, en in NAV)
     tours = "".join(f'<li><a href="tour-{x["id"]}.html" data-tn="{x["id"]}">{html.escape(x["mn"]["name"])}</a></li>' for x in TOURS)
+    gal = "".join(f'<a href="tour-{x["id"]}.html"><img src="img/{x["img"]}-800.jpg" srcset="img/{x["img"]}-800.jpg 800w" sizes="(max-width:960px) 33vw, 200px" alt="" width="800" height="600" loading="lazy" decoding="async"><span class="vh" data-tn="{x["id"]}">{html.escape(x["mn"]["name"])}</span></a>' for x in TOURS)
     return f'''<footer class="ftr"><div class="wrap">
 <div class="top">
 <div><a class="brand" href="index.html"><img src="logo.jpg" alt="" width="40" height="40">ECU Tour</a>{t("ft.about","Элит Чанар Урлал ХХК-ийн аяллын брэнд. Монголын тал нутаг, говь, нуур, Алтай руу жижиг групп болон хувийн аялал.","The travel brand of Elite Chanar Urlal LLC. Small-group and private journeys across Mongolia's steppe, desert, lakes and Altai.","p",'class="small"')}</div>
-<div><p class="fh">{t("ft.site","Сайт","Site")}</p><ul>{links}</ul></div>
-<div><p class="fh">{t("ft.tours","Аяллууд","Journeys")}</p><ul>{tours}</ul></div>
-<div><p class="fh">{t("ft.contact","Холбоо барих","Contact")}</p><ul><li><a href="https://wa.me/97699000000">+976 9900 0000</a></li><li><a href="mailto:info@ecutour.mn">info@ecutour.mn</a></li><li><a href="https://www.facebook.com/sodonlineshop88">Facebook</a></li><li>{t("ft.city","Улаанбаатар хот","Ulaanbaatar, Mongolia")}</li></ul></div>
+<div><p class="fh">{t("ft.site","Сайт","Site")}</p><ul class="fl">{links}</ul></div>
+<div><p class="fh">{t("ft.tours","Аяллууд","Journeys")}</p><ul class="fl">{tours}</ul></div>
+<div><p class="fh">{t("ft.contact","Холбоо барих","Contact")}</p><ul class="fc"><li><i>{ICO["phone"]}</i><a href="https://wa.me/97699000000">+976 9900 0000</a></li><li><i>{ICO["mail"]}</i><a href="mailto:info@ecutour.mn">info@ecutour.mn</a></li><li><i>{ICO["fb"]}</i><a href="https://www.facebook.com/sodonlineshop88">Facebook</a></li><li><i>{ICO["pin"]}</i>{t("ft.city","Улаанбаатар хот","Ulaanbaatar, Mongolia")}</li></ul></div>
 </div>
-<div class="bot"><span>© {YEAR} ECU Tour · {t("ft.llc","Элит Чанар Урлал ХХК","Elite Chanar Urlal LLC")}</span>{demo('<span>'+t("ft.demo","Демо хувилбар: үнэ, хуваарь, холбоо барих мэдээлэл нь жишээ","Demo version: prices, dates and contact details are placeholders")+'</span>')}</div>
-</div></footer>
+<div class="fgal">{gal}</div>
+</div>
+<div class="bot"><div class="wrap"><span>© {YEAR} ECU Tour · {t("ft.llc","Элит Чанар Урлал ХХК","Elite Chanar Urlal LLC")}</span>{demo('<span>'+t("ft.demo","Демо хувилбар: үнэ, хуваарь, холбоо барих мэдээлэл нь жишээ","Demo version: prices, dates and contact details are placeholders")+'</span>')}</div></div>
+</footer>
 <a class="wa" href="https://wa.me/97699000000" aria-label="{a('aria.wa','WhatsApp-аар бичих','Chat on WhatsApp')}" data-t-aria-label="aria.wa">{WA_SVG}</a>
 <div class="mbar"><a class="btn" href="plan.html">{t("cta.plan","Аяллаа төлөвлөх","Plan your trip")}</a><a class="mwa" href="https://wa.me/97699000000" aria-label="WhatsApp">{WA_SVG}</a></div>'''
 
+# Inner pages get a photo banner holding the breadcrumb and the page title (moved out of .phead).
+BANNER = {"tours": "gobi", "about": "eagle", "departures": "naadam", "plan": "khuvsgul", "guide": "orkhon", "contact": "winter", "nf": "winter"}
+def banner(name, body):
+    img = BANNER.get(name)
+    if not img or '<div class="wrap phead' not in body:
+        return body, False
+    m_h1 = re.search(r'<h1\b[^>]*>.*?</h1>', body, re.S)
+    if not m_h1:
+        return body, False
+    h1 = m_h1.group(0); body = body.replace(h1, "", 1)
+    m_cr = re.search(r'<p class="crumb">.*?</p>', body, re.S)
+    crumb = ""
+    if m_cr:
+        crumb = m_cr.group(0); body = body.replace(crumb, "", 1)
+    ban = (f'<section class="pban"><img src="img/{img}.jpg" srcset="img/{img}-800.jpg 800w, img/{img}.jpg 1200w" sizes="100vw" alt="" width="1200" height="900" fetchpriority="high">'
+           f'<div class="wrap">{crumb}{h1}</div></section>\n')
+    return ban + body, True
+
 PAGES = []
 def page(name, file, title_mn, title_en, desc_mn, body, css="", over=False, extra_attrs="", og_img="hero-1200.jpg"):
+    body, has_ban = banner(name, body)
+    over = over or has_ban
     cls = ' class="over"' if over else ""
     url = CFG["base"] + ("" if file == "index.html" else file)
     robots = "index,follow" if CFG["live"] and file != "404.html" else "noindex,follow"
@@ -149,13 +188,14 @@ def page(name, file, title_mn, title_en, desc_mn, body, css="", over=False, extr
 <meta property="og:description" content="{html.escape(desc_mn)}">
 <meta property="og:image" content="{CFG["base"]}img/{og_img}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f4efe5">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/spectral-cyrillic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mulish-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mulish-cyrillic-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <style>
-.skip{{position:absolute;left:-999px;top:8px;z-index:99;background:var(--char);color:var(--ivory);padding:10px 16px}}.skip:focus{{left:8px}}
+.skip{{position:absolute;left:-999px;top:8px;z-index:99;background:var(--char);color:#fff;padding:10px 16px}}.skip:focus{{left:8px}}
 {css}
 </style>
 </head>
@@ -178,70 +218,118 @@ def page(name, file, title_mn, title_en, desc_mn, body, css="", over=False, extr
 # HOME
 # =====================================================================
 home_css = '''
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;background:#6d5639;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 55%;transform:scaleX(-1);animation:settle 2.4s var(--ease) both}
-@keyframes settle{from{transform:scaleX(-1) scale(1.08)}to{transform:scaleX(-1) scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.35) 0%,rgba(20,16,12,0) 28%,rgba(20,16,12,0) 45%,rgba(20,16,12,.62) 100%)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(48px,8vh,96px);display:grid;max-width:1440px}
-.hero p{max-width:40ch;margin-top:22px;font-size:clamp(17px,1.4vw,20px);color:#f2ebdf}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
-@media(max-width:520px){.hero .ctas{display:grid;grid-template-columns:1fr}.hero .ctas .btn{width:100%}}
-.hero .trust{margin-top:18px;font-size:14px;color:#e9e1d3}
-.hero h1{max-width:12ch}
-.hero .loc{font:400 13px var(--sans);color:#e8dfd0;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.04em;opacity:.85}
-@media(max-width:700px){.hero{min-height:88svh}.hero img{object-position:24% 50%}.hero::after{background:linear-gradient(180deg,rgba(20,16,12,.35) 0%,rgba(20,16,12,0) 22%,rgba(20,16,12,.15) 40%,rgba(20,16,12,.78) 72%,rgba(20,16,12,.85) 100%)}}
-.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,7vw,120px);align-items:end}
-.intro h2{max-width:20ch;font-size:clamp(34px,3.8vw,54px)}
-.intro .body{display:grid;gap:20px;max-width:46ch;color:var(--mut)}
+/* HERO: full-screen fading slider */
+.hero{position:relative;height:100svh;min-height:560px;color:#fff;background:#1f1f1f;overflow:hidden}
+.slide{position:absolute;inset:0;display:grid;align-items:center;opacity:0;visibility:hidden;transition:opacity 1.1s var(--ease),visibility 0s 1.1s}
+.slide.on{opacity:1;visibility:visible;transition:opacity 1.1s var(--ease)}
+.slide>img,.slide>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide.on>img,.slide.on>picture>img{animation:kb 9s ease-out both}
+.slide.flip>img,.slide.flip>picture>img{transform:scaleX(-1);object-position:42% 55%}
+.slide.flip.on>img,.slide.flip.on>picture>img{animation:kbf 9s ease-out both}
+@keyframes kbf{from{transform:scaleX(-1) scale(1.1)}to{transform:scaleX(-1) scale(1)}}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.38) 45%,rgba(0,0,0,.05) 80%),linear-gradient(0deg,rgba(0,0,0,.4),rgba(0,0,0,0) 40%)}
+.slide .wrap{position:relative;z-index:1;width:100%;padding-top:70px;padding-bottom:90px}
+.hcap{max-width:640px}
+.hcap h1,.hcap .h1{font:500 clamp(38px,4.8vw,62px)/1.12 var(--sans);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.hcap p{max-width:46ch;margin-top:20px;font-size:clamp(16px,1.25vw,18px);color:rgba(255,255,255,.88)}
+.slide.on .hcap>*{animation:capin 1s var(--ease) both}
+.slide.on .hcap>*:nth-child(2){animation-delay:.12s}.slide.on .hcap>*:nth-child(3){animation-delay:.24s}.slide.on .hcap>*:nth-child(4){animation-delay:.36s}
+@keyframes capin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hcap .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-items:center}
+.hcap .trust{margin-top:18px;font-size:14px;color:rgba(255,255,255,.78)}
+.hnav{position:absolute;z-index:2;left:0;right:0;bottom:clamp(24px,5vh,48px)}
+.hnav .wrap{display:flex;align-items:center;gap:18px}
+.dots{display:flex;gap:10px}
+.dots button{width:34px;height:20px;padding:0;border:0;background:none;cursor:pointer;display:grid;align-items:center}
+.dots button::before{content:"";height:3px;border-radius:2px;background:rgba(255,255,255,.4);transition:background .3s}
+.dots button[aria-current=true]::before{background:#fff}
+.hnav .ar{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.hnav .ar:hover{background:rgba(255,255,255,.15)}
+.hnav .ar svg{width:18px;height:18px}.hnav .ar.pv svg{transform:rotate(180deg)}
+@media(max-width:700px){.hero{height:92svh}.slide{align-items:end}.slide .wrap{padding-bottom:110px}.slide::after{background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.5) 50%,rgba(0,0,0,.15) 100%)}.hcap .ctas{display:grid;grid-template-columns:1fr}.hcap .ctas .btn{width:100%}.hnav .ar{display:none}}
+
+/* LEFT title column + RIGHT content column (repeating pattern) */
+.lr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,3fr);gap:clamp(28px,4vw,64px);align-items:start}
+.lcol{position:sticky;top:110px;display:grid;gap:18px;justify-items:start}
+.lcol .lead{font-size:15px}
+@media(max-width:900px){.lr{grid-template-columns:1fr}.lcol{position:static}}
+
+/* intro: photo collage + text */
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.collage{position:relative;padding:0 clamp(24px,4vw,56px) clamp(40px,5vw,70px) 0}
+.collage .c1{aspect-ratio:16/11}
+.collage .c2{position:absolute;right:0;bottom:0;width:46%;aspect-ratio:4/3;border:5px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.ibody{display:grid;gap:18px;justify-items:start}
+.ibody p{color:var(--mut)}
 @media(max-width:860px){.intro{grid-template-columns:1fr}}
-.xp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto;gap:clamp(20px,3vw,40px);margin-top:clamp(40px,6vw,80px)}
-.xp figure{margin:0;display:grid;gap:16px}
-.xp .a{grid-row:1/3}.xp .a .frame{aspect-ratio:4/5}
-.xp .b .frame,.xp .c .frame{aspect-ratio:16/10}
-.xp figcaption h3{font-size:clamp(22px,2vw,28px)}
-.xp figcaption p{color:var(--mut);margin-top:6px;max-width:44ch}
-@media(max-width:760px){.xp{grid-template-columns:1fr}.xp .a{grid-row:auto}}
-.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
-.strip{scroll-padding-inline:var(--gut);display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,26vw,340px);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px var(--gut) 24px;margin:clamp(36px,5vw,64px) calc(50% - 50vw) 0;padding-inline:max(var(--gut),calc(50vw - 640px + var(--gut)));scroll-padding-inline:max(var(--gut),calc(50vw - 640px + var(--gut)));scrollbar-width:none}
-.strip::-webkit-scrollbar{display:none}
-.strip a{scroll-snap-align:start;text-decoration:none;display:grid;gap:14px}
-.strip .frame{aspect-ratio:3/4}
-.strip h3{font-size:26px}
-.strip p{color:var(--mut);font-size:15px}
-.strip .dm{display:block;font:500 13px var(--sans);color:var(--bronzeT);margin-bottom:6px}
-.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:clamp(32px,5vw,56px)}
-.tgrid .todo-card{position:relative;min-height:220px;padding-top:72px}
-.tgrid .todo-card::before{content:"“";position:absolute;top:10px;left:clamp(20px,3vw,30px);font:300 84px/1 var(--serif);color:var(--bronze);opacity:.55}
-@media(max-width:860px){.tgrid{grid-template-columns:1fr}}
-.arrows{display:flex;gap:8px}
-@media(max-width:700px){.arrows{display:none}}
-.arrows button{width:48px;height:48px;border:1px solid var(--line);background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--ink);transition:border-color .3s,background .3s}
-.arrows button:hover{border-color:var(--char);background:var(--paper)}
+
+/* signature experiences: tall portrait cards */
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.mcard{position:relative;display:block;aspect-ratio:3/4.4;border-radius:var(--r);overflow:hidden;color:#fff;text-decoration:none;box-shadow:var(--shadow);transition:transform .45s var(--ease)}
+.mcard:hover{transform:translateY(-6px)}
+.mcard .frame{position:absolute;inset:0;border-radius:0}
+.mcard .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 52%,rgba(0,0,0,.78) 100%)}
+.mcard h3{position:absolute;top:20px;left:20px;right:20px;z-index:1;font-size:clamp(16px,1.35vw,19px);text-transform:uppercase;letter-spacing:.03em}
+.mcard p{position:absolute;left:20px;right:20px;bottom:20px;z-index:1;font-size:14px;color:rgba(255,255,255,.9)}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}.mcard{aspect-ratio:4/3.6}}
+
+/* destinations: 3D coverflow */
+.cover{position:relative;height:clamp(400px,40vw,500px);perspective:1200px}
+.cv{position:absolute;top:0;left:50%;width:clamp(230px,22vw,300px);height:100%;margin-left:calc(clamp(230px,22vw,300px)/-2);border-radius:var(--r);overflow:hidden;color:#fff;text-decoration:none;box-shadow:0 18px 40px rgba(0,0,0,.22);transition:transform .7s var(--ease),filter .7s var(--ease),opacity .7s var(--ease);will-change:transform}
+.cv img{width:100%;height:100%;object-fit:cover}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.82) 100%)}
+.cvc{position:absolute;left:20px;right:20px;bottom:20px;z-index:1;display:grid;gap:6px;justify-items:start}
+.cvc .dm{font:600 12px var(--sans);background:rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:5px 10px;border-radius:999px}
+.cvc h3{font-size:22px}
+.cvc p{font-size:14px;color:rgba(255,255,255,.86)}
+.cvc .go{margin-top:6px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:34px;border:1px solid rgba(255,255,255,.8);border-radius:6px}
+.cvc .go svg{width:18px;height:18px}
+.cover:not(.on){display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,70vw,300px);gap:16px;overflow-x:auto;height:auto;perspective:none;scroll-snap-type:x mandatory}
+.cover:not(.on) .cv{position:relative;left:auto;margin:0;aspect-ratio:3/4.4;height:auto;scroll-snap-align:start}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border:1px solid var(--char);background:#fff;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--ink);transition:background .3s,color .3s}
+.arrows button:hover{background:var(--char);color:#fff}
 .arrows svg{width:18px;height:18px}
 .arrows button:first-child svg{transform:rotate(180deg)}
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(36px,5vw,64px);align-items:stretch}
-@media(max-width:900px){.feat{grid-template-columns:1fr 1fr}.feat .f0{grid-column:1/-1}.feat .f0 .frame{aspect-ratio:16/11}}
-@media(max-width:600px){.feat{grid-template-columns:1fr}}
-.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,7vw,120px)}
-.why ul{list-style:none;margin:0;padding:0}
-.why li{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:6px 32px;padding:24px 0;border-top:1px solid var(--line)}
-.why li:last-child{border-bottom:1px solid var(--line)}
-.why b{font:400 22px var(--serif)}
-.why span{color:var(--mut)}
-@media(max-width:760px){.why{grid-template-columns:1fr}.why li{grid-template-columns:1fr}}
-.culture{position:relative;min-height:min(92svh,860px);display:grid;align-items:center;color:#fff;overflow:hidden;background:#4d5a33}
-.culture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.culture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,15,10,.82) 0%,rgba(18,15,10,.6) 40%,rgba(18,15,10,0) 72%)}
-.culture .wrap{position:relative;z-index:1;width:100%}
-.culture .panel{max-width:520px}
-.culture p{color:#efe7da;margin-top:20px}
-.culture .more{margin-top:24px;color:#fff}
-@media(max-width:700px){.culture{align-items:end;min-height:88svh}.culture::after{background:linear-gradient(0deg,rgba(18,15,10,.85) 0%,rgba(18,15,10,.55) 45%,rgba(18,15,10,0) 75%)}.culture .wrap{padding-bottom:48px}}
-.enq{text-align:left}
-.enq .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
-.enq h2{max-width:14ch}
-.enq .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
-@media(max-width:820px){.enq .wrap{grid-template-columns:1fr}.enq .acts{justify-content:flex-start}}
+
+/* featured journeys: card row */
+.feat{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,calc((100% - 48px)/2.25));gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 30px;margin:-6px -4px 0;scrollbar-width:thin}
+.feat .tcard{scroll-snap-align:start}
+@media(max-width:700px){.feat{grid-auto-columns:82%}}
+
+/* why ECU Tour: icon list */
+.why{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,30px)}
+.why li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 18px;align-items:start;background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.why i{grid-row:1/3;width:44px;height:44px;border-radius:8px;background:var(--char);color:#fff;display:grid;place-items:center}
+.why i svg{width:22px;height:22px}
+.why b{font:600 17px/1.35 var(--sans);text-transform:uppercase;letter-spacing:.02em}
+.why span{color:var(--mut);font-size:15px}
+@media(max-width:640px){.why{grid-template-columns:1fr}}
+
+/* testimonials */
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(28px,4vw,48px)}
+.tgrid .todo-card{position:relative;min-height:220px;padding-top:78px}
+.tgrid .todo-card::before{content:"“";position:absolute;top:8px;left:clamp(22px,3vw,32px);font:700 80px/1 Georgia,serif;color:var(--char);opacity:.18}
+@media(max-width:860px){.tgrid{grid-template-columns:1fr}}
+
+/* nomadic hospitality: wide image + text */
+.cult{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.cult .frame{aspect-ratio:16/10.5}
+.cult .ctext{display:grid;gap:18px;justify-items:start}
+.cult .ctext p{color:var(--mut)}
+@media(max-width:860px){.cult{grid-template-columns:1fr}}
+
+/* closing CTA banner */
+.ctab{position:relative;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) auto;align-items:center;gap:clamp(20px,3vw,44px);background:#fff;border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;padding-right:clamp(20px,3vw,40px)}
+.ctab::before{content:"";position:absolute;inset:0 0 0 260px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='120'%3E%3Cpath d='M8 0l40 60-40 60' fill='none' stroke='%231f1f1f' stroke-opacity='.09' stroke-width='1.4'/%3E%3C/svg%3E") 0 50%/64px 100% repeat-x;pointer-events:none}
+.ctab .frame{border-radius:0;height:100%;min-height:200px}
+.ctab .ctx{position:relative;padding:28px 0;display:grid;gap:10px}
+.ctab h2{font-size:clamp(22px,2.2vw,30px)}
+.ctab p{color:var(--mut);max-width:52ch}
+.ctab .acts{position:relative;display:flex;flex-wrap:wrap;gap:12px}
+.ctab .wab{gap:10px}.ctab .wab svg{width:20px;height:20px}.ctab .wab svg path{fill:#1fa855}
+@media(max-width:900px){.ctab{grid-template-columns:1fr;padding:0 0 24px}.ctab::before{display:none}.ctab .frame{min-height:0;aspect-ratio:16/8}.ctab .ctx,.ctab .acts{padding:0 24px}.ctab .acts{display:grid}.ctab .acts .btn{width:100%}}
 '''
 X = lambda img, alt_key, alt_mn, alt_en, w=1200, h=900, eager=False, sizes="(max-width:700px) 100vw, 50vw": f'<img src="img/{img}-800.jpg" srcset="img/{img}-800.jpg 800w, img/{img}.jpg 1200w" sizes="{sizes}" alt="{a(alt_key,alt_mn,alt_en)}" data-t-alt="{alt_key}" width="{w}" height="{h}"{"" if eager else " loading=" + chr(34) + "lazy" + chr(34)} decoding="async">'
 dests = [
@@ -254,7 +342,7 @@ dests = [
 def _dmeta(c,k):
     ts=[x for x in TOURS if x["cat"]==c]; n=len(ts); lo=min(x["price"] for x in ts)
     return t(k+".m",f"{n} аялал · US${lo:,}-аас",f"{n} journey{'s' if n>1 else ''} · from US${lo:,}","span",'class="dm"')
-strip = "".join(f'<a href="tours.html#{c}"><div class="frame">{X(img,k+".alt",mn,en,sizes="(max-width:700px) 70vw, 26vw")}</div><div>{_dmeta(c,k)}{t(k,mn,en,"h3")}{t(k+".p",pm,pe,"p")}</div></a>' for c, img, k, mn, en, pm, pe in dests)
+strip = "".join(f'<a class="cv" href="tours.html#{c}">{X(img,k+".alt",mn,en,sizes="(max-width:700px) 70vw, 300px")}<div class="cvc">{_dmeta(c,k)}{t(k,mn,en,"h3")}{t(k+".p",pm,pe,"p")}<span class="go">{ARR}</span></div></a>' for c, img, k, mn, en, pm, pe in dests)
 def HOW(cls="how"):
     return f'''<ol class="{cls}">
   <li>{t("hw.1","Хүсэлт илгээх","Send a request","b")}{t("hw.1p","Үнэгүй, захиалах үүрэггүй. Төлбөр шаардахгүй.","Free and without obligation. No payment needed.","span")}</li>
@@ -268,80 +356,100 @@ def HELPBAND():
   <div class="acts" style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn light" href="plan.html">{t("cta.plan","Аяллаа төлөвлөх","Plan your trip")}{ARR}</a><a class="btn ghost" href="https://wa.me/97699000000">WhatsApp</a></div>
 </div></section>'''
 
+SLIDE_IMG = lambda img, alt_key, alt_mn, alt_en: f'<img src="img/{img}.jpg" srcset="img/{img}-800.jpg 800w, img/{img}.jpg 1200w" sizes="100vw" alt="{a(alt_key,alt_mn,alt_en)}" data-t-alt="{alt_key}" width="1200" height="900" loading="lazy" decoding="async">'
 home_body = f'''
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"TravelAgency","name":"ECU Tour","legalName":"Elite Chanar Urlal LLC","description":"Small-group and private journeys in Mongolia: Gobi Desert, Orkhon Valley, Lake Khövsgöl, Altai and Naadam.","areaServed":"Mongolia","address":{{"@type":"PostalAddress","addressLocality":"Ulaanbaatar","addressCountry":"MN"}},"sameAs":["https://www.facebook.com/sodonlineshop88"],"url":"{CFG['base']}","logo":"{CFG['base']}logo.jpg","image":"{CFG['base']}img/hero.jpg"}}</script>
-<section class="hero">
-  <img src="img/hero-1600.jpg" srcset="img/hero-1200.jpg 1200w, img/hero-1600.jpg 1600w, img/hero.jpg 2200w" sizes="100vw" alt="{a('h.alt','Тал нутгаар гэр рүү морьтой явж буй хоёр хүн','Two riders crossing the steppe toward a ger')}" data-t-alt="h.alt" width="2200" height="1242" fetchpriority="high">
-  <div class="wrap">
-    <div>
+<section class="hero" id="hero" aria-roledescription="carousel" aria-label="ECU Tour">
+  <div class="slide flip on" aria-roledescription="slide">
+    <img src="img/hero-1600.jpg" srcset="img/hero-1200.jpg 1200w, img/hero-1600.jpg 1600w, img/hero.jpg 2200w" sizes="100vw" alt="{a('h.alt','Тал нутгаар гэр рүү морьтой явж буй хоёр хүн','Two riders crossing the steppe toward a ger')}" data-t-alt="h.alt" width="2200" height="1242" fetchpriority="high">
+    <div class="wrap"><div class="hcap">
       {t("h.h1","Монголыг нүүдэлчдийн нүдээр","See Mongolia through nomadic eyes","h1")}
       {t("h.p","Малчин айлд хоноглож, морь унаж, говийн манхан, Хөвсгөлийн тайга, Алтайн бүргэдчид хүртэл тал нутгийн хэмнэлээр аялна. Жижиг групп эсвэл зөвхөн танд зориулсан хувийн аялал.","Sleep in a herding family's ger, ride across open steppe, and travel at the steppe's own pace from Gobi dunes to Khövsgöl's taiga and the eagle hunters of the Altai. In a small group, or privately on your own dates.","p")}
-      <div class="ctas"><a class="btn light big" href="plan.html">{t("h.c2","Аяллаа төлөвлөх","Plan your trip")}{ARR}</a><a class="btn ghost" href="tours.html">{t("h.c1","Аяллууд үзэх","Explore our tours")}</a></div>
+      <div class="ctas"><a class="btn light big" href="plan.html">{t("h.c2","Аяллаа төлөвлөх","Plan your trip")}{ARR}</a><a class="btn ghost big" href="tours.html">{t("h.c1","Аяллууд үзэх","Explore our tours")}</a></div>
       {t("h.trust2","6 аялал, US$890-аас · Нэг ажлын өдөрт хариулна · Захиалах үүрэггүй, үнэгүй зөвлөгөө","6 journeys from US$890 · Reply within one working day · Free advice, no obligation","p",'class="trust"')}
-    </div>
+    </div></div>
   </div>
+  <div class="slide" aria-roledescription="slide">
+    {SLIDE_IMG("naadam","x.a.alt","Наадмын хурдан морины уралдаан","Child jockeys racing at Naadam")}
+    <div class="wrap"><div class="hcap">
+      {t("x.h2","Мартагдашгүй мөчүүд","Signature experiences","p",'class="h1"')}
+      {t("x.lead","Монголын нүүдлийн амьдралын хамгийн гайхалтай мөчүүдийг бид аяллын хөтөлбөртөө шингээдэг.","The moments of nomadic life we build our journeys around.","p")}
+      <div class="ctas"><a class="btn ghost big" href="tours.html">{t("i.more","Аяллуудтай танилцах","See the journeys")}{ARR}</a></div>
+    </div></div>
+  </div>
+  <div class="slide" aria-roledescription="slide">
+    {SLIDE_IMG("gobi","g.img1","Говийн манхан дээгүүр явж буй тэмээн жин","A camel caravan crossing the Gobi dunes")}
+    <div class="wrap"><div class="hcap">
+      {t("w.h2","Яагаад ECU Tour гэж","Why travel with ECU Tour","p",'class="h1"')}
+      {t("w.lead","Монголд аялахад зам, цаг агаар, хэл хамгийн их бэрхшээл учруулдаг. Бид тэдгээрийг шийдэж, та зөвхөн аяллаа мэдрэхэд анхаарна.","In Mongolia the roads, the weather and the language are the hard part. We take care of those, so you can simply be there.","p")}
+      <div class="ctas"><a class="btn ghost big" href="about.html">{t("w.more","Бидний тухай","About ECU Tour")}{ARR}</a></div>
+    </div></div>
+  </div>
+  <div class="hnav"><div class="wrap"><div class="dots" id="h-dots"></div><button type="button" class="ar pv" id="h-prev" aria-label="{a('aria.prev','Өмнөх','Previous')}" data-t-aria-label="aria.prev">{ARR}</button><button type="button" class="ar" id="h-next" aria-label="{a('aria.next','Дараах','Next')}" data-t-aria-label="aria.next">{ARR}</button></div></div>
 </section>
 
 <section class="sec"><div class="wrap intro">
-  {t("i.h2b","Жуулчин биш, зочин болж аялаарай","Travel as a guest, not a tourist","h2","class=\"rv\"")}
-  <div class="body rv">
+  <div class="collage rv"><div class="frame c1">{X("khuvsgul","p.alt","Хөвсгөл нуурын эрэг дэх модон завь","A wooden boat on the shore of Lake Khövsgöl",sizes="(max-width:860px) 100vw, 55vw")}</div><div class="frame c2">{X("winter","x.c.alt","Цастай Тэрэлжид гэр, нохой чарга","A ger and sled dogs in snowy Terelj",sizes="(max-width:860px) 46vw, 26vw")}</div></div>
+  <div class="ibody rv">
+    {t("i.h2b","Жуулчин биш, зочин болж аялаарай","Travel as a guest, not a tourist","h2",'class="stitle"')}
     {t("i.p1","ECU Tour бол Элит Чанар Урлал ХХК-ийн аяллын брэнд. Бид говь, Орхоны хөндий, Хөвсгөл нуур, Алтайн нуруу руу жижиг групп болон хувийн аяллыг зохион байгуулдаг.","ECU Tour is the travel brand of Elite Chanar Urlal LLC. We run small-group and private journeys to the Gobi, the Orkhon Valley, Lake Khövsgöl and the Altai.","p")}
     {t("i.p2","Аялал бүрийг таны хүссэн огноо, хурдад тааруулж, гэр баазад хоноглох, малчин айлд зочлох, морь унахаар төлөвлөнө.","Every journey is shaped around your dates and pace, with nights in ger camps, visits to herding families and time in the saddle.","p")}
-    <a class="more" href="tours.html">{t("i.more","Аяллуудтай танилцах","See the journeys")}{ARR}</a>
+    <a class="btn" href="tours.html">{t("i.more","Аяллуудтай танилцах","See the journeys")}{ARR}</a>
   </div>
 </div></section>
 
-<section class="sec paper"><div class="wrap">
-  <div class="shead">{t("x.h2","Мартагдашгүй мөчүүд","Signature experiences","h2","class=\"rv\"")}{t("x.lead","Монголын нүүдлийн амьдралын хамгийн гайхалтай мөчүүдийг бид аяллын хөтөлбөртөө шингээдэг.","The moments of nomadic life we build our journeys around.","p",'class="lead rv"')}</div>
-  <div class="xp">
-    <figure class="a rv"><a href="tour-naadam.html" class="frame">{X("naadam","x.a.alt","Наадмын хурдан морины уралдаан","Child jockeys racing at Naadam")}</a><figcaption>{t("x.a","Наадмын хурдан морь","The Naadam horse race","h3")}{t("x.a.p","Хүүхэд уяачид тал нутгийн дундуур уралдах зуны хамгийн том баяр.","Child jockeys race across open steppe at the summer's biggest festival.","p")}</figcaption></figure>
-    <figure class="b rv"><a href="tour-eagle.html" class="frame">{X("eagle","x.b.alt","Бүргэдтэй казах анчин Алтайд","A Kazakh eagle hunter in the Altai")}</a><figcaption>{t("x.b","Алтайн бүргэдчид","Eagle hunters of the Altai","h3")}{t("x.b.p","Намрын эхээр Баян-Өлгийд болдог Бүргэдийн баяр.","The Golden Eagle Festival, early autumn in Bayan-Ölgii.","p")}</figcaption></figure>
-    <figure class="c rv"><a href="tour-winter.html" class="frame">{X("winter","x.c.alt","Цастай Тэрэлжид гэр, нохой чарга","A ger and sled dogs in snowy Terelj")}</a><figcaption>{t("x.c","Өвлийн нүүдэл","A nomad's winter","h3")}{t("x.c.p","Нохой чарга, мөсөн гол, хасах хориод хэмд дулаахан гэр.","Dog sleds, frozen rivers and a warm ger at minus twenty.","p")}</figcaption></figure>
+<section class="sec" id="moments"><div class="wrap lr">
+  <div class="lcol rv">{t("x.h2","Мартагдашгүй мөчүүд","Signature experiences","h2",'class="stitle"')}{t("x.lead","Монголын нүүдлийн амьдралын хамгийн гайхалтай мөчүүдийг бид аяллын хөтөлбөртөө шингээдэг.","The moments of nomadic life we build our journeys around.","p",'class="lead"')}</div>
+  <div class="mgrid">
+    <a class="mcard rv" href="tour-naadam.html"><div class="frame">{X("naadam","x.a.alt","Наадмын хурдан морины уралдаан","Child jockeys racing at Naadam",sizes="(max-width:700px) 100vw, 25vw")}</div>{t("x.a","Наадмын хурдан морь","The Naadam horse race","h3")}{t("x.a.p","Хүүхэд уяачид тал нутгийн дундуур уралдах зуны хамгийн том баяр.","Child jockeys race across open steppe at the summer's biggest festival.","p")}</a>
+    <a class="mcard rv" href="tour-eagle.html"><div class="frame">{X("eagle","x.b.alt","Бүргэдтэй казах анчин Алтайд","A Kazakh eagle hunter in the Altai",sizes="(max-width:700px) 50vw, 25vw")}</div>{t("x.b","Алтайн бүргэдчид","Eagle hunters of the Altai","h3")}{t("x.b.p","Намрын эхээр Баян-Өлгийд болдог Бүргэдийн баяр.","The Golden Eagle Festival, early autumn in Bayan-Ölgii.","p")}</a>
+    <a class="mcard rv" href="tour-winter.html"><div class="frame">{X("winter","x.c.alt","Цастай Тэрэлжид гэр, нохой чарга","A ger and sled dogs in snowy Terelj",sizes="(max-width:700px) 50vw, 25vw")}</div>{t("x.c","Өвлийн нүүдэл","A nomad's winter","h3")}{t("x.c.p","Нохой чарга, мөсөн гол, хасах хориод хэмд дулаахан гэр.","Dog sleds, frozen rivers and a warm ger at minus twenty.","p")}</a>
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <div class="shead">{t("d.h2","Очих газрууд","Where we travel","h2","class=\"rv\"")}<div class="arrows"><button type="button" id="s-prev" aria-label="{a('aria.prev','Өмнөх','Previous')}" data-t-aria-label="aria.prev">{ARR}</button><button type="button" id="s-next" aria-label="{a('aria.next','Дараах','Next')}" data-t-aria-label="aria.next">{ARR}</button></div></div>
-  <div class="strip" id="strip">{strip}</div>
+<section class="sec"><div class="wrap lr">
+  <div class="lcol rv">{t("d.h2","Очих газрууд","Where we travel","h2",'class="stitle"')}<div class="arrows"><button type="button" id="s-prev" aria-label="{a('aria.prev','Өмнөх','Previous')}" data-t-aria-label="aria.prev">{ARR}</button><button type="button" id="s-next" aria-label="{a('aria.next','Дараах','Next')}" data-t-aria-label="aria.next">{ARR}</button></div></div>
+  <div class="cover" id="strip">{strip}</div>
 </div></section>
 
-<section class="sec paper"><div class="wrap">
-  <div class="shead">{t("f.h2","Онцлох аяллууд","Featured journeys","h2","class=\"rv\"")}<a class="more" href="tours.html">{t("f.all","Бүх аялал","All journeys")}{ARR}</a></div>
+<section class="sec"><div class="wrap lr">
+  <div class="lcol rv">{t("f.h2","Онцлох аяллууд","Featured journeys","h2",'class="stitle"')}<a class="btn" href="tours.html">{t("f.all","Бүх аялал","All journeys")}{ARR}</a></div>
   <div class="feat" id="featured"></div>
 </div></section>
 
-<section class="sec"><div class="wrap why">
-  <div class="rv">{t("w.h2","Яагаад ECU Tour гэж","Why travel with ECU Tour","h2")}{t("w.lead","Монголд аялахад зам, цаг агаар, хэл хамгийн их бэрхшээл учруулдаг. Бид тэдгээрийг шийдэж, та зөвхөн аяллаа мэдрэхэд анхаарна.","In Mongolia the roads, the weather and the language are the hard part. We take care of those, so you can simply be there.","p",'class="lead" style="margin-top:20px"')}<a class="more" href="about.html" style="margin-top:20px">{t("w.more","Бидний тухай","About ECU Tour")}{ARR}</a></div>
-  <ul class="rv">
-    <li>{t("w.1","Жижиг групп","Small groups","b")}{t("w.1p","8 хүртэл аялагчтай тогтмол хуваарьт аялал","Fixed departures with no more than eight travellers","span")}</li>
-    <li>{t("w.2","Хувийн аялал","Private journeys","b")}{t("w.2p","Таны сонгосон өдөр, хурд, хувийн хөтөч жолооч","Your dates, your pace, your own guide and driver","span")}</li>
-    <li>{t("w.3","Гэр бааз, малчин айл","Ger camps and herding families","b")}{t("w.3p","Зөвхөн зочид буудал биш, нүүдэлчдийн гэрт хоноглоно","Not only hotels: nights in the homes of nomadic families","span")}</li>
-    <li>{t("w.4","Англи хэлтэй хөтөч","English-speaking guides","b")}{t("w.4p","Бусад хэлээр хүсэлтээр","Other languages on request","span")}</li>
+<section class="sec"><div class="wrap lr">
+  <div class="lcol rv">{t("w.h2","Яагаад ECU Tour гэж","Why travel with ECU Tour","h2",'class="stitle"')}{t("w.lead","Монголд аялахад зам, цаг агаар, хэл хамгийн их бэрхшээл учруулдаг. Бид тэдгээрийг шийдэж, та зөвхөн аяллаа мэдрэхэд анхаарна.","In Mongolia the roads, the weather and the language are the hard part. We take care of those, so you can simply be there.","p",'class="lead"')}<a class="btn" href="about.html">{t("w.more","Бидний тухай","About ECU Tour")}{ARR}</a></div>
+  <ul class="why">
+    <li class="rv"><i>{ICO["group"]}</i>{t("w.1","Жижиг групп","Small groups","b")}{t("w.1p","8 хүртэл аялагчтай тогтмол хуваарьт аялал","Fixed departures with no more than eight travellers","span")}</li>
+    <li class="rv"><i>{ICO["compass"]}</i>{t("w.2","Хувийн аялал","Private journeys","b")}{t("w.2p","Таны сонгосон өдөр, хурд, хувийн хөтөч жолооч","Your dates, your pace, your own guide and driver","span")}</li>
+    <li class="rv"><i>{ICO["ger"]}</i>{t("w.3","Гэр бааз, малчин айл","Ger camps and herding families","b")}{t("w.3p","Зөвхөн зочид буудал биш, нүүдэлчдийн гэрт хоноглоно","Not only hotels: nights in the homes of nomadic families","span")}</li>
+    <li class="rv"><i>{ICO["chat"]}</i>{t("w.4","Англи хэлтэй хөтөч","English-speaking guides","b")}{t("w.4p","Бусад хэлээр хүсэлтээр","Other languages on request","span")}</li>
   </ul>
 </div></section>
 
-<section class="sec paper testi" aria-labelledby="ts-h"><div class="wrap">
-  <div class="shead">{t("ts.h2","Аялагчдын сэтгэгдэл","What travellers say","h2",'id="ts-h" class="rv"')}<a class="more" href="https://www.facebook.com/sodonlineshop88">{t("ts.fb","Facebook дахь сэтгэгдлүүд","Reviews on Facebook")}{ARR}</a></div>
+<section class="sec testi" aria-labelledby="ts-h"><div class="wrap">
+  <div class="shead">{t("ts.h2","Аялагчдын сэтгэгдэл","What travellers say","h2",'id="ts-h" class="stitle rv"')}<a class="more" href="https://www.facebook.com/sodonlineshop88">{t("ts.fb","Facebook дахь сэтгэгдлүүд","Reviews on Facebook")}{ARR}</a></div>
   <div class="tgrid">
-    <figure class="todo-card"><span class="todo">{t("todo","Мэдээлэл оруулна","To be added")}</span>{t("ts.ph","Бодит аялагчийн сэтгэгдэл, нэр, улс, аялсан аялал энд байрлана.","A real traveller's review, name, country and journey will appear here.","p")}</figure>
-    <figure class="todo-card"><span class="todo">{t("todo","Мэдээлэл оруулна","To be added")}</span>{t("ts.ph","Бодит аялагчийн сэтгэгдэл, нэр, улс, аялсан аялал энд байрлана.","A real traveller's review, name, country and journey will appear here.","p")}</figure>
-    <figure class="todo-card"><span class="todo">{t("todo","Мэдээлэл оруулна","To be added")}</span>{t("ts.ph","Бодит аялагчийн сэтгэгдэл, нэр, улс, аялсан аялал энд байрлана.","A real traveller's review, name, country and journey will appear here.","p")}</figure>
+    <figure class="todo-card rv"><span class="todo">{t("todo","Мэдээлэл оруулна","To be added")}</span>{t("ts.ph","Бодит аялагчийн сэтгэгдэл, нэр, улс, аялсан аялал энд байрлана.","A real traveller's review, name, country and journey will appear here.","p")}</figure>
+    <figure class="todo-card rv"><span class="todo">{t("todo","Мэдээлэл оруулна","To be added")}</span>{t("ts.ph","Бодит аялагчийн сэтгэгдэл, нэр, улс, аялсан аялал энд байрлана.","A real traveller's review, name, country and journey will appear here.","p")}</figure>
+    <figure class="todo-card rv"><span class="todo">{t("todo","Мэдээлэл оруулна","To be added")}</span>{t("ts.ph","Бодит аялагчийн сэтгэгдэл, нэр, улс, аялсан аялал энд байрлана.","A real traveller's review, name, country and journey will appear here.","p")}</figure>
   </div>
 </div></section>
 
-<section class="culture">
-  {X("orkhon","c.alt","Голын хөндийд бэлчих адуу, гэрүүд","Horses grazing by a river below a ger camp",1200,900,sizes="100vw")}
-  <div class="wrap"><div class="panel rv">
-    {t("c.h2","Нүүдэлчдийн зочломтгой ёс","Nomadic hospitality","h2")}
+<section class="sec"><div class="wrap cult">
+  <div class="frame rv">{X("orkhon","c.alt","Голын хөндийд бэлчих адуу, гэрүүд","Horses grazing by a river below a ger camp",sizes="(max-width:860px) 100vw, 56vw")}</div>
+  <div class="ctext rv">
+    {t("c.h2","Нүүдэлчдийн зочломтгой ёс","Nomadic hospitality","h2",'class="stitle"')}
     {t("c.p","Монгол гэрийн хаалга урагшаа хардаг бөгөөд айлд орсон зочныг сүүтэй цайгаар угтдаг. Малчид улирал бүр бэлчээр сэлгэн нүүдэг тул аялал бүр тухайн айлын амьдралын хэмнэлтэй уялдана.","A Mongolian ger faces south, and a guest is welcomed with salty milk tea. Herding families move with the seasons, so every visit follows the rhythm of the household you stay with.","p")}
-    <a class="more" href="guide.html#culture">{t("c.more","Ёс заншлын тухай унших","Read about customs")}{ARR}</a>
-  </div></div>
-</section>
-
-<section class="sec dark enq"><div class="wrap">
-  <div>{t("q.h2","Таны аялал нэг захидлаас эхэлнэ","Your journey begins with a single message","h2")}{t("q.p","Хэзээ, хэдүүлээ, юу үзэхийг хүсч байгаагаа бичээрэй. Аяллын зөвлөх өдөр өдрөөр хөтөлбөр, үнийн саналтай хариу илгээнэ.","Tell us when, with whom and what you would like to see. A travel advisor replies with a day-by-day plan and a price.","p",'class="lead" style="margin-top:20px"')}</div>
-  <div class="acts"><a class="btn light" href="plan.html">{t("q.c1","Аяллаа төлөвлөх","Plan your journey")}{ARR}</a><a class="btn ghost" href="https://wa.me/97699000000">WhatsApp</a></div>
+    <a class="btn" href="guide.html#culture">{t("c.more","Ёс заншлын тухай унших","Read about customs")}{ARR}</a>
+  </div>
 </div></section>
+
+<section class="sec tight enq"><div class="wrap"><div class="ctab rv">
+  <div class="frame">{X("eagle","x.b.alt","Бүргэдтэй казах анчин Алтайд","A Kazakh eagle hunter in the Altai",sizes="(max-width:900px) 100vw, 260px")}</div>
+  <div class="ctx">{t("q.h2","Таны аялал нэг захидлаас эхэлнэ","Your journey begins with a single message","h2")}{t("q.p","Хэзээ, хэдүүлээ, юу үзэхийг хүсч байгаагаа бичээрэй. Аяллын зөвлөх өдөр өдрөөр хөтөлбөр, үнийн саналтай хариу илгээнэ.","Tell us when, with whom and what you would like to see. A travel advisor replies with a day-by-day plan and a price.","p")}</div>
+  <div class="acts"><a class="btn big" href="plan.html">{t("q.c1","Аяллаа төлөвлөх","Plan your journey")}{ARR}</a><a class="btn ghost dk big wab" href="https://wa.me/97699000000">{WA_SVG}WhatsApp</a></div>
+</div></div></section>
 '''
 page("home", "index.html", "ECU Tour — Монголын жижиг групп, хувийн аялал", "ECU Tour — Small-group and private journeys in Mongolia",
      "Говь, Орхоны хөндий, Хөвсгөл, Алтай руу жижиг групп болон хувийн аялал. ECU Tour, Элит Чанар Урлал ХХК.", home_body, home_css, over=True)
@@ -400,7 +508,7 @@ tour_css = '''
 .days{list-style:none;margin:40px 0 0;padding:0}
 .days li{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px 40px;padding:28px 0;border-top:1px solid var(--line)}
 .days li:last-child{border-bottom:1px solid var(--line)}
-.days .dn{font:300 22px var(--serif);color:var(--bronzeT);white-space:nowrap}
+.days .dn{font:500 22px var(--serif);color:var(--bronzeT);white-space:nowrap}
 .days h3{font-size:clamp(22px,2vw,28px)}
 .days p{color:var(--mut);margin-top:8px;max-width:58ch}
 @media(max-width:640px){.days li{grid-template-columns:1fr}}
@@ -588,7 +696,7 @@ dep_css = '''
 .month ol{list-style:none;margin:0;padding:0}
 .month li{display:grid;grid-template-columns:5.5rem minmax(0,1fr) auto auto auto;gap:12px 32px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
 .month li:first-child{padding-top:0}
-.day b{display:block;font:300 44px/1 var(--serif);font-variant-numeric:lining-nums}
+.day b{display:block;font:500 44px/1 var(--serif);font-variant-numeric:lining-nums}
 .day span{font-size:13px;color:var(--mut)}
 .nm a{font:400 22px/1.25 var(--serif);text-decoration:none}.nm a:hover{text-decoration:underline}
 .nm .small{display:block;margin-top:4px}
@@ -821,7 +929,7 @@ contact_css = '''
 .cl li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:6px 32px;padding:26px 0;border-top:1px solid var(--line)}
 .cl li:last-child{border-bottom:1px solid var(--line)}
 .cl dt,.cl .k{font:500 14px var(--sans);color:var(--bronzeT)}
-.cl .v{font:300 clamp(24px,2.4vw,32px)/1.25 var(--serif)}
+.cl .v{font:500 clamp(24px,2.4vw,32px)/1.25 var(--serif)}
 .cl .v a{text-decoration:none}.cl .v a:hover{text-decoration:underline}
 .cl .small{display:block;margin-top:6px}
 .cpanel{display:grid;gap:22px}
