@@ -224,3 +224,7 @@ a:hover .frame img,.frame:hover img{transform:scale(1.03)}
   .send .acts{display:grid;grid-template-columns:1fr}.send .acts .btn,.send .btn.ghost.dk{width:100%}
   .phead h1{font-size:clamp(38px,11vw,52px)}
 }
+/* responsive images: <picture> must not add its own box */
+picture{display:contents}
+/* spam trap, invisible to people */
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}

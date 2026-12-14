@@ -2,6 +2,7 @@
 {
 const D=window.ECU, DICT=window.DICT||{};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const CFG=window.ECU_CFG||{whatsapp:"",email:""};
 const _qp=new URLSearchParams(location.search).get("lang");
 if(_qp==="en"||_qp==="mn")store.set("ecu-lang",_qp);
 const _st=store.get("ecu-lang");
@@ -46,7 +47,7 @@ document.querySelectorAll(`.nav a,.sheet a,.hdr .hcta`).forEach(a=>{if(a.dataset
 
 /* ---------- renderers ---------- */
 const R={};
-const card=(t,cls="")=>`<a class="tcard ${cls}" href="${tourUrl(t.id)}"><div class="frame"><img src="img/${t.img}-800.jpg" srcset="img/${t.img}-800.jpg 800w, img/${t.img}.jpg 1200w" sizes="(max-width:700px) 100vw, 45vw" alt="${esc(t.name)}" loading="lazy" decoding="async" width="1200" height="900"></div><div class="meta"><span>${esc(CAT(t.cat))}</span><span>${t.days} ${L("u.days")}</span></div><h3>${esc(t.name)}</h3><p>${esc(t.sum)}</p><div class="foot"><span class="price"><small>${L("u.from")}</small>${usd(t.price)}</span><span class="more">${L("u.itin")}${ARR}</span></div></a>`;
+const card=(t,cls="")=>`<a class="tcard ${cls}" href="${tourUrl(t.id)}"><div class="frame"><picture><source type="image/webp" srcset="img/${t.img}-800.webp 800w, img/${t.img}.webp 1200w" sizes="(max-width:700px) 100vw, 45vw"><img src="img/${t.img}-800.jpg" srcset="img/${t.img}-800.jpg 800w, img/${t.img}.jpg 1200w" sizes="(max-width:700px) 100vw, 45vw" alt="${esc(t.name)}" loading="lazy" decoding="async" width="1200" height="900"></picture></div><div class="meta"><span>${esc(CAT(t.cat))}</span><span>${t.days} ${L("u.days")}</span></div><h3>${esc(t.name)}</h3><p>${esc(t.sum)}</p><div class="foot"><span class="price"><small>${L("u.from")}</small>${usd(t.price)}</span><span class="more">${L("u.itin")}${ARR}</span></div></a>`;
 
 R.home=()=>{const el=document.getElementById("featured");if(!el)return;el.innerHTML=["gobi","khuvsgul","eagle"].map((id,i)=>card(T(D.tours.find(t=>t.id===id)),"f"+i)).join("")};
 
@@ -62,6 +63,7 @@ R.tours=()=>{
 R.tour=()=>{
   const id=document.body.dataset.tour,t=T(D.tours.find(x=>x.id===id));
   const set=(i,h)=>{const el=document.getElementById(i);if(el)el.innerHTML=h};
+  const hi=document.querySelector(".thero img");if(hi)hi.alt=t.name;
   set("t-name",esc(t.name));set("t-sum",esc(t.sum));
   set("t-meta",`<span>${esc(CAT(t.cat))}</span><span>${t.days} ${L("u.days")}</span>`);
   const TODO=`<span class="todo">${L("todo")}</span>`;
@@ -104,6 +106,7 @@ R.plan=()=>{
   const status=(cls,msg)=>{st.hidden=!msg;st.className="status "+(cls||"");st.textContent=msg||""};
   f.addEventListener("input",e=>{if(e.target.getAttribute("aria-invalid")==="true")fld(e.target.id,"")});
   const today=new Date();today.setHours(0,0,0,0);
+  const pd=document.getElementById("p-date");if(pd){const z=n=>String(n).padStart(2,"0");pd.min=`${today.getFullYear()}-${z(today.getMonth()+1)}-${z(today.getDate())}`}
   f.addEventListener("submit",async e=>{e.preventDefault();
     const v=id=>document.getElementById(id).value.trim();
     const dv=v("p-date"),dOk=!dv||new Date(dv+"T00:00")>=today;
@@ -118,11 +121,14 @@ R.plan=()=>{
     const lines=[`${L("f.name")}: ${payload.name}`,`${L("f.mail")}: ${payload.email}`,payload.phone?`${L("f.phone")}: ${payload.phone}`:"",`${L("f.tour")}: ${tourName}`,depTxt?`${L("p.dep")}: ${depTxt}`:"",dv?`${L("f.date")}: ${dv}`:`${L("f.when")}: ${monthTxt}`,`${L("f.pp")}: ${payload.travellers}`,ints.length?`${L("f.int")}: ${ints.join(", ")}`:"",payload.message?`${L("f.msg")}: ${payload.message}`:""].filter(Boolean);
     const body=lines.join("\n");
     document.getElementById("s-sum").textContent=body;
-    document.getElementById("s-mail").href=`mailto:info@ecutour.mn?subject=${encodeURIComponent(L("s.subject")+" — "+payload.name)}&body=${encodeURIComponent(body)}`;
-    document.getElementById("s-wa").href=`https://wa.me/97699000000?text=${encodeURIComponent(body)}`;
+    document.getElementById("s-mail").href=`mailto:${CFG.email}?subject=${encodeURIComponent(L("s.subject")+" — "+payload.name)}&body=${encodeURIComponent(body)}`;
+    document.getElementById("s-wa").href=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(body)}`;
     const ep=f.dataset.endpoint;
+    if(document.getElementById("p-web").value){return}  // honeypot filled: a bot, send nothing
     if(ep){go.disabled=true;status("",L("p.sending"));
-      try{const r=await fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);
+      try{const r=await fetch(ep,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload),signal:ac.signal});
+        clearTimeout(tm);
         if(!r.ok)throw new Error(r.status);status("ok",L("p.sent"));out.hidden=true;f.reset();fill();}
       catch(err){status("bad",L("p.fail"));out.hidden=false;}
       finally{go.disabled=false}
