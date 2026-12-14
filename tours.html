@@ -16,6 +16,7 @@
 .skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--char);color:var(--ivory);padding:10px 16px}.skip:focus{left:8px}
 
 .tabs{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:40px;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.tabs{flex-wrap:nowrap;overflow-x:auto;gap:24px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex:none;white-space:nowrap;padding:12px 0;min-height:44px}}
 .tab{position:relative;text-decoration:none;font:400 16px var(--sans);color:var(--mut);padding:14px 0;transition:color .3s}
 .tab sup{font-size:11px;margin-left:4px;color:var(--bronzeT)}
 .tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--door);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
@@ -36,7 +37,7 @@
 <a class="btn hcta" href="plan.html" data-p="plan"><span data-t="cta.plan">Аяллаа төлөвлөх</span></a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Цэс" data-t-aria-label="aria.menu"><span></span></button>
 </div></header>
-<div class="sheet" id="sheet" aria-hidden="true"><a href="index.html" data-p="home"><span data-t="nav.home">Нүүр</span></a><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="about.html" data-p="about"><span data-t="nav.about">Бидний тухай</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a><a href="plan.html" data-p="plan"><span data-t="nav.plan">Аялал төлөвлөх</span></a><p class="small">+976 9900 0000 · info@ecutour.mn</p></div>
+<div class="sheet" id="sheet" aria-hidden="true"><a href="index.html" data-p="home"><span data-t="nav.home">Нүүр</span></a><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="about.html" data-p="about"><span data-t="nav.about">Бидний тухай</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a><a class="btn light big scta" href="plan.html" data-p="plan"><span data-t="cta.plan">Аяллаа төлөвлөх</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg></a><p class="scon"><a href="https://wa.me/97699000000">WhatsApp</a><a href="tel:+97699000000">+976 9900 0000</a><a href="mailto:info@ecutour.mn">info@ecutour.mn</a></p></div>
 <main id="main">
 
 <div class="wrap phead">

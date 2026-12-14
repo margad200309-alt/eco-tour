@@ -209,3 +209,18 @@ a:hover .frame img,.frame:hover img{transform:scale(1.03)}
 .how.sm span{font-size:13px}
 .sec.dark .ask{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:32px;align-items:end}
 @media(max-width:760px){.sec.dark .ask{grid-template-columns:1fr}}
+/* ---- mobile polish ---- */
+.sheet .scta{margin-top:36px;align-self:flex-start;font:500 16px/1 var(--sans);transform:none;opacity:1;padding:0 30px}
+.sheet .scon{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:28px}
+.sheet .scon a{font:400 15px/1 var(--sans);color:#cfc5b4;padding:12px 0;transform:none;opacity:1}
+.more{min-height:44px}
+.crumb a{display:inline-block;padding:10px 0;margin:-10px 0}
+.ftr ul{gap:0}
+.ftr ul a{display:inline-block;padding:7px 0}
+@media(max-width:700px){
+  .sec.dark .acts,.enq .acts{display:grid!important;grid-template-columns:1fr;gap:12px;width:100%}
+  .sec.dark .acts .btn,.enq .acts .btn{width:100%}
+  form.req .btn.big{width:100%;justify-self:stretch}
+  .send .acts{display:grid;grid-template-columns:1fr}.send .acts .btn,.send .btn.ghost.dk{width:100%}
+  .phead h1{font-size:clamp(38px,11vw,52px)}
+}
