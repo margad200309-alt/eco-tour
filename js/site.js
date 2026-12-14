@@ -2,7 +2,10 @@
 {
 const D=window.ECU, DICT=window.DICT||{};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let lang=store.get("ecu-lang")==="en"?"en":"mn";
+const _qp=new URLSearchParams(location.search).get("lang");
+if(_qp==="en"||_qp==="mn")store.set("ecu-lang",_qp);
+const _st=store.get("ecu-lang");
+let lang=_st==="en"||_st==="mn"?_st:((navigator.languages&&navigator.languages[0]||navigator.language||"mn").toLowerCase().startsWith("mn")?"mn":"en");
 const page=document.body.dataset.page;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const L=(k)=>{const e=DICT[k];return e?e[lang==="en"?1:0]:k};
@@ -104,7 +107,7 @@ R.plan=()=>{
   f.addEventListener("submit",async e=>{e.preventDefault();
     const v=id=>document.getElementById(id).value.trim();
     const dv=v("p-date"),dOk=!dv||new Date(dv+"T00:00")>=today;
-    const checks=[["p-name",v("p-name")?"":L("e.name")],["p-mail",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("p-mail"))?"":L("e.mail")],["p-phone",/^\+?[\d\s()-]{7,}$/.test(v("p-phone"))&&v("p-phone").replace(/\D/g,"").length>=7?"":L("e.phone")],["p-date",dOk?"":L("e.date")]];
+    const checks=[["p-name",v("p-name")?"":L("e.name")],["p-mail",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("p-mail"))?"":L("e.mail")],["p-phone",!v("p-phone")||(/^\+?[\d\s()-]{7,}$/.test(v("p-phone"))&&v("p-phone").replace(/\D/g,"").length>=7)?"":L("e.phone")],["p-date",dOk?"":L("e.date")]];
     const bad=checks.filter(([id,m])=>!fld(id,m));
     if(bad.length){out.hidden=true;status("","");document.getElementById(bad[0][0]).focus();return}
     const ints=[...f.querySelectorAll('input[name=int]:checked')].map(x=>x.nextElementSibling.textContent);
@@ -112,7 +115,7 @@ R.plan=()=>{
     const depTxt=dep.value!==""?fmtDate(D.deps[+dep.value].date):"";
     const monthTxt=document.getElementById("p-month").selectedOptions[0].textContent;
     const payload={name:v("p-name"),email:v("p-mail"),phone:v("p-phone"),tour:sel.value||"",tour_name:tourName,departure:depTxt,start_date:dv,month:monthTxt,travellers:document.getElementById("p-pp").value,interests:ints,message:v("p-msg"),lang,source:location.pathname};
-    const lines=[`${L("f.name")}: ${payload.name}`,`${L("f.mail")}: ${payload.email}`,`${L("f.phone")}: ${payload.phone}`,`${L("f.tour")}: ${tourName}`,depTxt?`${L("p.dep")}: ${depTxt}`:"",dv?`${L("f.date")}: ${dv}`:`${L("f.when")}: ${monthTxt}`,`${L("f.pp")}: ${payload.travellers}`,ints.length?`${L("f.int")}: ${ints.join(", ")}`:"",payload.message?`${L("f.msg")}: ${payload.message}`:""].filter(Boolean);
+    const lines=[`${L("f.name")}: ${payload.name}`,`${L("f.mail")}: ${payload.email}`,payload.phone?`${L("f.phone")}: ${payload.phone}`:"",`${L("f.tour")}: ${tourName}`,depTxt?`${L("p.dep")}: ${depTxt}`:"",dv?`${L("f.date")}: ${dv}`:`${L("f.when")}: ${monthTxt}`,`${L("f.pp")}: ${payload.travellers}`,ints.length?`${L("f.int")}: ${ints.join(", ")}`:"",payload.message?`${L("f.msg")}: ${payload.message}`:""].filter(Boolean);
     const body=lines.join("\n");
     document.getElementById("s-sum").textContent=body;
     document.getElementById("s-mail").href=`mailto:info@ecutour.mn?subject=${encodeURIComponent(L("s.subject")+" — "+payload.name)}&body=${encodeURIComponent(body)}`;
@@ -126,6 +129,10 @@ R.plan=()=>{
       return}
     out.hidden=false;out.focus();out.scrollIntoView({behavior:"smooth",block:"center"});
   });
+  const cp=document.getElementById("s-copy");
+  if(cp)cp.addEventListener("click",async()=>{const txt=document.getElementById("s-sum").textContent;
+    try{await navigator.clipboard.writeText(txt);cp.textContent=L("p.copied")}
+    catch(e){const rg=document.createRange();rg.selectNodeContents(document.getElementById("s-sum"));const sl=getSelection();sl.removeAllRanges();sl.addRange(rg)}});
   document.getElementById("s-edit").addEventListener("click",()=>{out.hidden=true;document.getElementById("p-name").focus()});
 };
 

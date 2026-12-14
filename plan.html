@@ -17,17 +17,20 @@
 
 .pl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(40px,8vw,140px);align-items:start;padding-bottom:clamp(72px,10vw,140px)}
 .pl aside{position:sticky;top:120px;display:grid;gap:28px}
-.pl ol{list-style:none;margin:0;padding:0}
-.pl ol li{padding:20px 0;border-top:1px solid var(--line)}
-.pl ol li:last-child{border-bottom:1px solid var(--line)}
-.pl ol b{display:block;font:400 22px var(--serif)}
-.pl ol span{color:var(--mut)}
+
 .pl aside .frame{aspect-ratio:4/3}
 form.req{display:grid;gap:30px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
 .req .note{font-size:14px;color:var(--mut)}
 .send[hidden]{display:none}
+.fgroup{font:500 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--bronzeT);margin:8px 0 -10px;padding-top:8px;border-top:1px solid var(--line)}
+.pl aside .fgroup{border:0;margin:0 0 6px;padding:0}
+.trust{list-style:none;margin:28px 0 28px;padding:0;display:grid;gap:12px;font-size:15px;color:var(--mut)}
+.trust li{padding-left:26px;position:relative}
+.trust li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2px solid var(--bronze);border-bottom:2px solid var(--bronze);transform:rotate(-45deg)}
+.btn.ghost.dk{background:transparent;color:var(--ink);border-color:var(--char);justify-self:start}
+@media(max-width:900px){.pl aside .frame{display:none}}
 .status{padding:16px 18px;border-left:0;border:1px solid var(--line);background:var(--paper);font-size:15px}
 .status[hidden]{display:none}
 .status.ok{border-color:#2f6b3a;color:#1f4d29}
@@ -61,26 +64,28 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
 </div>
 <div class="wrap pl">
   <aside>
-    <ol>
-      <li><b data-t="p.s1">Хүсэлтээ бичих</b><span data-t="p.s1p">Огноо, хүний тоо, сонирхол.</span></li>
-      <li><b data-t="p.s2">Хөтөлбөр авах</b><span data-t="p.s2p">Маршрут, байр, үнийг тантай хамт тохируулна.</span></li>
-      <li><b data-t="p.s3">Урьдчилгаагаар баталгаажуулах</b><span data-t="p.s3p">Хөтөч, жолооч, баазыг тань захиална.</span></li>
-    </ol>
+    <p data-t="p.howh" class="fgroup">Захиалга хэрхэн явагддаг вэ</p>
+    <ol class="how">
+  <li><b data-t="hw.1">Хүсэлт илгээх</b><span data-t="hw.1p">Үнэгүй, захиалах үүрэггүй. Төлбөр шаардахгүй.</span></li>
+  <li><b data-t="hw.2">Хөтөлбөр, үнэ авах</b><span data-t="hw.2p">Нэг ажлын өдөрт багтаан хариулна.</span></li>
+  <li><b data-t="hw.3">Урьдчилгаагаар баталгаажуулах</b><span data-t="hw.3p">Зөвхөн хөтөлбөрөө зөвшөөрсний дараа.</span></li>
+</ol>
+    <ul class="trust">
+      <li><span data-t="tr.1">Монголд бүртгэлтэй орон нутгийн компани: Элит Чанар Урлал ХХК, Улаанбаатар</span></li>
+      <li><span data-t="tr.2">Энэ сайт картын мэдээлэл хэзээ ч асуухгүй</span></li>
+      <li><span data-t="tr.3">Англи хэлтэй хөтөч, хувийн эсвэл 8 хүртэл хүний групп</span></li>
+    </ul>
     <a class="more" href="https://wa.me/97699000000"><span data-t="p.wadirect">Шууд WhatsApp-аар бичих</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg></a>
     <div class="frame"><img src="img/khuvsgul-800.jpg" srcset="img/khuvsgul-800.jpg 800w, img/khuvsgul.jpg 1200w" sizes="(max-width:700px) 100vw, 50vw" alt="Хөвсгөл нуурын эрэг дэх модон завь" data-t-alt="p.alt" width="1200" height="900" loading="lazy" decoding="async"></div>
   </aside>
   <form class="req" id="req" novalidate data-endpoint="">
+    <p class="fgroup"><span data-t="p.trip">Таны аялал</span></p>
     <!-- CRM: set data-endpoint to an HTTPS URL that accepts a JSON POST
          {name,email,phone,tour,departure,start_date,month,travellers,interests[],message,lang,source}.
          The success message is shown only when that endpoint answers 2xx. -->
     <div class="row2">
-      <div class="field"><label for="p-name"><span data-t="p.name">Овог нэр</span></label><input id="p-name" name="name" autocomplete="name" required aria-describedby="p-name-e"><span class="err" id="p-name-e"></span></div>
-      <div class="field"><label for="p-mail"><span data-t="p.mail">Имэйл</span></label><input id="p-mail" name="email" type="email" autocomplete="email" required aria-describedby="p-mail-e"><span class="err" id="p-mail-e"></span></div>
-    </div>
-    <div class="field"><label for="p-phone"><span data-t="p.phone2">Утас (WhatsApp байвал илүү)</span></label><input id="p-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+44 7700 900123" aria-describedby="p-phone-h p-phone-e"><span class="hint" id="p-phone-h"><span data-t="p.phoneh">Улсын кодтой нь бичнэ үү</span></span><span class="err" id="p-phone-e"></span></div>
-    <div class="row2">
       <div class="field"><label for="p-tour"><span data-t="p.tour">Сонирхож буй аялал</span></label><select id="p-tour" name="tour"></select></div>
-      <div class="field"><label for="p-dep"><span data-t="p.dep">Тогтмол хуваарь</span></label><select id="p-dep" name="departure"></select></div>
+      <div class="field"><label for="p-dep"><span data-t="p.dep2">Тогтмол хуваарь (заавал биш)</span></label><select id="p-dep" name="departure"></select></div>
     </div>
     <div class="row2">
       <div class="field"><label for="p-date"><span data-t="p.date">Эхлэх огноо</span></label><input id="p-date" name="start_date" type="date" min="2027-01-01" aria-describedby="p-date-h p-date-e"><span class="hint" id="p-date-h"><span data-t="p.dateh">Мэдэхгүй бол ойролцоо сараа сонгоно уу</span></span><span class="err" id="p-date-e"></span></div>
@@ -89,7 +94,13 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
     <div class="field" style="max-width:50%"><label for="p-pp"><span data-t="p.pp">Аялагчийн тоо</span></label><select id="p-pp" name="travellers"><option>1</option><option selected>2</option><option>3–4</option><option>5–8</option><option>9+</option></select></div>
     <fieldset class="field"><legend><span data-t="p.int">Юу сонирхож байна вэ</span></legend><div class="chips"><label><input type="checkbox" name="int"><span data-t="int.gobi">Говь</span></label><label><input type="checkbox" name="int"><span data-t="int.horse">Морин аялал</span></label><label><input type="checkbox" name="int"><span data-t="int.family">Малчин айлд хоноглох</span></label><label><input type="checkbox" name="int"><span data-t="int.lake">Нуур, явган аялал</span></label><label><input type="checkbox" name="int"><span data-t="int.fest">Баяр наадам</span></label><label><input type="checkbox" name="int"><span data-t="int.photo">Гэрэл зураг</span></label><label><input type="checkbox" name="int"><span data-t="int.culture">Соёл, түүх</span></label></div></fieldset>
     <div class="field"><label for="p-msg"><span data-t="p.msg">Нэмэлт хүсэлт</span></label><textarea id="p-msg" name="message" placeholder="Аяллын хэлбэр, төсөв, хоолны онцгой хэрэгцээ..." data-t-placeholder="p.ph"></textarea></div>
-    <button class="btn big" type="submit" style="justify-self:start" id="p-go"><span data-t="p.go">Үргэлжлүүлэх</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg></button>
+    <p class="fgroup"><span data-t="p.you">Таны холбоо барих мэдээлэл</span></p>
+    <div class="row2">
+      <div class="field"><label for="p-name"><span data-t="p.name">Овог нэр</span></label><input id="p-name" name="name" autocomplete="name" required aria-describedby="p-name-e"><span class="err" id="p-name-e"></span></div>
+      <div class="field"><label for="p-mail"><span data-t="p.mail">Имэйл</span></label><input id="p-mail" name="email" type="email" autocomplete="email" required aria-describedby="p-mail-e"><span class="err" id="p-mail-e"></span></div>
+    </div>
+    <div class="field"><label for="p-phone"><span data-t="p.phone3">Утас / WhatsApp (заавал биш)</span></label><input id="p-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+44 7700 900123" aria-describedby="p-phone-h p-phone-e"><span class="hint" id="p-phone-h"><span data-t="p.phoneh">Улсын кодтой нь бичнэ үү</span></span><span class="err" id="p-phone-e"></span></div>
+    <button class="btn big" type="submit" style="justify-self:start" id="p-go"><span data-t="p.go2">Хүсэлтээ шалгах</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg></button>
     <p class="note" id="p-note"><span data-t="p.privacy">Сайт таны мэдээллийг хадгалахгүй. Дараагийн алхамд та өөрийн имэйл эсвэл WhatsApp-аар илгээнэ.</span></p>
     <div class="status" id="p-status" role="status" aria-live="polite" hidden></div>
     <div class="send" id="send" tabindex="-1" hidden>
@@ -97,6 +108,8 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
       <p data-t="p.readyp" class="small">Хүсэлт хараахан илгээгдээгүй. Доорх товчоор өөрийн имэйл эсвэл WhatsApp-аа нээгээд илгээх товч дарна уу.</p>
       <pre id="s-sum"></pre>
       <div class="acts"><a class="btn" id="s-mail" href="#"><span data-t="p.bymail">Имэйлээр илгээх</span></a><a class="btn ghost" id="s-wa" href="#"><span data-t="p.bywa">WhatsApp-аар илгээх</span></a></div>
+      <p class="small"><span data-t="p.direct">Имэйл програм нээгдэхгүй бол хүсэлтээ хуулаад шууд бичээрэй:</span> <a href="mailto:info@ecutour.mn">info@ecutour.mn</a></p>
+      <button type="button" class="btn ghost dk" id="s-copy"><span data-t="p.copy">Хүсэлтийг хуулах</span></button>
       <button type="button" class="linkish" id="s-edit"><span data-t="p.edit">Засах</span></button>
     </div>
   </form>

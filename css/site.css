@@ -196,3 +196,16 @@ a:hover .frame img,.frame:hover img{transform:scale(1.03)}
   .ftr .wrap{padding-bottom:96px}
 }
 .btn.big{min-height:58px;padding:0 34px;font-size:16px}
+/* how booking works */
+.how{list-style:none;margin:0;padding:0;counter-reset:hw}
+.how li{counter-increment:hw;position:relative;padding:18px 0 18px 46px;border-top:1px solid var(--line)}
+.how li:last-child{border-bottom:1px solid var(--line)}
+.how li::before{content:counter(hw);position:absolute;left:0;top:16px;width:30px;height:30px;border:1px solid var(--bronze);border-radius:50%;display:grid;place-items:center;font:400 16px/1 var(--serif);color:var(--bronzeT)}
+.how b{display:block;font:400 21px/1.25 var(--serif)}
+.how span{display:block;color:var(--mut);font-size:15px;margin-top:2px}
+.how.sm li{padding:10px 0 10px 34px}
+.how.sm li::before{width:22px;height:22px;top:10px;font-size:13px}
+.how.sm b{font:500 14px/1.35 var(--sans)}
+.how.sm span{font-size:13px}
+.sec.dark .ask{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:32px;align-items:end}
+@media(max-width:760px){.sec.dark .ask{grid-template-columns:1fr}}
