@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Говийн аялал — ECU Tour</title>
-<meta name="description" content="Говийн аялал: 8 өдөр. Дуут манхан, мөсөн хавцал, үлэг гүрвэлийн өндөг олдсон Баянзаг.">
-<meta property="og:title" content="Говийн аялал — ECU Tour">
-<meta property="og:description" content="Говийн аялал: 8 өдөр. Дуут манхан, мөсөн хавцал, үлэг гүрвэлийн өндөг олдсон Баянзаг.">
+<title>Говийн аялал — 8 өдөр | ECU Tour</title>
+<meta name="description" content="Говийн аялал: 8 өдөр, нэг хүнд US$1,490-аас. Дуут манхан, мөсөн хавцал, үлэг гүрвэлийн өндөг олдсон Баянзаг.">
+<meta property="og:title" content="Говийн аялал — 8 өдөр | ECU Tour">
+<meta property="og:description" content="Говийн аялал: 8 өдөр, нэг хүнд US$1,490-аас. Дуут манхан, мөсөн хавцал, үлэг гүрвэлийн өндөг олдсон Баянзаг.">
 <meta property="og:image" content="img/hero.jpg">
 <meta name="theme-color" content="#f4efe5">
 <link rel="icon" href="logo.jpg">
@@ -61,22 +61,47 @@
 .next svg{width:40px;height:40px;color:var(--bronze);transition:transform .4s var(--ease)}
 .next:hover svg{transform:translateX(8px)}
 
+.tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:clamp(32px,6vw,96px);align-items:start}
+.book{position:sticky;top:104px;background:var(--ivory);border:1px solid var(--line);padding:28px;display:grid;gap:18px}
+.book .price{font-size:34px}
+.book .price small{display:block;margin-bottom:4px}
+.book dl{margin:0;display:grid;gap:10px;font-size:15px}
+.book dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:10px}
+.book dt{color:var(--mut)}.book dd{margin:0;text-align:right}
+.book .btn{width:100%}
+.book .wa-l{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:1px solid var(--line);text-decoration:none;font:500 15px var(--sans)}
+.book .wa-l svg{width:20px;height:20px}
+.book .wa-l svg path{fill:#1fa855}
+.book .small{text-align:center}
+@media(max-width:980px){.tb{grid-template-columns:1fr}.book{position:static;order:-1}}
+.days{position:relative}
+.days li{position:relative;padding-left:0}
+@media(min-width:641px){.days li .dn{position:relative;padding-left:22px}.days li .dn::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--bronze);background:var(--paper)}.days li:first-child .dn::before,.days li:last-child .dn::before{background:var(--door);border-color:var(--door)}}
+.days .place{display:block;font:500 13px var(--sans);color:var(--bronzeT);margin-top:2px}
+.facts{grid-template-columns:repeat(6,minmax(0,1fr))}
+.facts dd .todo{margin-top:4px}
+@media(max-width:1100px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.facts div:nth-child(3n){border-right:0}.facts div{border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3n){border-right:1px solid var(--line)}.facts div:nth-child(2n){border-right:0}}
+.mprice{display:flex;flex-direction:column;justify-content:center;font:400 18px/1.1 var(--serif);white-space:nowrap;padding-right:4px}
+.mprice small{font:400 11px var(--sans);color:var(--mut)}
+
 </style>
 </head>
-<body data-page="tour" data-title-mn="Говийн аялал — ECU Tour" data-title-en="Gobi Desert Discovery — ECU Tour" data-tour="gobi" class="over">
+<body data-page="tour" data-title-mn="Говийн аялал — 8 өдөр | ECU Tour" data-title-en="Gobi Desert Discovery — 8 days | ECU Tour" data-tour="gobi" class="over">
 <a class="skip" href="#main"><span data-t="skip">Үндсэн агуулга руу</span></a>
 <header class="hdr"><div class="wrap">
 <a class="brand" href="index.html"><img src="logo.jpg" alt="" width="40" height="40">ECU Tour</a>
-<nav class="nav" aria-label="Үндсэн цэс" data-t-aria-label="aria.nav"><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="plan.html" data-p="plan"><span data-t="nav.plan">Аялал төлөвлөх</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a></nav>
+<nav class="nav" aria-label="Үндсэн цэс" data-t-aria-label="aria.nav"><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="about.html" data-p="about"><span data-t="nav.about">Бидний тухай</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a></nav>
 <div class="lang" role="group" aria-label="Хэл / Language"><button type="button" data-lang="mn" aria-pressed="true">МН</button><i aria-hidden="true">/</i><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-<a class="btn" href="plan.html"><span data-t="cta.enquire">Хүсэлт илгээх</span></a>
+<a class="btn hcta" href="plan.html" data-p="plan"><span data-t="cta.plan">Аялал төлөвлөх</span></a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Цэс" data-t-aria-label="aria.menu"><span></span></button>
 </div></header>
-<div class="sheet" id="sheet" aria-hidden="true"><a href="index.html" data-p="home"><span data-t="nav.home">Нүүр</span></a><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="plan.html" data-p="plan"><span data-t="nav.plan">Аялал төлөвлөх</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a><p class="small">+976 9900 0000 · info@ecutour.mn</p></div>
+<div class="sheet" id="sheet" aria-hidden="true"><a href="index.html" data-p="home"><span data-t="nav.home">Нүүр</span></a><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="about.html" data-p="about"><span data-t="nav.about">Бидний тухай</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a><a href="plan.html" data-p="plan"><span data-t="nav.plan">Аялал төлөвлөх</span></a><p class="small">+976 9900 0000 · info@ecutour.mn</p></div>
 <main id="main">
 
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TouristTrip", "name": "Gobi Desert Discovery", "description": "Singing dunes, ice-filled canyons and the Flaming Cliffs where dinosaur eggs were found.", "touristType": ["Adventure travel", "Cultural tourism"], "itinerary": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Place", "name": "Ulaanbaatar"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Place", "name": "Tsagaan Suvarga"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Place", "name": "Yolyn Am"}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Place", "name": "Khongoryn Els"}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Place", "name": "Bayanzag"}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Place", "name": "Ulaanbaatar"}}]}, "offers": {"@type": "Offer", "price": "1490", "priceCurrency": "USD", "description": "Starting price per person"}, "provider": {"@type": "TravelAgency", "name": "ECU Tour", "legalName": "Elite Chanar Urlal LLC", "sameAs": ["https://www.facebook.com/sodonlineshop88"]}}</script>
 <section class="thero">
-  <img src="img/gobi.jpg" alt="" width="1200" height="900" fetchpriority="high">
+  <img src="img/gobi.jpg" srcset="img/gobi-800.jpg 800w, img/gobi.jpg 1200w" sizes="100vw" alt="" width="1200" height="900" fetchpriority="high">
   <div class="wrap">
     <p class="crumb"><a href="index.html"><span data-t="nav.home">Нүүр</span></a> / <a href="tours.html"><span data-t="nav.tours">Аяллууд</span></a></p>
     <div class="meta" id="t-meta"></div>
@@ -88,9 +113,15 @@
   <h2 data-t="td.ov">Аяллын тойм</h2>
   <div><p class="lead" id="t-sum">Дуут манхан, мөсөн хавцал, үлэг гүрвэлийн өндөг олдсон Баянзаг.</p><ol class="route" id="t-route" aria-label="Маршрут" data-t-aria-label="aria.route"></ol></div>
 </div></section>
-<section class="sec paper"><div class="wrap">
-  <h2 data-t="td.it">Өдөр өдрөөр</h2>
-  <ol class="days" id="t-days"></ol>
+<section class="sec paper"><div class="wrap tb">
+  <div><h2 data-t="td.it">Өдөр өдрөөр</h2><ol class="days" id="t-days"></ol></div>
+  <aside class="book" aria-label="Захиалга" data-t-aria-label="aria.book">
+    <div class="price" id="b-price"></div>
+    <dl id="b-facts"></dl>
+    <a class="btn" id="t-ask" href="plan.html#gobi"><span data-t="td.askb">Энэ аяллыг захиалах</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg></a>
+    <a class="wa-l" href="https://wa.me/97699000000"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg><span data-t="td.wa">WhatsApp-аар асуух</span></a>
+    <p data-t="td.free" class="small">Үнэгүй зөвлөгөө, захиалах үүрэггүй</p>
+  </aside>
 </div></section>
 <section class="sec"><div class="wrap inc">
   <div><h3 data-t="td.inc">Үнэд багтсан</h3><ul>
@@ -99,7 +130,10 @@
     <li><span data-t="ex.1">Олон улсын нислэг</span></li><li><span data-t="ex.2">Аяллын даатгал</span></li><li><span data-t="ex.3">Ундаа, цайны мөнгө</span></li></ul></div>
   <div><h3 data-t="td.prac">Практик мэдээлэл</h3><dl>
     <dt><span data-t="td.stay">Байр</span></dt><dd id="t-stay"></dd>
-    <dt><span data-t="td.grp">Аяллын хэлбэр</span></dt><dd id="t-group"></dd>
+    <dt><span data-t="td.trans">Тээвэр</span></dt><dd id="t-trans"></dd>
+    <dt><span data-t="td.grp">Группийн хэмжээ</span></dt><dd id="t-group"></dd>
+    <dt><span data-t="td.diff">Хүндрэлийн түвшин</span></dt><dd><span class="todo"><span data-t="todo">Мэдээлэл оруулна</span></span></dd>
+    <dt><span data-t="td.pay">Төлбөр</span></dt><dd><a href="about.html#payment"><span data-t="td.payl">Төлбөр ба цуцлалтын нөхцөл</span></a></dd>
     <dt><span data-t="td.guide">Бэлтгэл</span></dt><dd><a href="guide.html"><span data-t="td.guidel">Аяллын гарын авлага унших</span></a></dd></dl></div>
 </div></section>
 <section class="sec paper"><div class="wrap">
@@ -108,7 +142,7 @@
 </div></section>
 <section class="sec dark"><div class="wrap ask">
   <div><h2 data-t="td.ask">Энэ аяллын талаар асуух</h2><p data-t="td.askp" class="lead" style="margin-top:18px">Огноо, хүний тоогоо бичээрэй. Бид хөтөлбөр, үнийн нарийвчилсан саналтай хариу өгнө.</p></div>
-  <a class="btn light" id="t-ask" href="plan.html#gobi"><span data-t="td.askb">Хүсэлт илгээх</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg></a>
+  <a class="btn light" id="t-ask2" href="plan.html#gobi"><span data-t="td.askb">Энэ аяллыг захиалах</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg></a>
 </div></section>
 <div class="wrap" id="t-next"></div>
 
@@ -116,13 +150,14 @@
 <footer class="ftr"><div class="wrap">
 <div class="top">
 <div><a class="brand" href="index.html"><img src="logo.jpg" alt="" width="40" height="40">ECU Tour</a><p data-t="ft.about" class="small">Элит Чанар Урлал ХХК-ийн аяллын брэнд. Монголын тал нутаг, говь, нуур, Алтай руу жижиг групп болон хувийн аялал.</p></div>
-<div><p class="fh"><span data-t="ft.site">Сайт</span></p><ul><li><a href="index.html"><span data-t="nav.home">Нүүр</span></a></li><li><a href="tours.html"><span data-t="nav.tours">Аяллууд</span></a></li><li><a href="departures.html"><span data-t="nav.departures">Хуваарь</span></a></li><li><a href="plan.html"><span data-t="nav.plan">Аялал төлөвлөх</span></a></li><li><a href="guide.html"><span data-t="nav.guide">Гарын авлага</span></a></li><li><a href="contact.html"><span data-t="nav.contact">Холбоо барих</span></a></li></ul></div>
+<div><p class="fh"><span data-t="ft.site">Сайт</span></p><ul><li><a href="index.html"><span data-t="nav.home">Нүүр</span></a></li><li><a href="tours.html"><span data-t="nav.tours">Аяллууд</span></a></li><li><a href="departures.html"><span data-t="nav.departures">Хуваарь</span></a></li><li><a href="guide.html"><span data-t="nav.guide">Гарын авлага</span></a></li><li><a href="about.html"><span data-t="nav.about">Бидний тухай</span></a></li><li><a href="contact.html"><span data-t="nav.contact">Холбоо барих</span></a></li><li><a href="plan.html"><span data-t="nav.plan">Аялал төлөвлөх</span></a></li></ul></div>
 <div><p class="fh"><span data-t="ft.tours">Аяллууд</span></p><ul><li><a href="tour-gobi.html" data-tn="gobi">Говийн аялал</a></li><li><a href="tour-central.html" data-tn="central">Орхоны хөндий, Хархорум</a></li><li><a href="tour-khuvsgul.html" data-tn="khuvsgul">Хөвсгөл нуур, Цаатан</a></li><li><a href="tour-naadam.html" data-tn="naadam">Наадмын аялал</a></li><li><a href="tour-eagle.html" data-tn="eagle">Бүргэдийн баяр</a></li><li><a href="tour-winter.html" data-tn="winter">Өвлийн нүүдэлчин</a></li></ul></div>
 <div><p class="fh"><span data-t="ft.contact">Холбоо барих</span></p><ul><li><a href="https://wa.me/97699000000">+976 9900 0000</a></li><li><a href="mailto:info@ecutour.mn">info@ecutour.mn</a></li><li><a href="https://www.facebook.com/sodonlineshop88">Facebook</a></li><li><span data-t="ft.city">Улаанбаатар хот</span></li></ul></div>
 </div>
 <div class="bot"><span>© 2027 ECU Tour · <span data-t="ft.llc">Элит Чанар Урлал ХХК</span></span><span><span data-t="ft.demo">Демо хувилбар: үнэ, хуваарь, холбоо барих мэдээлэл, зураг нь жишээ</span></span></div>
 </div></footer>
 <a class="wa" href="https://wa.me/97699000000" aria-label="WhatsApp-аар бичих" data-t-aria-label="aria.wa"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg></a>
+<div class="mbar"><a class="btn" href="plan.html"><span data-t="cta.plan">Аялал төлөвлөх</span></a><a class="mwa" href="https://wa.me/97699000000" aria-label="WhatsApp"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg></a></div>
 <script src="js/data.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/site.js"></script>

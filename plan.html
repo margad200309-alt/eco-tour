@@ -28,6 +28,11 @@ form.req{display:grid;gap:30px}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
 .req .note{font-size:14px;color:var(--mut)}
 .send[hidden]{display:none}
+.status{padding:16px 18px;border-left:0;border:1px solid var(--line);background:var(--paper);font-size:15px}
+.status[hidden]{display:none}
+.status.ok{border-color:#2f6b3a;color:#1f4d29}
+.status.bad{border-color:#a3271b;color:#7d1d14}
+@media(max-width:700px){.field[style]{max-width:none!important}}
 .send{background:var(--paper);border-top:2px solid var(--char);padding:clamp(24px,4vw,40px);display:grid;gap:18px}
 .send:focus{outline:none}
 .send pre{margin:0;white-space:pre-wrap;font:400 15px/1.6 var(--sans);color:var(--mut);background:var(--ivory);padding:16px}
@@ -41,12 +46,12 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
 <a class="skip" href="#main"><span data-t="skip">Үндсэн агуулга руу</span></a>
 <header class="hdr"><div class="wrap">
 <a class="brand" href="index.html"><img src="logo.jpg" alt="" width="40" height="40">ECU Tour</a>
-<nav class="nav" aria-label="Үндсэн цэс" data-t-aria-label="aria.nav"><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="plan.html" data-p="plan"><span data-t="nav.plan">Аялал төлөвлөх</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a></nav>
+<nav class="nav" aria-label="Үндсэн цэс" data-t-aria-label="aria.nav"><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="about.html" data-p="about"><span data-t="nav.about">Бидний тухай</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a></nav>
 <div class="lang" role="group" aria-label="Хэл / Language"><button type="button" data-lang="mn" aria-pressed="true">МН</button><i aria-hidden="true">/</i><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-<a class="btn" href="plan.html"><span data-t="cta.enquire">Хүсэлт илгээх</span></a>
+<a class="btn hcta" href="plan.html" data-p="plan"><span data-t="cta.plan">Аялал төлөвлөх</span></a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Цэс" data-t-aria-label="aria.menu"><span></span></button>
 </div></header>
-<div class="sheet" id="sheet" aria-hidden="true"><a href="index.html" data-p="home"><span data-t="nav.home">Нүүр</span></a><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="plan.html" data-p="plan"><span data-t="nav.plan">Аялал төлөвлөх</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a><p class="small">+976 9900 0000 · info@ecutour.mn</p></div>
+<div class="sheet" id="sheet" aria-hidden="true"><a href="index.html" data-p="home"><span data-t="nav.home">Нүүр</span></a><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="about.html" data-p="about"><span data-t="nav.about">Бидний тухай</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a><a href="plan.html" data-p="plan"><span data-t="nav.plan">Аялал төлөвлөх</span></a><p class="small">+976 9900 0000 · info@ecutour.mn</p></div>
 <main id="main">
 
 <div class="wrap phead">
@@ -61,29 +66,35 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
       <li><b data-t="p.s2">Хөтөлбөр авах</b><span data-t="p.s2p">Маршрут, байр, үнийг тантай хамт тохируулна.</span></li>
       <li><b data-t="p.s3">Урьдчилгаагаар баталгаажуулах</b><span data-t="p.s3p">Хөтөч, жолооч, баазыг тань захиална.</span></li>
     </ol>
-    <div class="frame"><img src="img/khuvsgul.jpg" alt="Хөвсгөл нуурын эрэг дэх модон завь" data-t-alt="p.alt" width="1200" height="900" loading="lazy"></div>
+    <a class="more" href="https://wa.me/97699000000"><span data-t="p.wadirect">Шууд WhatsApp-аар бичих</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg></a>
+    <div class="frame"><img src="img/khuvsgul-800.jpg" srcset="img/khuvsgul-800.jpg 800w, img/khuvsgul.jpg 1200w" sizes="(max-width:700px) 100vw, 50vw" alt="Хөвсгөл нуурын эрэг дэх модон завь" data-t-alt="p.alt" width="1200" height="900" loading="lazy" decoding="async"></div>
   </aside>
-  <form class="req" id="req" novalidate>
+  <form class="req" id="req" novalidate data-endpoint="">
+    <!-- CRM: set data-endpoint to an HTTPS URL that accepts a JSON POST
+         {name,email,phone,tour,departure,start_date,month,travellers,interests[],message,lang,source}.
+         The success message is shown only when that endpoint answers 2xx. -->
     <div class="row2">
-      <div class="field"><label for="p-name"><span data-t="p.name">Овог нэр</span></label><input id="p-name" autocomplete="name" required aria-describedby="p-name-e"><span class="err" id="p-name-e"></span></div>
-      <div class="field"><label for="p-mail"><span data-t="p.mail">Имэйл</span></label><input id="p-mail" type="email" autocomplete="email" required aria-describedby="p-mail-e"><span class="err" id="p-mail-e"></span></div>
+      <div class="field"><label for="p-name"><span data-t="p.name">Овог нэр</span></label><input id="p-name" name="name" autocomplete="name" required aria-describedby="p-name-e"><span class="err" id="p-name-e"></span></div>
+      <div class="field"><label for="p-mail"><span data-t="p.mail">Имэйл</span></label><input id="p-mail" name="email" type="email" autocomplete="email" required aria-describedby="p-mail-e"><span class="err" id="p-mail-e"></span></div>
     </div>
-    <div class="field"><label for="p-phone"><span data-t="p.phone">Утас эсвэл WhatsApp (заавал биш)</span></label><input id="p-phone" type="tel" autocomplete="tel"></div>
+    <div class="field"><label for="p-phone"><span data-t="p.phone2">Утас (WhatsApp байвал илүү)</span></label><input id="p-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+44 7700 900123" aria-describedby="p-phone-h p-phone-e"><span class="hint" id="p-phone-h"><span data-t="p.phoneh">Улсын кодтой нь бичнэ үү</span></span><span class="err" id="p-phone-e"></span></div>
     <div class="row2">
-      <div class="field"><label for="p-tour"><span data-t="p.tour">Сонирхож буй аялал</span></label><select id="p-tour"></select></div>
-      <div class="field"><label for="p-dep"><span data-t="p.dep">Тогтмол хуваарь</span></label><select id="p-dep"></select></div>
+      <div class="field"><label for="p-tour"><span data-t="p.tour">Сонирхож буй аялал</span></label><select id="p-tour" name="tour"></select></div>
+      <div class="field"><label for="p-dep"><span data-t="p.dep">Тогтмол хуваарь</span></label><select id="p-dep" name="departure"></select></div>
     </div>
     <div class="row2">
-      <div class="field"><label for="p-month"><span data-t="p.month">Хэзээ аялах вэ</span></label><select id="p-month"><option data-t="m.6">2027 оны 6-р сар</option><option data-t="m.7">2027 оны 7-р сар (Наадам)</option><option data-t="m.8">2027 оны 8-р сар</option><option data-t="m.9">2027 оны 9-р сар</option><option data-t="m.10">2027 оны 10-р сар (Бүргэдийн баяр)</option><option data-t="m.w">Өвөл (12–3-р сар)</option><option data-t="m.x">Хараахан шийдээгүй</option></select></div>
-      <div class="field"><label for="p-pp"><span data-t="p.pp">Аялагчийн тоо</span></label><select id="p-pp"><option>1</option><option selected>2</option><option>3–4</option><option>5–8</option><option>9+</option></select></div>
+      <div class="field"><label for="p-date"><span data-t="p.date">Эхлэх огноо</span></label><input id="p-date" name="start_date" type="date" min="2027-01-01" aria-describedby="p-date-h p-date-e"><span class="hint" id="p-date-h"><span data-t="p.dateh">Мэдэхгүй бол ойролцоо сараа сонгоно уу</span></span><span class="err" id="p-date-e"></span></div>
+      <div class="field"><label for="p-month"><span data-t="p.month">Ойролцоо сар</span></label><select id="p-month" name="month"><option data-t="m.6">2027 оны 6-р сар</option><option data-t="m.7">2027 оны 7-р сар (Наадам)</option><option data-t="m.8">2027 оны 8-р сар</option><option data-t="m.9">2027 оны 9-р сар</option><option data-t="m.10">2027 оны 10-р сар (Бүргэдийн баяр)</option><option data-t="m.w">Өвөл (12–3-р сар)</option><option data-t="m.x">Хараахан шийдээгүй</option></select></div>
     </div>
+    <div class="field" style="max-width:50%"><label for="p-pp"><span data-t="p.pp">Аялагчийн тоо</span></label><select id="p-pp" name="travellers"><option>1</option><option selected>2</option><option>3–4</option><option>5–8</option><option>9+</option></select></div>
     <fieldset class="field"><legend><span data-t="p.int">Юу сонирхож байна вэ</span></legend><div class="chips"><label><input type="checkbox" name="int"><span data-t="int.gobi">Говь</span></label><label><input type="checkbox" name="int"><span data-t="int.horse">Морин аялал</span></label><label><input type="checkbox" name="int"><span data-t="int.family">Малчин айлд хоноглох</span></label><label><input type="checkbox" name="int"><span data-t="int.lake">Нуур, явган аялал</span></label><label><input type="checkbox" name="int"><span data-t="int.fest">Баяр наадам</span></label><label><input type="checkbox" name="int"><span data-t="int.photo">Гэрэл зураг</span></label><label><input type="checkbox" name="int"><span data-t="int.culture">Соёл, түүх</span></label></div></fieldset>
-    <div class="field"><label for="p-msg"><span data-t="p.msg">Нэмэлт хүсэлт</span></label><textarea id="p-msg" placeholder="Аяллын хэлбэр, төсөв, хоолны онцгой хэрэгцээ..." data-t-placeholder="p.ph"></textarea></div>
-    <button class="btn" type="submit" style="justify-self:start"><span data-t="p.go">Хүсэлтээ шалгах</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg></button>
-    <p data-t="p.privacy" class="note">Сайт таны мэдээллийг хадгалахгүй. Дараагийн алхамд та өөрийн имэйл эсвэл WhatsApp-аар илгээнэ.</p>
+    <div class="field"><label for="p-msg"><span data-t="p.msg">Нэмэлт хүсэлт</span></label><textarea id="p-msg" name="message" placeholder="Аяллын хэлбэр, төсөв, хоолны онцгой хэрэгцээ..." data-t-placeholder="p.ph"></textarea></div>
+    <button class="btn big" type="submit" style="justify-self:start" id="p-go"><span data-t="p.go">Үргэлжлүүлэх</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg></button>
+    <p class="note" id="p-note"><span data-t="p.privacy">Сайт таны мэдээллийг хадгалахгүй. Дараагийн алхамд та өөрийн имэйл эсвэл WhatsApp-аар илгээнэ.</span></p>
+    <div class="status" id="p-status" role="status" aria-live="polite" hidden></div>
     <div class="send" id="send" tabindex="-1" hidden>
-      <h2 data-t="p.ready" style="font-size:clamp(26px,2.6vw,34px)">Хүсэлт бэлэн боллоо</h2>
-      <p data-t="p.readyp" class="small">Доорх товчоор өөрийн имэйл эсвэл WhatsApp програмаа нээж илгээнэ үү. Илгээх хүртэл хүсэлт бидэнд хүрэхгүй.</p>
+      <h2 data-t="p.ready" style="font-size:clamp(26px,2.6vw,34px)">Сүүлийн алхам: хүсэлтээ илгээх</h2>
+      <p data-t="p.readyp" class="small">Хүсэлт хараахан илгээгдээгүй. Доорх товчоор өөрийн имэйл эсвэл WhatsApp-аа нээгээд илгээх товч дарна уу.</p>
       <pre id="s-sum"></pre>
       <div class="acts"><a class="btn" id="s-mail" href="#"><span data-t="p.bymail">Имэйлээр илгээх</span></a><a class="btn ghost" id="s-wa" href="#"><span data-t="p.bywa">WhatsApp-аар илгээх</span></a></div>
       <button type="button" class="linkish" id="s-edit"><span data-t="p.edit">Засах</span></button>
@@ -95,13 +106,14 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
 <footer class="ftr"><div class="wrap">
 <div class="top">
 <div><a class="brand" href="index.html"><img src="logo.jpg" alt="" width="40" height="40">ECU Tour</a><p data-t="ft.about" class="small">Элит Чанар Урлал ХХК-ийн аяллын брэнд. Монголын тал нутаг, говь, нуур, Алтай руу жижиг групп болон хувийн аялал.</p></div>
-<div><p class="fh"><span data-t="ft.site">Сайт</span></p><ul><li><a href="index.html"><span data-t="nav.home">Нүүр</span></a></li><li><a href="tours.html"><span data-t="nav.tours">Аяллууд</span></a></li><li><a href="departures.html"><span data-t="nav.departures">Хуваарь</span></a></li><li><a href="plan.html"><span data-t="nav.plan">Аялал төлөвлөх</span></a></li><li><a href="guide.html"><span data-t="nav.guide">Гарын авлага</span></a></li><li><a href="contact.html"><span data-t="nav.contact">Холбоо барих</span></a></li></ul></div>
+<div><p class="fh"><span data-t="ft.site">Сайт</span></p><ul><li><a href="index.html"><span data-t="nav.home">Нүүр</span></a></li><li><a href="tours.html"><span data-t="nav.tours">Аяллууд</span></a></li><li><a href="departures.html"><span data-t="nav.departures">Хуваарь</span></a></li><li><a href="guide.html"><span data-t="nav.guide">Гарын авлага</span></a></li><li><a href="about.html"><span data-t="nav.about">Бидний тухай</span></a></li><li><a href="contact.html"><span data-t="nav.contact">Холбоо барих</span></a></li><li><a href="plan.html"><span data-t="nav.plan">Аялал төлөвлөх</span></a></li></ul></div>
 <div><p class="fh"><span data-t="ft.tours">Аяллууд</span></p><ul><li><a href="tour-gobi.html" data-tn="gobi">Говийн аялал</a></li><li><a href="tour-central.html" data-tn="central">Орхоны хөндий, Хархорум</a></li><li><a href="tour-khuvsgul.html" data-tn="khuvsgul">Хөвсгөл нуур, Цаатан</a></li><li><a href="tour-naadam.html" data-tn="naadam">Наадмын аялал</a></li><li><a href="tour-eagle.html" data-tn="eagle">Бүргэдийн баяр</a></li><li><a href="tour-winter.html" data-tn="winter">Өвлийн нүүдэлчин</a></li></ul></div>
 <div><p class="fh"><span data-t="ft.contact">Холбоо барих</span></p><ul><li><a href="https://wa.me/97699000000">+976 9900 0000</a></li><li><a href="mailto:info@ecutour.mn">info@ecutour.mn</a></li><li><a href="https://www.facebook.com/sodonlineshop88">Facebook</a></li><li><span data-t="ft.city">Улаанбаатар хот</span></li></ul></div>
 </div>
 <div class="bot"><span>© 2027 ECU Tour · <span data-t="ft.llc">Элит Чанар Урлал ХХК</span></span><span><span data-t="ft.demo">Демо хувилбар: үнэ, хуваарь, холбоо барих мэдээлэл, зураг нь жишээ</span></span></div>
 </div></footer>
 <a class="wa" href="https://wa.me/97699000000" aria-label="WhatsApp-аар бичих" data-t-aria-label="aria.wa"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg></a>
+<div class="mbar"><a class="btn" href="plan.html"><span data-t="cta.plan">Аялал төлөвлөх</span></a><a class="mwa" href="https://wa.me/97699000000" aria-label="WhatsApp"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg></a></div>
 <script src="js/data.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/site.js"></script>

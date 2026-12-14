@@ -31,17 +31,19 @@ const applyStatic=()=>{
 /* ---------- header & menu ---------- */
 const hdr=document.querySelector(".hdr");
 const onScroll=()=>hdr.classList.toggle("sc",scrollY>24);
-addEventListener("scroll",onScroll,{passive:true});onScroll();
+const mbar=document.querySelector(".mbar");
+const onScroll2=()=>{if(mbar)mbar.classList.toggle("on",scrollY>window.innerHeight*.6&&!document.body.classList.contains("menu-open"))};
+addEventListener("scroll",()=>{onScroll();onScroll2()},{passive:true});onScroll();onScroll2();
 const burger=document.querySelector(".burger"),sheet=document.querySelector(".sheet");
 const setMenu=o=>{document.body.classList.toggle("menu-open",o);burger.setAttribute("aria-expanded",o);sheet.setAttribute("aria-hidden",!o);sheet.inert=!o;if(o)sheet.querySelector("a").focus()};
 sheet.inert=true;
 burger.addEventListener("click",()=>setMenu(!document.body.classList.contains("menu-open")));
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-open")){setMenu(false);burger.focus()}});
-document.querySelectorAll(`.nav a,.sheet a`).forEach(a=>{if(a.dataset.p===page)a.setAttribute("aria-current","page")});
+document.querySelectorAll(`.nav a,.sheet a,.hdr .hcta`).forEach(a=>{if(a.dataset.p===page)a.setAttribute("aria-current","page")});
 
 /* ---------- renderers ---------- */
 const R={};
-const card=(t,cls="")=>`<a class="tcard ${cls}" href="${tourUrl(t.id)}"><div class="frame"><img src="img/${t.img}.jpg" alt="${esc(t.name)}" loading="lazy" width="1200" height="900"></div><div class="meta"><span>${esc(CAT(t.cat))}</span><span>${t.days} ${L("u.days")}</span></div><h3>${esc(t.name)}</h3><p>${esc(t.sum)}</p><div class="foot"><span class="price"><small>${L("u.from")}</small>${usd(t.price)}</span><span class="more">${L("u.itin")}${ARR}</span></div></a>`;
+const card=(t,cls="")=>`<a class="tcard ${cls}" href="${tourUrl(t.id)}"><div class="frame"><img src="img/${t.img}-800.jpg" srcset="img/${t.img}-800.jpg 800w, img/${t.img}.jpg 1200w" sizes="(max-width:700px) 100vw, 45vw" alt="${esc(t.name)}" loading="lazy" decoding="async" width="1200" height="900"></div><div class="meta"><span>${esc(CAT(t.cat))}</span><span>${t.days} ${L("u.days")}</span></div><h3>${esc(t.name)}</h3><p>${esc(t.sum)}</p><div class="foot"><span class="price"><small>${L("u.from")}</small>${usd(t.price)}</span><span class="more">${L("u.itin")}${ARR}</span></div></a>`;
 
 R.home=()=>{const el=document.getElementById("featured");if(!el)return;el.innerHTML=["gobi","khuvsgul","eagle"].map((id,i)=>card(T(D.tours.find(t=>t.id===id)),"f"+i)).join("")};
 
@@ -59,7 +61,14 @@ R.tour=()=>{
   const set=(i,h)=>{const el=document.getElementById(i);if(el)el.innerHTML=h};
   set("t-name",esc(t.name));set("t-sum",esc(t.sum));
   set("t-meta",`<span>${esc(CAT(t.cat))}</span><span>${t.days} ${L("u.days")}</span>`);
-  set("t-facts",[[L("u.duration"),`${t.days} ${L("u.days")}`],[L("u.region"),esc(t.region)],[L("u.season"),esc(t.season)],[L("u.fromP"),usd(t.price)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join(""));
+  const TODO=`<span class="todo">${L("todo")}</span>`;
+  set("t-facts",[[L("u.duration"),`${t.days} ${L("u.days")}`],[L("u.fromP"),usd(t.price)],[L("u.groupS"),L("u.groupV")],[L("u.diff"),TODO],[L("u.season"),esc(t.season)],[L("u.region"),esc(t.region)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join(""));
+  set("b-price",`<small>${L("u.fromP")}</small>${usd(t.price)}`);
+  const nd=D.deps.find(d=>d.id===id);
+  set("b-facts",[[L("u.duration"),`${t.days} ${L("u.days")}`],[L("u.groupS"),L("u.groupV")],[L("u.nextd"),nd?fmtDate(nd.date):L("u.ondemand")]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join(""));
+  set("t-trans",esc(t.transport));
+  const a2=document.getElementById("t-ask2");if(a2)a2.href=`plan.html#${id}`;
+  const mb=document.querySelector(".mbar");if(mb){mb.querySelector(".btn").href=`plan.html#${id}`;let mp=mb.querySelector(".mprice");if(!mp){mp=document.createElement("div");mp.className="mprice";mb.prepend(mp)}mp.innerHTML=`<small>${L("u.from")}</small>${usd(t.price)}`}
   set("t-route",t.route.map(r=>`<li>${esc(r)}</li>`).join(""));
   set("t-days",t.it.map((d,i)=>`<li class="rv"><span class="dn">${L("u.day")} ${i+1}</span><div><h3>${esc(d[0])}</h3><p>${esc(d[1])}</p></div></li>`).join(""));
   set("t-stay",esc(t.stay));set("t-group",L("u.group"));
@@ -79,6 +88,7 @@ R.departures=()=>{
 
 R.plan=()=>{
   const f=document.getElementById("req"),sel=document.getElementById("p-tour"),dep=document.getElementById("p-dep");
+  if(f.dataset.endpoint){const n=document.getElementById("p-note");if(n)n.hidden=true}
   const fill=()=>{const v=sel.value,dv=dep.value;
     sel.innerHTML=`<option value="">${L("u.undecided")}</option>`+D.tours.map(T).map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")+`<option value="custom">${L("u.custom")}</option>`;sel.value=v;
     dep.innerHTML=`<option value="">${L("u.anydate")}</option>`+D.deps.map((d,i)=>{const t=T(D.tours.find(x=>x.id===d.id));return `<option value="${i}">${fmtDate(d.date)} — ${esc(t.name)}</option>`}).join("");dep.value=dv};
@@ -86,21 +96,34 @@ R.plan=()=>{
   const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h)return;if(h.startsWith("dep-")){const i=+h.slice(4);if(D.deps[i]){dep.value=String(i);sel.value=D.deps[i].id}}else if(D.tours.some(t=>t.id===h)){sel.value=h}};
   fromHash();addEventListener("hashchange",fromHash);
   dep.addEventListener("change",()=>{const d=D.deps[+dep.value];if(d)sel.value=d.id});
-  const fld=(id,msg)=>{const el=document.getElementById(id),e=document.getElementById(id+"-e");el.setAttribute("aria-invalid",msg?"true":"false");e.textContent=msg||"";return !msg};
-  const out=document.getElementById("send");
+  const fld=(id,msg)=>{const el=document.getElementById(id),e=document.getElementById(id+"-e");el.setAttribute("aria-invalid",msg?"true":"false");if(e)e.textContent=msg||"";return !msg};
+  const out=document.getElementById("send"),st=document.getElementById("p-status"),go=document.getElementById("p-go");
+  const status=(cls,msg)=>{st.hidden=!msg;st.className="status "+(cls||"");st.textContent=msg||""};
   f.addEventListener("input",e=>{if(e.target.getAttribute("aria-invalid")==="true")fld(e.target.id,"")});
-  f.addEventListener("submit",e=>{e.preventDefault();
+  const today=new Date();today.setHours(0,0,0,0);
+  f.addEventListener("submit",async e=>{e.preventDefault();
     const v=id=>document.getElementById(id).value.trim();
-    const ok1=fld("p-name",v("p-name")?"":L("e.name")),ok2=fld("p-mail",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("p-mail"))?"":L("e.mail"));
-    if(!ok1||!ok2){out.hidden=true;document.getElementById(ok1?"p-mail":"p-name").focus();return}
+    const dv=v("p-date"),dOk=!dv||new Date(dv+"T00:00")>=today;
+    const checks=[["p-name",v("p-name")?"":L("e.name")],["p-mail",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("p-mail"))?"":L("e.mail")],["p-phone",/^\+?[\d\s()-]{7,}$/.test(v("p-phone"))&&v("p-phone").replace(/\D/g,"").length>=7?"":L("e.phone")],["p-date",dOk?"":L("e.date")]];
+    const bad=checks.filter(([id,m])=>!fld(id,m));
+    if(bad.length){out.hidden=true;status("","");document.getElementById(bad[0][0]).focus();return}
     const ints=[...f.querySelectorAll('input[name=int]:checked')].map(x=>x.nextElementSibling.textContent);
-    const t=sel.value&&sel.value!=="custom"?T(D.tours.find(x=>x.id===sel.value)).name:(sel.value==="custom"?L("u.custom"):"—");
-    const dd=dep.value!==""?fmtDate(D.deps[+dep.value].date):document.getElementById("p-month").selectedOptions[0].textContent;
-    const lines=[`${L("f.name")}: ${v("p-name")}`,`${L("f.mail")}: ${v("p-mail")}`,v("p-phone")?`${L("f.phone")}: ${v("p-phone")}`:"",`${L("f.tour")}: ${t}`,`${L("f.when")}: ${dd}`,`${L("f.pp")}: ${document.getElementById("p-pp").value}`,ints.length?`${L("f.int")}: ${ints.join(", ")}`:"",v("p-msg")?`${L("f.msg")}: ${v("p-msg")}`:""].filter(Boolean);
+    const tourName=sel.value&&sel.value!=="custom"?T(D.tours.find(x=>x.id===sel.value)).name:(sel.value==="custom"?L("u.custom"):"—");
+    const depTxt=dep.value!==""?fmtDate(D.deps[+dep.value].date):"";
+    const monthTxt=document.getElementById("p-month").selectedOptions[0].textContent;
+    const payload={name:v("p-name"),email:v("p-mail"),phone:v("p-phone"),tour:sel.value||"",tour_name:tourName,departure:depTxt,start_date:dv,month:monthTxt,travellers:document.getElementById("p-pp").value,interests:ints,message:v("p-msg"),lang,source:location.pathname};
+    const lines=[`${L("f.name")}: ${payload.name}`,`${L("f.mail")}: ${payload.email}`,`${L("f.phone")}: ${payload.phone}`,`${L("f.tour")}: ${tourName}`,depTxt?`${L("p.dep")}: ${depTxt}`:"",dv?`${L("f.date")}: ${dv}`:`${L("f.when")}: ${monthTxt}`,`${L("f.pp")}: ${payload.travellers}`,ints.length?`${L("f.int")}: ${ints.join(", ")}`:"",payload.message?`${L("f.msg")}: ${payload.message}`:""].filter(Boolean);
     const body=lines.join("\n");
     document.getElementById("s-sum").textContent=body;
-    document.getElementById("s-mail").href=`mailto:info@ecutour.mn?subject=${encodeURIComponent(L("s.subject")+" — "+v("p-name"))}&body=${encodeURIComponent(body)}`;
+    document.getElementById("s-mail").href=`mailto:info@ecutour.mn?subject=${encodeURIComponent(L("s.subject")+" — "+payload.name)}&body=${encodeURIComponent(body)}`;
     document.getElementById("s-wa").href=`https://wa.me/97699000000?text=${encodeURIComponent(body)}`;
+    const ep=f.dataset.endpoint;
+    if(ep){go.disabled=true;status("",L("p.sending"));
+      try{const r=await fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+        if(!r.ok)throw new Error(r.status);status("ok",L("p.sent"));out.hidden=true;f.reset();fill();}
+      catch(err){status("bad",L("p.fail"));out.hidden=false;}
+      finally{go.disabled=false}
+      return}
     out.hidden=false;out.focus();out.scrollIntoView({behavior:"smooth",block:"center"});
   });
   document.getElementById("s-edit").addEventListener("click",()=>{out.hidden=true;document.getElementById("p-name").focus()});

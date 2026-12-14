@@ -175,3 +175,24 @@ a:hover .frame img,.frame:hover img{transform:scale(1.03)}
 @keyframes rv{from{opacity:.25;transform:translateY(28px)}to{opacity:1;transform:none}}
 }}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* missing-information markers: visible to the client, honest to visitors */
+.todo{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--sans);color:var(--bronzeT);border:1px dashed var(--bronze);padding:5px 9px;border-radius:2px;letter-spacing:.01em;white-space:nowrap}
+.todo::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--bronze)}
+.todo-card{margin:0;border:1px dashed var(--line);padding:clamp(22px,3vw,32px);display:grid;gap:16px;align-content:start;background:rgba(255,255,255,.35)}
+.todo-card p{color:var(--mut)}
+
+/* header CTA stays visible on scroll; mobile bottom CTA bar */
+.hdr .hcta[aria-current=page]{display:none}
+.mbar{display:none}
+@media(max-width:980px){
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(244,239,229,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .45s var(--ease)}
+  .mbar.on{transform:none}
+  .mbar .btn{flex:1;min-height:48px}
+  .mbar .mwa{flex:none;width:48px;height:48px;border-radius:2px;background:#25d366;display:grid;place-items:center}
+  .mbar .mwa svg{width:24px;height:24px}
+  .wa{display:none}
+  body[data-page=plan] .mbar{display:none}
+  .ftr .wrap{padding-bottom:96px}
+}
+.btn.big{min-height:58px;padding:0 34px;font-size:16px}
