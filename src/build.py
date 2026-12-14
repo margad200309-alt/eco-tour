@@ -212,7 +212,6 @@ def page(name, file, title_mn, title_en, desc_mn, body, css="", over=False, extr
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/motion.js" defer></script>
-{'<script type="module" src="js/terrain.js"></script>' if name == "home" else ""}
 </body>
 </html>
 '''
@@ -223,10 +222,11 @@ def page(name, file, title_mn, title_en, desc_mn, body, css="", over=False, extr
 # HOME
 # =====================================================================
 home_css = '''
-/* HERO: full-viewport, 3D terrain behind a dark vignette */
+/* HERO: full-viewport photograph behind a dark vignette */
 .lux-hero{position:relative;min-height:100svh;display:grid;align-items:center;color:var(--off);overflow:hidden;isolation:isolate}
-.lux-hero .vig{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(110% 85% at 72% 50%,rgba(13,15,14,0) 0%,rgba(13,15,14,.35) 65%,rgba(13,15,14,.85) 100%),linear-gradient(90deg,rgba(13,15,14,.78) 0%,rgba(13,15,14,.25) 45%,rgba(13,15,14,0) 70%),linear-gradient(0deg,rgba(13,15,14,1) 0%,rgba(13,15,14,0) 26%)}
-.no-webgl .lux-hero{background:url("img/hero-1600.jpg") 60% 50%/cover}
+.lux-hero .vig{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 70% 45%,rgba(13,15,14,0) 0%,rgba(13,15,14,.3) 65%,rgba(13,15,14,.8) 100%),linear-gradient(90deg,rgba(13,15,14,.88) 0%,rgba(13,15,14,.55) 42%,rgba(13,15,14,.1) 75%),linear-gradient(0deg,rgba(13,15,14,1) 0%,rgba(13,15,14,0) 28%),linear-gradient(180deg,rgba(13,15,14,.6) 0%,rgba(13,15,14,0) 22%)}
+.lux-hero .hbg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:42% 55%;transform:scaleX(-1);animation:kbf 20s ease-out both}
+@keyframes kbf{from{transform:scaleX(-1) scale(1.12)}to{transform:scaleX(-1) scale(1)}}
 .lux-hero .hin{width:100%;padding-top:140px;padding-bottom:140px}
 .lux-hero h1{max-width:11ch;font:400 clamp(54px,8.2vw,128px)/.96 var(--serif);letter-spacing:-.02em}
 .lux-hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
@@ -239,10 +239,10 @@ home_css = '''
 .scue i{position:relative;width:1px;height:56px;background:rgba(200,169,126,.25);overflow:hidden}
 .scue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--gold);animation:cue 2.4s cubic-bezier(.65,0,.35,1) infinite}
 @keyframes cue{to{top:100%}}
-@media(max-width:700px){.lux-hero{align-items:end}.lux-hero .hin{padding-bottom:120px}.lux-hero .ctas{display:grid;grid-template-columns:1fr}.lux-hero .ctas .btn{width:100%}.scue{display:none}.lux-hero .vig{background:linear-gradient(0deg,rgba(13,15,14,.95) 0%,rgba(13,15,14,.55) 45%,rgba(13,15,14,0) 80%)}}
+@media(max-width:700px){.lux-hero{align-items:end}.lux-hero .hin{padding-bottom:120px}.lux-hero .ctas{display:grid;grid-template-columns:1fr}.lux-hero .ctas .btn{width:100%}.scue{display:none}.lux-hero .vig{background:linear-gradient(0deg,rgba(13,15,14,.96) 0%,rgba(13,15,14,.72) 50%,rgba(13,15,14,.4) 100%)}}
 
-/* dark bands let the terrain glow through; parchment bands are opaque */
-main>.sec:not(.stone){background:linear-gradient(180deg,rgba(13,15,14,.84),rgba(13,15,14,.9))}
+/* dark bands */
+main>.sec:not(.stone){background:var(--obsidian)}
 main>.sec+.sec:not(.stone)::before{content:"";position:absolute;left:var(--gut);right:var(--gut);top:0;height:1px;background:var(--hair)}
 
 /* LEFT title column + RIGHT content column */
@@ -361,8 +361,8 @@ def HELPBAND():
 SLIDE_IMG = lambda img, alt_key, alt_mn, alt_en: f'<img src="img/{img}.jpg" srcset="img/{img}-800.jpg 800w, img/{img}.jpg 1200w" sizes="100vw" alt="{a(alt_key,alt_mn,alt_en)}" data-t-alt="{alt_key}" width="1200" height="900" loading="lazy" decoding="async">'
 home_body = f'''
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"TravelAgency","name":"ECU Tour","legalName":"Elite Chanar Urlal LLC","description":"Small-group and private journeys in Mongolia: Gobi Desert, Orkhon Valley, Lake Khövsgöl, Altai and Naadam.","areaServed":"Mongolia","address":{{"@type":"PostalAddress","addressLocality":"Ulaanbaatar","addressCountry":"MN"}},"sameAs":["https://www.facebook.com/sodonlineshop88"],"url":"{CFG['base']}","logo":"{CFG['base']}logo.jpg","image":"{CFG['base']}img/hero.jpg"}}</script>
-<canvas id="terrain" aria-hidden="true"></canvas>
 <section class="lux-hero" id="hero" aria-label="ECU Tour">
+  <img class="hbg" src="img/hero-1600.jpg" srcset="img/hero-1200.jpg 1200w, img/hero-1600.jpg 1600w, img/hero.jpg 2200w" sizes="100vw" alt="{a('h.alt','Тал нутгаар гэр рүү морьтой явж буй хоёр хүн','Two riders crossing the steppe toward a ger')}" data-t-alt="h.alt" width="2200" height="1242" fetchpriority="high">
   <div class="vig"></div>
   <div class="wrap hin">
     {t("h.eye","Элит Чанар Урлал · Монгол","Elite Chanar Urlal · Mongolia","p",'class="eyebrow hx"')}

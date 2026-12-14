@@ -60,13 +60,3 @@ GitHub Pages cannot run server code, so the form needs an external form service
   magnetic buttons, card tilt. Skipped entirely with `prefers-reduced-motion`.
 * `js/vendor/`: GSAP 3.15 (gsap.min.js, ScrollTrigger.min.js) and Lenis 1.3, self-hosted so
   the strict Content-Security-Policy (`script-src 'self'`) keeps working and nothing depends on a CDN.
-* `src/js/terrain.src.js` → `js/terrain.js`: the Three.js terrain on the home page. Rebuild after editing:
-
-```
-npm i three esbuild
-npx esbuild src/js/terrain.src.js --bundle --minify --format=esm --target=es2019 --outfile=js/terrain.js
-```
-
-  It loads after the page, caps pixel ratio, uses fewer vertices and particles on small or
-  low-core devices, pauses when the tab is hidden, draws one still frame for reduced motion,
-  and falls back to the hero photo if WebGL is unavailable.

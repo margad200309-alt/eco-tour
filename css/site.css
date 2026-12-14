@@ -120,11 +120,6 @@ p{margin:0;text-wrap:pretty}
 .more svg{width:16px;height:16px;color:var(--bronze);transition:transform .45s var(--ease)}
 .more:hover svg{transform:translateX(5px)}
 
-/* ---------------- 3D terrain canvas (home) ---------------- */
-#terrain{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;display:block;opacity:0;transition:opacity 2.4s var(--ease);pointer-events:none}
-#terrain.on{opacity:1}
-body[data-page=home]{background:transparent}
-body[data-page=home]::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(120% 80% at 50% 10%,#1a1f1c 0%,var(--obsidian) 60%)}
 
 /* ---------------- header: glass bar ---------------- */
 .hdr{position:sticky;top:0;z-index:50;color:var(--off);background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid var(--hair);transition:background .6s var(--ease),border-color .6s var(--ease),padding .6s var(--ease)}
