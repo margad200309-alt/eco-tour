@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аяллын гарын авлага — ECU Tour</title>
+<meta name="description" content="Монголд аялах гарын авлага: улирал, виз, тээвэр, байр, хувцас, мөнгө, ёс заншил.">
+<meta property="og:title" content="Аяллын гарын авлага — ECU Tour">
+<meta property="og:description" content="Монголд аялах гарын авлага: улирал, виз, тээвэр, байр, хувцас, мөнгө, ёс заншил.">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="theme-color" content="#f4efe5">
+<link rel="icon" href="logo.jpg">
+<link rel="preload" href="fonts/spectral-cyrillic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<style>
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--char);color:var(--ivory);padding:10px 16px}.skip:focus{left:8px}
+
+.gd{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:clamp(32px,7vw,120px);padding-bottom:clamp(72px,10vw,140px)}
+.toc{position:sticky;top:120px;align-self:start;display:grid;gap:2px}
+.toc a{text-decoration:none;color:var(--mut);padding:7px 0 7px 16px;border-left:1px solid var(--line);font-size:15px;transition:color .3s,border-color .3s}
+.toc a:hover{color:var(--ink)}
+.toc a[aria-current]{color:var(--ink);border-left:2px solid var(--door);padding-left:15px}
+.gsec{padding:0 0 clamp(56px,7vw,96px);scroll-margin-top:110px}
+.gsec h2{font-size:clamp(32px,3.6vw,50px);margin-bottom:24px}
+.gsec p{max-width:62ch;color:var(--mut);margin-top:14px}
+.gsec .lead{color:var(--ink)}
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:32px;border-top:1px solid var(--line)}
+.seasons div{padding:22px 20px 22px 0;border-right:1px solid var(--line);margin-right:20px}
+.seasons div:last-child{border-right:0}
+.seasons b{display:block;font:400 22px var(--serif)}
+.seasons span{display:block;font-size:13px;color:var(--bronzeT);margin:4px 0 10px}
+.seasons p{font-size:15px;margin:0}
+@media(max-width:900px){.seasons{grid-template-columns:1fr 1fr}.seasons div:nth-child(2){border-right:0}}
+.wide{margin:40px 0 8px}.wide.frame{aspect-ratio:21/9}
+.list{list-style:none;margin:24px 0 0;padding:0;columns:2;column-gap:48px}
+.list li{break-inside:avoid;padding:12px 0;border-top:1px solid var(--line);color:var(--mut)}
+.list b{color:var(--ink);font-weight:500}
+@media(max-width:700px){.list{columns:1}}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:8px 48px;margin-top:24px}
+.qa div{padding:20px 0;border-top:1px solid var(--line)}
+.qa h3{font-size:22px}
+.qa p{font-size:16px;margin-top:8px}
+@media(max-width:860px){.gd{grid-template-columns:1fr}.toc{position:static;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;gap:0;padding-bottom:8px}.toc a{border-left:0;border-bottom:1px solid var(--line);padding:10px 14px}.toc a[aria-current]{border-left:0;border-bottom:2px solid var(--door);padding-left:14px}.qa{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-page="guide" data-title-mn="Аяллын гарын авлага — ECU Tour" data-title-en="Travel guide — ECU Tour">
+<a class="skip" href="#main"><span data-t="skip">Үндсэн агуулга руу</span></a>
+<header class="hdr"><div class="wrap">
+<a class="brand" href="index.html"><img src="logo.jpg" alt="" width="40" height="40">ECU Tour</a>
+<nav class="nav" aria-label="Үндсэн цэс" data-t-aria-label="aria.nav"><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="plan.html" data-p="plan"><span data-t="nav.plan">Аялал төлөвлөх</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a></nav>
+<div class="lang" role="group" aria-label="Хэл / Language"><button type="button" data-lang="mn" aria-pressed="true">МН</button><i aria-hidden="true">/</i><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+<a class="btn" href="plan.html"><span data-t="cta.enquire">Хүсэлт илгээх</span></a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Цэс" data-t-aria-label="aria.menu"><span></span></button>
+</div></header>
+<div class="sheet" id="sheet" aria-hidden="true"><a href="index.html" data-p="home"><span data-t="nav.home">Нүүр</span></a><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="plan.html" data-p="plan"><span data-t="nav.plan">Аялал төлөвлөх</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a><p class="small">+976 9900 0000 · info@ecutour.mn</p></div>
+<main id="main">
+
+<div class="wrap phead">
+  <p class="crumb"><a href="index.html"><span data-t="nav.home">Нүүр</span></a> / <span data-t="nav.guide">Гарын авлага</span></p>
+  <h1 data-t="g.h1">Монголд аялах гарын авлага</h1>
+  <p data-t="g.lead" class="lead">Аялахаас өмнө мэдэх хэрэгтэй зүйлс: улирал, виз, зам, байр, хувцас, мөнгө, ёс заншил.</p>
+</div>
+<div class="wrap gd">
+  <nav class="toc" aria-label="Агуулга" data-t-aria-label="aria.toc"><a href="#when"><span data-t="g.when">Хэзээ очих вэ</span></a><a href="#visa"><span data-t="g.visa">Виз</span></a><a href="#transport"><span data-t="g.tr">Тээвэр</span></a><a href="#stay"><span data-t="g.stay">Байр</span></a><a href="#pack"><span data-t="g.pack">Авч явах зүйлс</span></a><a href="#money"><span data-t="g.money">Мөнгө, төлбөр</span></a><a href="#culture"><span data-t="g.cult">Соёл, ёс заншил</span></a><a href="#faq"><span data-t="g.faq">Түгээмэл асуулт</span></a></nav>
+  <div>
+    <section class="gsec" id="when"><h2 data-t="g.when">Хэзээ очих вэ</h2>
+      <p data-t="g.when.p" class="lead">Монгол эх газрын эрс тэс уур амьсгалтай. Зун богино, дулаан; өвөл урт, хүйтэн. Ихэнх аялагч 6–9-р сард ирдэг.</p>
+      <div class="seasons">
+        <div><b data-t="g.s1">Хавар</b><span data-t="g.s1m">4–5-р сар</span><p data-t="g.s1p">Салхитай, хувирамтгай. Төлийн улирал.</p></div>
+        <div><b data-t="g.s2">Зун</b><span data-t="g.s2m">6–8-р сар</span><p data-t="g.s2p">Ногоон тал, дулаан өдөр. Наадам 7-р сарын 11–13.</p></div>
+        <div><b data-t="g.s3">Намар</b><span data-t="g.s3m">9–10-р сар</span><p data-t="g.s3p">Шаргал өнгө, тунгалаг тэнгэр. Бүргэдийн баяр 10-р сарын эхээр.</p></div>
+        <div><b data-t="g.s4">Өвөл</b><span data-t="g.s4m">11–3-р сар</span><p data-t="g.s4p">Хасах 20–30 хэм, цэлмэг өдрүүд. Нохой чарга, мөсөн гол.</p></div>
+      </div>
+    </section>
+    <section class="gsec" id="visa"><h2 data-t="g.visa">Виз</h2>
+      <p data-t="g.visa.p">Визийн шаардлага таны паспортоос хамаарна. Олон орны иргэд тодорхой хоногоор визгүй зорчих боломжтой. Аялахаасаа өмнө өөрийн улс дахь Монгол Улсын Элчин сайдын яамнаас лавлаарай. Шаардлагатай бол бид урилгын бичиг гаргаж өгнө.</p>
+    </section>
+    <section class="gsec" id="transport"><h2 data-t="g.tr">Тээвэр</h2>
+      <p data-t="g.tr.p">Улаанбаатараас гадна ихэнх зам шороон бөгөөд өдөрт 4–7 цаг явах нь элбэг. Бид туршлагатай жолоочтой 4x4 машин эсвэл УАЗ ашигладаг. Баруун аймгууд руу дотоодын нислэгээр явж цаг хэмнэнэ.</p>
+      <div class="frame wide"><img src="img/gobi.jpg" alt="Говийн манхан дээгүүр явж буй тэмээн жин" data-t-alt="g.img1" width="1200" height="900" loading="lazy"></div>
+    </section>
+    <section class="gsec" id="stay"><h2 data-t="g.stay">Байр</h2>
+      <p data-t="g.stay.p">Хөдөө жуулчны гэр баазад хоноглоно: гэр бүр зуухтай, ор дэрстэй, шүршүүр, ариун цэврийн өрөө нь нийтийнх. Зарим шөнө малчин айлд хоноглож болно. Улаанбаатарт зочид буудалд байрлана. Тансаг зэрэглэлийн бааз сонгох боломжтой.</p>
+    </section>
+    <section class="gsec" id="pack"><h2 data-t="g.pack">Авч явах зүйлс</h2>
+      <p data-t="g.pack.p">Зун ч гэсэн тал нутгийн шөнө хүйтэн байдаг тул давхарлан өмсөх хувцас хамгийн чухал.</p>
+      <ul class="list">
+        <li><span data-t="g.k1" data-html><b>Дулаан цамц</b> болон салхины хүрэм</span></li>
+        <li><span data-t="g.k2" data-html><b>Малгай, нарны шил</b>, нарны тос</span></li>
+        <li><span data-t="g.k3" data-html><b>Тав тухтай гутал</b> явган аялалд</span></li>
+        <li><span data-t="g.k4" data-html><b>Толгойн гэрэл</b> гэрт, шөнө</span></li>
+        <li><span data-t="g.k5" data-html><b>Хувийн эм</b>, нойтон салфетка</span></li>
+        <li><span data-t="g.k6" data-html><b>Цахилгаан хуримтлуур</b>: зарим баазад цахилгаан хязгаартай</span></li>
+      </ul>
+    </section>
+    <section class="gsec" id="money"><h2 data-t="g.money">Мөнгө, төлбөр</h2>
+      <p data-t="g.money.p">Монголын мөнгөн тэмдэгт нь төгрөг (MNT). Улаанбаатарт картаар төлөх нь түгээмэл, ATM олон. Хөдөө бэлэн мөнгө хэрэг болно, аймгийн төвүүдэд ATM бий. Аяллын урьдчилгааг банкны шилжүүлгээр төлж, үлдэгдлийг аялал эхлэхээс өмнө төлнө.</p>
+    </section>
+    <section class="gsec" id="culture"><h2 data-t="g.cult">Соёл, ёс заншил</h2>
+      <p data-t="g.cult.p" class="lead">Малчин айлд зочлохдоо дараах энгийн ёсыг сахивал айлын хүмүүс таныг хүндэтгэлтэй угтана.</p>
+      <ul class="list">
+        <li><span data-t="g.c1" data-html><b>Босгон дээр бүү гишгэ</b>, давж орно</span></li>
+        <li><span data-t="g.c2" data-html><b>Гэрт нар зөв</b>, зүүн гараас эргэж явна</span></li>
+        <li><span data-t="g.c3" data-html><b>Баганыг бүү түш</b>, хоёр баганын дундуур бүү гар</span></li>
+        <li><span data-t="g.c4" data-html><b>Барьсан зүйлийг баруун гараар</b>, зүүн гараар тулж авна</span></li>
+        <li><span data-t="g.c5" data-html><b>Өгсөн хоолноос</b> ядаж амсана</span></li>
+        <li><span data-t="g.c6" data-html><b>Хөлөө галын зүг</b> бүү жийлгэ</span></li>
+      </ul>
+      <div class="frame wide"><img src="img/winter.jpg" alt="Өвлийн Тэрэлжид утаа савсуулсан гэр" data-t-alt="g.img2" width="1200" height="900" loading="lazy"></div>
+    </section>
+    <section class="gsec" id="faq"><h2 data-t="g.faq">Түгээмэл асуулт</h2>
+      <div class="qa">
+        <div><h3 data-t="q1">Аяллаа хэр эрт захиалах вэ?</h3><p data-t="q1p">Зуны оргил үе, ялангуяа Наадмын үеэр 3–6 сарын өмнө захиалахыг зөвлөж байна.</p></div>
+        <div><h3 data-t="q2">Ганцаараа аялж болох уу?</h3><p data-t="q2p">Болно. Тогтмол хуваарьт группт нэгдэх эсвэл хувийн аялал захиалж болно.</p></div>
+        <div><h3 data-t="q3">Хоол ямар байдаг вэ?</h3><p data-t="q3p">Махан хоол түлхүү ч цагаан хоолны хүсэлтийг урьдчилан хэлбэл бэлтгэнэ.</p></div>
+        <div><h3 data-t="q4">Интернэт байдаг уу?</h3><p data-t="q4p">Ихэнх суурин газар гар утасны сүлжээтэй, алслагдсан бүсэд тасрах нь бий.</p></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+</main>
+<footer class="ftr"><div class="wrap">
+<div class="top">
+<div><a class="brand" href="index.html"><img src="logo.jpg" alt="" width="40" height="40">ECU Tour</a><p data-t="ft.about" class="small">Элит Чанар Урлал ХХК-ийн аяллын брэнд. Монголын тал нутаг, говь, нуур, Алтай руу жижиг групп болон хувийн аялал.</p></div>
+<div><p class="fh"><span data-t="ft.site">Сайт</span></p><ul><li><a href="index.html"><span data-t="nav.home">Нүүр</span></a></li><li><a href="tours.html"><span data-t="nav.tours">Аяллууд</span></a></li><li><a href="departures.html"><span data-t="nav.departures">Хуваарь</span></a></li><li><a href="plan.html"><span data-t="nav.plan">Аялал төлөвлөх</span></a></li><li><a href="guide.html"><span data-t="nav.guide">Гарын авлага</span></a></li><li><a href="contact.html"><span data-t="nav.contact">Холбоо барих</span></a></li></ul></div>
+<div><p class="fh"><span data-t="ft.tours">Аяллууд</span></p><ul><li><a href="tour-gobi.html" data-tn="gobi">Говийн аялал</a></li><li><a href="tour-central.html" data-tn="central">Орхоны хөндий, Хархорум</a></li><li><a href="tour-khuvsgul.html" data-tn="khuvsgul">Хөвсгөл нуур, Цаатан</a></li><li><a href="tour-naadam.html" data-tn="naadam">Наадмын аялал</a></li><li><a href="tour-eagle.html" data-tn="eagle">Бүргэдийн баяр</a></li><li><a href="tour-winter.html" data-tn="winter">Өвлийн нүүдэлчин</a></li></ul></div>
+<div><p class="fh"><span data-t="ft.contact">Холбоо барих</span></p><ul><li><a href="https://wa.me/97699000000">+976 9900 0000</a></li><li><a href="mailto:info@ecutour.mn">info@ecutour.mn</a></li><li><a href="https://www.facebook.com/sodonlineshop88">Facebook</a></li><li><span data-t="ft.city">Улаанбаатар хот</span></li></ul></div>
+</div>
+<div class="bot"><span>© 2027 ECU Tour · <span data-t="ft.llc">Элит Чанар Урлал ХХК</span></span><span><span data-t="ft.demo">Демо хувилбар: үнэ, хуваарь, холбоо барих мэдээлэл, зураг нь жишээ</span></span></div>
+</div></footer>
+<a class="wa" href="https://wa.me/97699000000" aria-label="WhatsApp-аар бичих" data-t-aria-label="aria.wa"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg></a>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

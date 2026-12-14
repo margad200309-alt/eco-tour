@@ -1,0 +1,124 @@
+/* ECU Tour — shared behaviour: language, header, menu, page renderers */
+{
+const D=window.ECU, DICT=window.DICT||{};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get("ecu-lang")==="en"?"en":"mn";
+const page=document.body.dataset.page;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L=(k)=>{const e=DICT[k];return e?e[lang==="en"?1:0]:k};
+const T=t=>Object.assign({},t,t[lang]);
+const CAT=c=>D.cats[lang][c];
+const usd=n=>"US$"+n.toLocaleString("en-US");
+const ARR='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg>';
+const CHEV='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l4 4-4 4"/></svg>';
+const WD={mn:["Ням","Даваа","Мягмар","Лхагва","Пүрэв","Баасан","Бямба"],en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]};
+const MON={mn:m=>`${m}-р сар`,en:m=>["January","February","March","April","May","June","July","August","September","October","November","December"][m-1]};
+const MONS={en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]};
+const dParts=s=>{const [y,m,d]=s.split("-").map(Number);return {y,m,d,w:new Date(y,m-1,d).getDay()}};
+const fmtDate=s=>{const p=dParts(s);return lang==="en"?`${WD.en[p.w]} ${p.d} ${MONS.en[p.m-1]} ${p.y}`:`${p.y} оны ${p.m}-р сарын ${p.d}, ${WD.mn[p.w]}`};
+const tourUrl=id=>`tour-${id}.html`;
+
+/* ---------- static text ---------- */
+const applyStatic=()=>{
+  document.documentElement.lang=lang;
+  const b=document.body;document.title=lang==="en"?b.dataset.titleEn:b.dataset.titleMn;
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=L(el.dataset.t);if(el.dataset.html!==undefined)el.innerHTML=v;else el.textContent=v});
+  for(const a of ["placeholder","alt","aria-label"]){document.querySelectorAll(`[data-t-${a}]`).forEach(el=>el.setAttribute(a,L(el.getAttribute(`data-t-${a}`))))}
+  document.querySelectorAll("[data-lang]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.lang===lang));
+  document.querySelectorAll("[data-tn]").forEach(x=>{const t=D.tours.find(y=>y.id===x.dataset.tn);if(t)x.textContent=t[lang].name});
+};
+
+/* ---------- header & menu ---------- */
+const hdr=document.querySelector(".hdr");
+const onScroll=()=>hdr.classList.toggle("sc",scrollY>24);
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+const burger=document.querySelector(".burger"),sheet=document.querySelector(".sheet");
+const setMenu=o=>{document.body.classList.toggle("menu-open",o);burger.setAttribute("aria-expanded",o);sheet.setAttribute("aria-hidden",!o);sheet.inert=!o;if(o)sheet.querySelector("a").focus()};
+sheet.inert=true;
+burger.addEventListener("click",()=>setMenu(!document.body.classList.contains("menu-open")));
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-open")){setMenu(false);burger.focus()}});
+document.querySelectorAll(`.nav a,.sheet a`).forEach(a=>{if(a.dataset.p===page)a.setAttribute("aria-current","page")});
+
+/* ---------- renderers ---------- */
+const R={};
+const card=(t,cls="")=>`<a class="tcard ${cls}" href="${tourUrl(t.id)}"><div class="frame"><img src="img/${t.img}.jpg" alt="${esc(t.name)}" loading="lazy" width="1200" height="900"></div><div class="meta"><span>${esc(CAT(t.cat))}</span><span>${t.days} ${L("u.days")}</span></div><h3>${esc(t.name)}</h3><p>${esc(t.sum)}</p><div class="foot"><span class="price"><small>${L("u.from")}</small>${usd(t.price)}</span><span class="more">${L("u.itin")}${ARR}</span></div></a>`;
+
+R.home=()=>{const el=document.getElementById("featured");if(!el)return;el.innerHTML=["gobi","khuvsgul","eagle"].map((id,i)=>card(T(D.tours.find(t=>t.id===id)),"f"+i)).join("")};
+
+R.tours=()=>{
+  const tabs=document.getElementById("tabs"),grid=document.getElementById("grid");
+  const cats=["All",...new Set(D.tours.map(t=>t.cat))];
+  const cur=()=>{const h=decodeURIComponent(location.hash.slice(1));return cats.includes(h)?h:"All"};
+  const draw=()=>{const c=cur();tabs.innerHTML=cats.map(k=>`<a href="#${k}" class="tab" ${k===c?'aria-current="true"':""}>${esc(CAT(k))}<sup>${k==="All"?D.tours.length:D.tours.filter(t=>t.cat===k).length}</sup></a>`).join("");
+    const list=D.tours.filter(t=>c==="All"||t.cat===c).map(T);grid.innerHTML=list.map(t=>card(t)).join("")||`<p class="lead">${L("u.empty")}</p>`};
+  addEventListener("hashchange",draw);R._redraw=draw;draw();
+};
+
+R.tour=()=>{
+  const id=document.body.dataset.tour,t=T(D.tours.find(x=>x.id===id));
+  const set=(i,h)=>{const el=document.getElementById(i);if(el)el.innerHTML=h};
+  set("t-name",esc(t.name));set("t-sum",esc(t.sum));
+  set("t-meta",`<span>${esc(CAT(t.cat))}</span><span>${t.days} ${L("u.days")}</span>`);
+  set("t-facts",[[L("u.duration"),`${t.days} ${L("u.days")}`],[L("u.region"),esc(t.region)],[L("u.season"),esc(t.season)],[L("u.fromP"),usd(t.price)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join(""));
+  set("t-route",t.route.map(r=>`<li>${esc(r)}</li>`).join(""));
+  set("t-days",t.it.map((d,i)=>`<li class="rv"><span class="dn">${L("u.day")} ${i+1}</span><div><h3>${esc(d[0])}</h3><p>${esc(d[1])}</p></div></li>`).join(""));
+  set("t-stay",esc(t.stay));set("t-group",L("u.group"));
+  const deps=D.deps.map((d,i)=>({...d,i})).filter(d=>d.id===id);
+  set("t-deps",deps.length?deps.map(d=>`<li><span>${fmtDate(d.date)}</span><span class="${d.seats<=3?"few":""}">${d.seats<=3?L("u.few").replace("{n}",d.seats):L("u.open").replace("{n}",d.seats)}</span><a class="more" href="plan.html#dep-${d.i}">${L("u.choose")}${ARR}</a></li>`).join(""):`<li><span>${L("u.nodep")}</span><a class="more" href="plan.html#${id}">${L("u.private")}${ARR}</a></li>`);
+  const ix=D.tours.findIndex(x=>x.id===id),nx=T(D.tours[(ix+1)%D.tours.length]);
+  set("t-next",`<a href="${tourUrl(nx.id)}" class="next"><span class="small">${L("u.next")}</span><span class="display">${esc(nx.name)}</span>${ARR}</a>`);
+  document.getElementById("t-ask").href=`plan.html#${id}`;
+  document.body.dataset.titleMn=`${D.tours[ix].mn.name} — ECU Tour`;document.body.dataset.titleEn=`${D.tours[ix].en.name} — ECU Tour`;document.title=lang==="en"?document.body.dataset.titleEn:document.body.dataset.titleMn;
+};
+
+R.departures=()=>{
+  const el=document.getElementById("deps");const by={};
+  D.deps.forEach((d,i)=>{const p=dParts(d.date);(by[p.m]=by[p.m]||[]).push({...d,i,p})});
+  el.innerHTML=Object.keys(by).sort((a,b)=>a-b).map(m=>`<section class="month rv"><h2>${MON[lang](+m)}<span>2027</span></h2><ol>${by[m].map(d=>{const t=T(D.tours.find(x=>x.id===d.id));return `<li><div class="day"><b>${d.p.d}</b><span>${WD[lang][d.p.w]}</span></div><div class="nm"><a href="${tourUrl(t.id)}">${esc(t.name)}</a><span class="small">${esc(CAT(t.cat))} · ${t.days} ${L("u.days")}</span></div><div class="pr">${usd(t.price)}<span class="small">${L("u.pp")}</span></div><div class="st ${d.seats<=3?"few":""}">${d.seats<=3?L("u.few").replace("{n}",d.seats):L("u.open").replace("{n}",d.seats)}</div><a class="btn ghost sm" href="plan.html#dep-${d.i}">${L("u.choose")}</a></li>`}).join("")}</ol></section>`).join("");
+};
+
+R.plan=()=>{
+  const f=document.getElementById("req"),sel=document.getElementById("p-tour"),dep=document.getElementById("p-dep");
+  const fill=()=>{const v=sel.value,dv=dep.value;
+    sel.innerHTML=`<option value="">${L("u.undecided")}</option>`+D.tours.map(T).map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")+`<option value="custom">${L("u.custom")}</option>`;sel.value=v;
+    dep.innerHTML=`<option value="">${L("u.anydate")}</option>`+D.deps.map((d,i)=>{const t=T(D.tours.find(x=>x.id===d.id));return `<option value="${i}">${fmtDate(d.date)} — ${esc(t.name)}</option>`}).join("");dep.value=dv};
+  fill();R._refill=fill;
+  const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h)return;if(h.startsWith("dep-")){const i=+h.slice(4);if(D.deps[i]){dep.value=String(i);sel.value=D.deps[i].id}}else if(D.tours.some(t=>t.id===h)){sel.value=h}};
+  fromHash();addEventListener("hashchange",fromHash);
+  dep.addEventListener("change",()=>{const d=D.deps[+dep.value];if(d)sel.value=d.id});
+  const fld=(id,msg)=>{const el=document.getElementById(id),e=document.getElementById(id+"-e");el.setAttribute("aria-invalid",msg?"true":"false");e.textContent=msg||"";return !msg};
+  const out=document.getElementById("send");
+  f.addEventListener("input",e=>{if(e.target.getAttribute("aria-invalid")==="true")fld(e.target.id,"")});
+  f.addEventListener("submit",e=>{e.preventDefault();
+    const v=id=>document.getElementById(id).value.trim();
+    const ok1=fld("p-name",v("p-name")?"":L("e.name")),ok2=fld("p-mail",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("p-mail"))?"":L("e.mail"));
+    if(!ok1||!ok2){out.hidden=true;document.getElementById(ok1?"p-mail":"p-name").focus();return}
+    const ints=[...f.querySelectorAll('input[name=int]:checked')].map(x=>x.nextElementSibling.textContent);
+    const t=sel.value&&sel.value!=="custom"?T(D.tours.find(x=>x.id===sel.value)).name:(sel.value==="custom"?L("u.custom"):"—");
+    const dd=dep.value!==""?fmtDate(D.deps[+dep.value].date):document.getElementById("p-month").selectedOptions[0].textContent;
+    const lines=[`${L("f.name")}: ${v("p-name")}`,`${L("f.mail")}: ${v("p-mail")}`,v("p-phone")?`${L("f.phone")}: ${v("p-phone")}`:"",`${L("f.tour")}: ${t}`,`${L("f.when")}: ${dd}`,`${L("f.pp")}: ${document.getElementById("p-pp").value}`,ints.length?`${L("f.int")}: ${ints.join(", ")}`:"",v("p-msg")?`${L("f.msg")}: ${v("p-msg")}`:""].filter(Boolean);
+    const body=lines.join("\n");
+    document.getElementById("s-sum").textContent=body;
+    document.getElementById("s-mail").href=`mailto:info@ecutour.mn?subject=${encodeURIComponent(L("s.subject")+" — "+v("p-name"))}&body=${encodeURIComponent(body)}`;
+    document.getElementById("s-wa").href=`https://wa.me/97699000000?text=${encodeURIComponent(body)}`;
+    out.hidden=false;out.focus();out.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  document.getElementById("s-edit").addEventListener("click",()=>{out.hidden=true;document.getElementById("p-name").focus()});
+};
+
+R.guide=()=>{
+  const links=[...document.querySelectorAll(".toc a")];if(!links.length||!("IntersectionObserver" in window))return;
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute("aria-current"));const a=links.find(a=>a.hash==="#"+e.target.id);a&&a.setAttribute("aria-current","true")}})},{rootMargin:"-30% 0px -60% 0px"});
+  document.querySelectorAll(".gsec").forEach(s=>io.observe(s));
+};
+
+R.home_strip=()=>{const s=document.getElementById("strip");if(!s)return;const step=()=>s.querySelector("a").getBoundingClientRect().width+24;
+  document.getElementById("s-prev").addEventListener("click",()=>s.scrollBy({left:-step(),behavior:"smooth"}));
+  document.getElementById("s-next").addEventListener("click",()=>s.scrollBy({left:step(),behavior:"smooth"}));};
+
+/* ---------- language switch ---------- */
+const render=()=>{applyStatic();if(R[page])R[page]();if(page==="home"&&!R._strip){R.home_strip();R._strip=1}};
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;store.set("ecu-lang",lang);
+  if(page==="plan"){applyStatic();R._refill&&R._refill()}else if(page==="tours"){applyStatic();R._redraw()}else if(page==="guide"){applyStatic()}else render()}));
+render();
+}

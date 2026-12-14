@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аяллууд — ECU Tour</title>
+<meta name="description" content="ECU Tour-ын зургаан аялал: говь, Орхон, Хөвсгөл, Наадам, Бүргэдийн баяр, өвлийн аялал.">
+<meta property="og:title" content="Аяллууд — ECU Tour">
+<meta property="og:description" content="ECU Tour-ын зургаан аялал: говь, Орхон, Хөвсгөл, Наадам, Бүргэдийн баяр, өвлийн аялал.">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="theme-color" content="#f4efe5">
+<link rel="icon" href="logo.jpg">
+<link rel="preload" href="fonts/spectral-cyrillic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<style>
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--char);color:var(--ivory);padding:10px 16px}.skip:focus{left:8px}
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:40px;border-bottom:1px solid var(--line)}
+.tab{position:relative;text-decoration:none;font:400 16px var(--sans);color:var(--mut);padding:14px 0;transition:color .3s}
+.tab sup{font-size:11px;margin-left:4px;color:var(--bronzeT)}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--door);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.tab:hover{color:var(--ink)}
+.tab[aria-current]{color:var(--ink)}.tab[aria-current]::after{transform:scaleX(1)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,96px) clamp(24px,4vw,64px);padding:clamp(40px,6vw,80px) 0 clamp(72px,10vw,140px)}
+.grid .tcard:nth-child(even){margin-top:clamp(0px,10vw,140px)}
+.grid .tcard .frame{aspect-ratio:5/4}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.grid .tcard:nth-child(even){margin-top:0}}
+
+</style>
+</head>
+<body data-page="tours" data-title-mn="Аяллууд — ECU Tour" data-title-en="Our tours — ECU Tour">
+<a class="skip" href="#main"><span data-t="skip">Үндсэн агуулга руу</span></a>
+<header class="hdr"><div class="wrap">
+<a class="brand" href="index.html"><img src="logo.jpg" alt="" width="40" height="40">ECU Tour</a>
+<nav class="nav" aria-label="Үндсэн цэс" data-t-aria-label="aria.nav"><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="plan.html" data-p="plan"><span data-t="nav.plan">Аялал төлөвлөх</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a></nav>
+<div class="lang" role="group" aria-label="Хэл / Language"><button type="button" data-lang="mn" aria-pressed="true">МН</button><i aria-hidden="true">/</i><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+<a class="btn" href="plan.html"><span data-t="cta.enquire">Хүсэлт илгээх</span></a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Цэс" data-t-aria-label="aria.menu"><span></span></button>
+</div></header>
+<div class="sheet" id="sheet" aria-hidden="true"><a href="index.html" data-p="home"><span data-t="nav.home">Нүүр</span></a><a href="tours.html" data-p="tours"><span data-t="nav.tours">Аяллууд</span></a><a href="departures.html" data-p="departures"><span data-t="nav.departures">Хуваарь</span></a><a href="plan.html" data-p="plan"><span data-t="nav.plan">Аялал төлөвлөх</span></a><a href="guide.html" data-p="guide"><span data-t="nav.guide">Гарын авлага</span></a><a href="contact.html" data-p="contact"><span data-t="nav.contact">Холбоо барих</span></a><p class="small">+976 9900 0000 · info@ecutour.mn</p></div>
+<main id="main">
+
+<div class="wrap phead">
+  <p class="crumb"><a href="index.html"><span data-t="nav.home">Нүүр</span></a> / <span data-t="nav.tours">Аяллууд</span></p>
+  <h1 data-t="t.h1">Аяллын цуглуулга</h1>
+  <p data-t="t.lead" class="lead">Бүс нутаг бүрийн хамгийн сайхан газруудыг хамарсан зургаан маршрут. Аль ч аяллыг таны хүссэн огноонд хувийн аялал болгон зохион байгуулна.</p>
+  <nav class="tabs" id="tabs" aria-label="Ангилал" data-t-aria-label="aria.cats"></nav>
+  <div class="grid" id="grid"><noscript><p><span data-t="t.nojs">Аяллуудыг харахын тулд JavaScript асаана уу.</span></p></noscript></div>
+</div>
+
+</main>
+<footer class="ftr"><div class="wrap">
+<div class="top">
+<div><a class="brand" href="index.html"><img src="logo.jpg" alt="" width="40" height="40">ECU Tour</a><p data-t="ft.about" class="small">Элит Чанар Урлал ХХК-ийн аяллын брэнд. Монголын тал нутаг, говь, нуур, Алтай руу жижиг групп болон хувийн аялал.</p></div>
+<div><p class="fh"><span data-t="ft.site">Сайт</span></p><ul><li><a href="index.html"><span data-t="nav.home">Нүүр</span></a></li><li><a href="tours.html"><span data-t="nav.tours">Аяллууд</span></a></li><li><a href="departures.html"><span data-t="nav.departures">Хуваарь</span></a></li><li><a href="plan.html"><span data-t="nav.plan">Аялал төлөвлөх</span></a></li><li><a href="guide.html"><span data-t="nav.guide">Гарын авлага</span></a></li><li><a href="contact.html"><span data-t="nav.contact">Холбоо барих</span></a></li></ul></div>
+<div><p class="fh"><span data-t="ft.tours">Аяллууд</span></p><ul><li><a href="tour-gobi.html" data-tn="gobi">Говийн аялал</a></li><li><a href="tour-central.html" data-tn="central">Орхоны хөндий, Хархорум</a></li><li><a href="tour-khuvsgul.html" data-tn="khuvsgul">Хөвсгөл нуур, Цаатан</a></li><li><a href="tour-naadam.html" data-tn="naadam">Наадмын аялал</a></li><li><a href="tour-eagle.html" data-tn="eagle">Бүргэдийн баяр</a></li><li><a href="tour-winter.html" data-tn="winter">Өвлийн нүүдэлчин</a></li></ul></div>
+<div><p class="fh"><span data-t="ft.contact">Холбоо барих</span></p><ul><li><a href="https://wa.me/97699000000">+976 9900 0000</a></li><li><a href="mailto:info@ecutour.mn">info@ecutour.mn</a></li><li><a href="https://www.facebook.com/sodonlineshop88">Facebook</a></li><li><span data-t="ft.city">Улаанбаатар хот</span></li></ul></div>
+</div>
+<div class="bot"><span>© 2027 ECU Tour · <span data-t="ft.llc">Элит Чанар Урлал ХХК</span></span><span><span data-t="ft.demo">Демо хувилбар: үнэ, хуваарь, холбоо барих мэдээлэл, зураг нь жишээ</span></span></div>
+</div></footer>
+<a class="wa" href="https://wa.me/97699000000" aria-label="WhatsApp-аар бичих" data-t-aria-label="aria.wa"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg></a>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
