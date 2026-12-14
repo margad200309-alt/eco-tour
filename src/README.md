@@ -49,3 +49,24 @@ GitHub Pages cannot run server code, so the form needs an external form service
 * A hidden `_gotcha` field catches spam bots; if it is filled, nothing is sent.
 * While `form_endpoint` is empty, the form prepares the request and the traveller sends
   it from their own email or WhatsApp. The page says so; no fake confirmation is shown.
+
+## Visual system and motion (Nomadic Luxury)
+
+* `css/site.css`: tokens and shared components. Dark (obsidian) is the default context;
+  `.stone` and the main column of inner pages switch the same tokens to parchment.
+* `css/fonts.css`: Cormorant Garamond (headings) and Inter (body), self-hosted variable fonts
+  with Mongolian Cyrillic (Ө, Ү).
+* `js/motion.js`: Lenis inertial scroll, GSAP ScrollTrigger reveals, hero headline stagger,
+  magnetic buttons, card tilt. Skipped entirely with `prefers-reduced-motion`.
+* `js/vendor/`: GSAP 3.15 (gsap.min.js, ScrollTrigger.min.js) and Lenis 1.3, self-hosted so
+  the strict Content-Security-Policy (`script-src 'self'`) keeps working and nothing depends on a CDN.
+* `src/js/terrain.src.js` → `js/terrain.js`: the Three.js terrain on the home page. Rebuild after editing:
+
+```
+npm i three esbuild
+npx esbuild src/js/terrain.src.js --bundle --minify --format=esm --target=es2019 --outfile=js/terrain.js
+```
+
+  It loads after the page, caps pixel ratio, uses fewer vertices and particles on small or
+  low-core devices, pauses when the tab is hidden, draws one still frame for reduced motion,
+  and falls back to the hero photo if WebGL is unavailable.
